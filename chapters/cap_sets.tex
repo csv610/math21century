@@ -20,7 +20,7 @@
 \subsection{Formal}
 The Frankl--Graham--Rödl conjecture asked for a bound $r_3(n)=O(c^n)$ for some fixed $c<3$. Meshulam had already proved the weaker density-zero estimate $r_3(n)=O(3^n/n)$.
 
-The trivial bound is $3^n$. Meshulam (1995) proved $r_3(n) \le 2 \cdot 3^n / n$, using Fourier analysis. The best pre-2016 bound was $r_3(n) \le 3^n / n^{1+c}$ for a small constant $c > 0$.
+The trivial bound is $3^n$. Meshulam (1995) proved $r_3(n) \le 2 \cdot 3^n / n$, using Fourier analysis. Later work improved the polynomial factor, but these bounds remained of the form $3^n$ times a subexponential factor; the chapter's cited sources do not establish a specific pre-2016 exponent, so no sharper numerical claim is made here.
 
 \subsection{Historical Context}
 The cap set problem is the $\mathbb{F}_3$-analogue of Roth's theorem on arithmetic progressions in the integers (1953). While Roth's theorem was proved using Fourier analysis on $\mathbb{Z}$, the finite-field version resisted analogous techniques for decades.
@@ -32,7 +32,7 @@ Roth proved in 1953 that subsets of the integers without three-term arithmetic p
 The cap set problem is a testing ground for new mathematical techniques. The slice rank method used to solve it has since been applied to many other problems in combinatorics and theoretical computer science. Understanding how large structured sets can be has applications to coding theory and the study of error-correcting codes.
 
 \subsection{Simplified Version}
-The classical version of this problem works over the integers: Roth's theorem (1953) says that any subset of the integers $\{1, 2, \ldots, N\}$ without three-term arithmetic progressions must be thin---its size is at most $N / \log \log N$. The cap set problem asks the same question over $\mathbb{F}_3^n$ (the $n$-dimensional vector space over the field with 3 elements), where the arithmetic wraps around like a clock. The polynomial method, adapted from finite-field geometry, finally cracked this harder version.
+The classical integer analogue asks how large a subset of $\{1,2,\ldots,N\}$ can be without a nontrivial three-term arithmetic progression. Roth proved in 1953 that its maximum size is $O(N/\log\log N)$. The cap set problem asks the analogous question over $\mathbb{F}_3^n$, where arithmetic is coordinatewise modulo 3. The polynomial method gave an exponential upper bound in this finite-field setting.
 
 \section{Mathematical Theory}
 
@@ -46,7 +46,7 @@ This chapter assumes familiarity with:
 
 \subsection{The Polynomial Method}
 
-The polynomial method is a versatile combinatorial tool with a simple core idea: to show that a set $A$ is small, find a nonzero polynomial that vanishes on all of $A$. If the polynomial has low degree, it cannot have too many zeros, so $A$ must be small.
+The polynomial method uses polynomial identities and degree restrictions to turn a combinatorial problem into a count of possible monomials. In the cap set proof, the key polynomial represents the condition $x+y+z=0$; the proof does not construct a low-degree polynomial vanishing on the cap set.
 
 \begin{definition}[Vanishing Polynomial]
 A polynomial $P \in \mathbb{F}_q[x_1, \ldots, x_n]$ \emph{vanishes} on a set $A \subset \mathbb{F}_q^n$ if $P(a) = 0$ for all $a \in A$.
@@ -58,11 +58,11 @@ The key fact connecting polynomials to finite fields is:
 A nonzero polynomial of degree $d$ over $\mathbb{F}_q^n$ has at most $d \cdot q^{n-1}$ zeros.
 \end{fact}
 
-Dvir's 2008 proof of the Kakeya conjecture over finite fields demonstrated the power of this approach: by constructing a low-degree polynomial vanishing on a Kakeya set, he showed such sets must be large. The cap set problem asks whether a similar strategy can beat Meshulam's Fourier-analytic bound.
+Dvir's 2008 finite-field Kakeya proof is a different application of the polynomial method, using a polynomial that vanishes on a Kakeya set. The cap set argument also uses polynomials, but through a tensor and slice-rank estimate rather than a vanishing-polynomial argument.
 
 \subsection{Tensor Rank and Slice Rank}
 
-The breakthrough of Croot, Lev, Pach, and Ellenberg--Gijswijt reformulates the cap set problem in terms of \emph{tensor rank}, a generalization of matrix rank.
+The breakthrough of Croot, Lev, Pach, and Ellenberg--Gijswijt reformulates the cap set problem in terms of \emph{slice rank}, a rank notion for three-variable tensors.
 
 A \textbf{matrix} is a 2D array of numbers. Its rank measures how many independent rows (or columns) it has---a rank-1 matrix is just a column times a row. A \textbf{3-tensor} is a 3D array of numbers (think: a cube of entries). Its \emph{tensor rank} measures how many ``rank-1 tensors'' (outer products of three vectors) are needed to build it.
 
@@ -73,7 +73,7 @@ T(x,y,z) = \sum_{i=1}^{r} v_i(x) \cdot B_i(y,z) \quad \text{or similar, with one
 \]
 \end{definition}
 
-\textbf{Concrete example.} Consider the $3 \times 3 \times 3$ tensor $T(x,y,z)$ over $\mathbb{F}_3$ defined by $T(x,y,z) = 1$ if $x + y + z \equiv 0 \pmod{3}$, and $0$ otherwise. This tensor has slice rank 3: you can write it as a sum of 3 terms, each factoring out one variable. But a diagonal tensor $D(x,y,z) = 1$ if $x = y = z$ and $0$ otherwise has slice rank equal to the size of its diagonal support (here, 3). The key fact: \emph{slice rank} $\leq$ \emph{tensor rank}, and for diagonal tensors they are equal. This means slice rank gives a lower bound on how many entries a diagonal tensor must have---and that lower bound is what caps the size of cap sets.
+For a diagonal tensor supported on $m$ entries, the slice rank is $m$. This fact supplies the lower bound in the cap set argument: restricting the zero-sum tensor to a cap set produces a diagonal tensor with one nonzero entry for each point of the cap set. Slice rank is at most tensor rank, since each rank-one tensor is itself a slice.
 
 \subsection{The Cap Set Tensor}
 
@@ -92,13 +92,13 @@ The key insight: the cap set condition is exactly the condition that the restric
 
 \subsection{Counting Monomials}
 
-The slice rank of $T$ is bounded by counting low-degree monomials. Consider the vector space $\mathcal{P}_{<2n/3}$ of polynomials in $\mathbb{F}_3[x_1, \ldots, x_n]$ of degree less than $2n/3$ (with each variable exponent in $\{0, 1, 2\}$). Using Stirling's approximation:
+The slice rank of $T$ is bounded by counting low-degree monomials. Let $M_n$ be the number of monomials in $n$ variables with exponents in $\{0,1,2\}$ and total degree at most $2n/3$. Then
 
 \begin{theorem}[Monomial Count]
-$|\mathcal{P}_{<2n/3}| \le 2.756^n$.
+$M_n = \sum_{k\le 2n/3}\binom{n}{k}2^k \le 2.756^n$.
 \end{theorem}
 
-The slice rank of $T$ is at most $3 \cdot |\mathcal{P}_{<2n/3}|$ (the factor 3 accounts for the three tensor factors), giving:
+The slice rank of $T$ is at most $3M_n$ (the factor 3 accounts for the three tensor factors), giving:
 \[
 r_3(n) \le 3 \cdot 2.756^n.
 \]
@@ -107,9 +107,9 @@ r_3(n) \le 3 \cdot 2.756^n.
 
 \subsection{The Big Idea}
 
-The cap set problem asks: how large can a subset of $\mathbb{F}_3^n$ be if it contains no three equally-spaced points? For decades, the best tools were \emph{two-dimensional}: Fourier analysis can access higher-order correlations, but its classical bounds did not give the exponential improvement later obtained by slice rank. But the cap set condition is inherently \emph{three-dimensional}---it involves \emph{triples} $(x, y, z)$ with $x + y + z = 0$. It is like trying to study a three-person relationship using only couple's therapy: the tool is structurally mismatched to the problem.
+The cap set problem asks how large a subset of $\mathbb{F}_3^n$ can be with no three distinct points $x,y,z$ satisfying $x+y+z=0$. Fourier analysis gave strong polynomial-factor improvements, including Meshulam's bound, but did not yield the exponential bound later obtained by slice rank. The key change was to encode the triple condition directly in a three-variable tensor.
 
-The breakthrough was to complement Fourier analysis with \emph{polynomials}. A polynomial of low degree cannot vanish on too many points (Schwartz-Zippel), and the cap set condition forces the existence of such polynomials. Ellenberg and Gijswijt made this precise using \emph{slice rank}---a tensor generalization of matrix rank---which converts the cap set problem into a monomial counting exercise. The answer drops from $3^n$ to $2.756^n$, an exponential improvement.
+The breakthrough was to use a polynomial representation of the zero-sum condition. Ellenberg and Gijswijt expanded this polynomial into monomials and used slice rank to convert the cap set problem into a monomial-counting exercise. The resulting upper bound has exponential base less than 3.
 
 \subsection{What Was Stopping Progress}
 
@@ -117,7 +117,7 @@ Fourier analysis can study higher-order correlations, and Meshulam used it to pr
 
 \subsection{The Breakthrough}
 
-Croot, Lev, and Pach (June 2016) used the polynomial method to show progression-free subsets of $\mathbb{Z}_4^n$ are exponentially small. Ellenberg and Gijswijt (July 2016) adapted the idea to $\mathbb{F}_3^n$ using \emph{slice rank}. The key move: encode the cap set condition as a tensor, observe that cap sets force this tensor to be diagonal, and bound the slice rank of the tensor by counting low-degree monomials. Since low-degree polynomials cannot vanish on too many points, the cap set must be small.
+Croot, Lev, and Pach used the polynomial method to show progression-free subsets of $\mathbb{Z}_4^n$ are exponentially small. Ellenberg and Gijswijt adapted the idea to $\mathbb{F}_3^n$ using \emph{slice rank}. The key move is to encode the zero-sum condition as a tensor, observe that restricting it to a cap set gives a diagonal tensor, and upper-bound the slice rank by counting low-degree monomials.
 
 \subsection{How It Works}
 
@@ -132,35 +132,39 @@ A subset $A$ is a cap set if and only if $T|_{A \times A \times A}$ is \emph{dia
 |A| \le \text{slice rank}(T).
 \]
 
-\textbf{Step 2: Bounding slice rank by polynomial counting.} The slice rank of $T$ is bounded by $3 \cdot |\mathcal{P}_{<2n/3}|$, where $\mathcal{P}_{<2n/3}$ is the space of polynomials in $\mathbb{F}_3[x_1, \ldots, x_n]$ of degree less than $2n/3$ (with each variable exponent in $\{0,1,2\}$).
+\textbf{Step 2: Bounding slice rank by polynomial counting.} The indicator of $x+y+z=0$ can be written over $\mathbb{F}_3$ as
+\[
+T(x,y,z)=\prod_{i=1}^n\bigl(1-(x_i+y_i+z_i)^2\bigr).
+\]
+Expanding gives monomials of total degree at most $2n$, with each variable exponent at most 2. In every monomial, at least one of the three variable blocks has degree at most $2n/3$. Grouping terms by such a low-degree block yields at most $3M_n$ slices, where $M_n$ counts block monomials of degree at most $2n/3$.
 
-\textbf{Step 3: Stirling's approximation.} The number of such monomials is $\sum_{k < 2n/3} \binom{n}{k} 2^k$, which by Stirling's approximation is at most $2.756^n$. Therefore
+\textbf{Step 3: Count monomials.} The number of such monomials is $M_n=\sum_{k \le 2n/3}\binom{n}{k}2^k$. A generating-function bound gives $M_n\le 2.756^n$, so
 \[
 r_3(n) \le 3 \cdot 2.756^n.
 \]
 
-The constant $2.756$ comes from optimizing the entropy bound: it is the exponential rate of $\max_{0 \le t \le 2} 3^{H(t/3)}$ where $H$ is the binary entropy function, evaluated at the critical point.
+The exponential base can be bounded by minimizing $(1+x+x^2)/x^{2/3}$ over $0<x\leq1$, which gives approximately $2.7551$. The rounded base $2.756$ is convenient for stating the bound.
 
 \begin{theorem}[Ellenberg-Gijswijt \cite{ellenberggijswijt2017}]
-$r_3(n) \le 2.756^n$ for sufficiently large $n$.
+$r_3(n) \le 3M_n \le 3\cdot 2.756^n$.
 \end{theorem}
 
 \begin{highlightbox}
-\textbf{The punchline:} The slice rank method is a powerful generalization of the polynomial method: instead of a single polynomial vanishing on a set, one uses the rank of a tensor. This upgraded tool can handle three-body constraints (like the cap set condition) that defeat two-body tools like Fourier analysis. It has since been applied to many problems including the sunflower lemma, the Erd\H{o}s-Ginzburg-Ziv theorem, and the problem of finding large subsets of $\mathbb{F}_p^n$ with no solutions to linear equations.
+\textbf{The punchline:} Slice rank combines a polynomial representation of the constraint with a tensor rank argument. It has since been applied to other problems in additive combinatorics, including bounds for solution-free sets of linear equations.
 \end{highlightbox}
 
 \subsection{After the Proof}
 
-Ellenberg and Gijswijt proved an exponential upper bound $r_3(n)\le C\,2.756^n$ for an absolute constant $C$. Cap sets also have exponential lower bounds, so subexponential growth is impossible. The precise exponential growth rate remains open.
+Ellenberg and Gijswijt proved $r_3(n)\le 3M_n$, where $M_n$ has exponential growth rate at most $2.756^n$. Cap sets also have exponential lower bounds, so subexponential growth is impossible. The precise exponential growth rate remains open.
 
 The slice rank method that cracked the cap set problem has been applied far beyond its original setting. It has been used to prove results about sunflowers, the Erd\H{o}s--Ginzburg--Ziv theorem, and other problems in additive combinatorics and theoretical computer science. The polynomial method, upgraded through slice rank, has become a standard tool alongside Fourier analysis and the probabilistic method in extremal combinatorics. It has connections to tensor complexity theory and the study of communication complexity.
 
-The precise exponential growth rate between known lower and upper bounds remains open. The Frankl--Graham--Rödl conjecture was the existence of some exponential upper bound with base below 3, and Ellenberg--Gijswijt proved it.
+The precise exponential growth rate between known lower and upper bounds remains open. The Frankl--Graham--Rödl conjecture asked for some exponential upper bound with base below 3, and Ellenberg--Gijswijt proved it.
 
 \section{Impact}
 \begin{itemize}
 \item \textbf{Polynomial method 2.0}: Slice rank opened a new chapter in the polynomial method, extending it from geometry (Dvir's Kakeya) to combinatorics.
-\item \textbf{Roth's theorem over $\mathbb{F}_3$}: The bound $2.756^n$ is exponentially better than previous methods.
+\item \textbf{Finite-field analogue of Roth's theorem}: The slice-rank bound is exponentially smaller than $3^n$.
 \item \textbf{Connections to TCS}: The slice rank is related to the non-deterministic communication complexity of tensor operations.
 \end{itemize}
 
@@ -253,7 +257,7 @@ Explain how the slice rank of a tensor generalizes the rank of a matrix. Why doe
 \begin{tabularx}{\linewidth}{lX}
 \toprule
 \textbf{Year} & \textbf{Event} \\ \midrule
-1953 & Roth proves no 3-AP in dense subsets of $\mathbb{Z}$ \\
+1953 & Roth proves $r_3(N)=O(N/\log\log N)$ for subsets of $\{1,\ldots,N\}$ \\
 1995 & Meshulam proves $r_3(n) \le 2 \cdot 3^n / n$ via Fourier analysis \\
 2016 & Croot-Lev-Pach use polynomial method for $\mathbb{Z}_4^n$ \\
 2016 & Ellenberg-Gijswijt solve cap set with slice rank \\
