@@ -19,19 +19,24 @@
 
 \subsection{Formal}
 \begin{equation}
-\liminf_{n \to \infty} \frac{p_{n+1} - p_n}{\log p_n} = 0
+\liminf_{n \to \infty} (p_{n+1} - p_n) < \infty,
 \end{equation}
+equivalently, there is a constant $C$ such that $p_{n+1} - p_n \leq C$ for infinitely many $n$. Since all prime gaps after the pair $(2,3)$ are even, this is also equivalent to saying that some even integer $2k$ occurs as the difference of two consecutive primes infinitely often.
 
-This means that prime gaps can be arbitrarily small compared to the average gap size. But it did not prove that gaps are bounded.
+A related statement proved earlier by Goldston, Pintz, and Yildirim is
+\[
+\liminf_{n \to \infty} \frac{p_{n+1} - p_n}{\log p_n} = 0.
+\]
+This says that prime gaps can be arbitrarily small compared with the average gap near $p_n$, but it does not by itself imply bounded gaps because $\log p_n \to \infty$.
 
 \subsection{Historical Context}
-The Twin Prime Conjecture is one of the oldest unsolved problems in mathematics. Euclid's Elements (c.\ 300 BCE) discusses the infinitude of primes, but the twin prime question emerged naturally from early number theory.
+The Twin Prime Conjecture is one of the oldest unsolved problems in mathematics. Euclid's Elements (c.\ 300 BCE) discusses the infinitude of primes, and Alphonse de Polignac formulated the twin prime conjecture in 1849. The bounded-gap question is weaker: instead of asking for a gap of exactly 2, it asks whether some fixed gap occurs infinitely often.
 
 \subsection{What Was Known}
-The twin prime conjecture---that there are infinitely many pairs of primes differing by exactly 2---had been open since the 1800s. Goldston, Pintz, and Yildirim unconditionally proved that $\liminf (p_{n+1}-p_n)/\log p_n=0$. Under the Elliott--Halberstam conjecture they also obtained a bounded-gap result.
+The twin prime conjecture---that there are infinitely many pairs of primes differing by exactly 2---had been open since the 1800s. Goldston, Pintz, and Yildirim unconditionally proved that $\liminf (p_{n+1}-p_n)/\log p_n=0$. Under the Elliott--Halberstam conjecture they also obtained a finite bound on prime gaps. Their method, however, did not give an unconditional bounded-gap theorem.
 
 \subsection{Why It Matters}
-Understanding the gaps between primes has deep implications for cryptography, where the security of online transactions depends on the difficulty of factoring large numbers. It also connects to one of the oldest questions in mathematics: how are primes distributed along the number line? Zhang's breakthrough showed that primes are not as spread out as they appear---they cluster more tightly than anyone had been able to prove.
+Understanding the gaps between primes connects to one of the oldest questions in mathematics: how are primes distributed along the number line? It also underlies practical algorithms for generating the large primes used in RSA cryptography and other public-key systems. Zhang's breakthrough showed that primes are not as spread out as they appear---they cluster more tightly than anyone had been able to prove.
 
 \subsection{Simplified Version}
 The most famous special case is the twin prime conjecture: are there infinitely many pairs of primes that differ by exactly 2 (like 11 and 13, or 17 and 19)? This remains open. Zhang's 2013 breakthrough proved that some bounded gap---initially 70 million, later reduced to 246---occurs infinitely often, but the gap of 2 itself is still out of reach.
@@ -51,68 +56,66 @@ This chapter assumes familiarity with:
 \subsection{The Sieve of Eratosthenes and Beyond}
 
 \begin{definition}[Admissible $k$-tuple]
-A set of integers $\{h_1, \ldots, h_k\}$ is \emph{admissible} if for every prime $p$, the set does not cover all residue classes modulo $p$.
+A set of $k$ distinct integers $\{h_1, \ldots, h_k\}$ is \emph{admissible} if for every prime $p$, the set does not cover all residue classes modulo $p$.
 \end{definition}
 
-The Hardy--Littlewood prime $k$-tuples conjecture predicts that for any admissible $k$-tuple, there are infinitely many integers $n$ such that all of $n+h_1, \ldots, n+h_k$ are prime \cite{hardy1923}.
+The Hardy--Littlewood prime $k$-tuples conjecture predicts that for any admissible $k$-tuple, there are infinitely many integers $n$ such that all of $n+h_1, \ldots, n+h_k$ are prime; more precisely, it gives an asymptotic formula for the count of such $n$ \cite{hardy1923}.
 
 \subsection{The GPY Method}
 
-Goldston, Pintz, and Yildirim (2009) introduced a novel sieve method that gave unprecedented control over prime gaps \cite{gpy2009}. Their approach:
-
-\begin{enumerate}
-\item Consider the von Mangoldt function $\Lambda(n)$, which equals $\log p$ if $n = p^k$ and 0 otherwise.
-\item Study the sum $\sum_{n \leq x} \left(\sum_{i=1}^k \Lambda(n+h_i)\right)^2$.
-\item Choose weights carefully to detect clusters of primes.
-\item Choose Selberg sieve weights to emphasize tuples with few small prime factors.
-\end{enumerate}
-
-Their key innovation was a weighted Selberg sieve and estimates for primes in arithmetic progressions, not an optimization based on zeta zeros.
+Goldston, Pintz, and Yildirim (2009) developed a weighted sieve method that gave unprecedented control over prime gaps \cite{gpy2009}. The idea is to start with an admissible $k$-tuple $H=\{h_1,\ldots,h_k\}$ and study the prime-detecting sum
+\[
+S(n)=\sum_{i=1}^k \theta(n+h_i),
+\]
+where $\theta(m)=\log m$ if $m$ is prime and $0$ otherwise. One weights each $n$ by a Selberg sieve weight $w_n$ that suppresses $n$ for which some $n+h_i$ has a small prime factor, then estimates the first and second moments of $S(n)$ with these weights. Choosing the cutoff and sieve dimension so that the second moment wins forces $S(n)>\log(3x)$ for many $n\leq x$. If at most one of the $n+h_i$ were prime, then $S(n)\leq\log(2x)<\log(3x)$, so at least two of the numbers $n+h_i$ must be prime. The error terms are controlled by average estimates for primes in arithmetic progressions, such as the Bombieri--Vinogradov theorem.
 
 \begin{theorem}[Goldston--Pintz--Yildirim, 2009 \cite{gpy2009}]
-Unconditionally, GPY proved $\liminf_{n\to\infty}(p_{n+1}-p_n)/\log p_n=0$. Under Elliott--Halberstam they obtained a bounded-gap result; this conditional result is distinct from the unconditional relative-gap theorem.
+Unconditionally, GPY proved $\liminf_{n\to\infty}(p_{n+1}-p_n)/\log p_n=0$. Under the Elliott--Halberstam conjecture they obtained a bounded-gap result; this conditional result is distinct from the unconditional relative-gap theorem.
 \end{theorem}
 
 \section{The Solution}
 
 \subsection{The Big Idea}
-The GPY sieve (2009) could show prime gaps are \emph{relatively} small---gaps can be tiny as a fraction of $\log p_n$---but needed a stronger level-of-distribution estimate for primes in arithmetic progressions. Bombieri--Vinogradov reaches moduli up to about $x^{1/2}$. Zhang proved a stronger estimate beyond this range for a restricted family of moduli, namely moduli with no large prime factors. This was sufficient for the GPY sieve to yield a finite bound on prime gaps.
+The GPY sieve could show prime gaps are \emph{relatively} small---gaps can be tiny as a fraction of $\log p_n$---but needed a stronger level-of-distribution estimate for primes in arithmetic progressions. Bombieri--Vinogradov reaches moduli up to about $x^{1/2}$. Zhang proved a stronger estimate beyond this range for a restricted family of moduli, namely smooth squarefree moduli (moduli with no large prime factors). This was sufficient for the GPY sieve to yield a finite bound on prime gaps.
 
-Zhang's estimate is a Bombieri--Vinogradov-type theorem for moduli free of large prime factors, with a level of distribution slightly beyond $x^{1/2}$. It is not obtained by replacing the sharp prime-counting cutoff with a Gaussian or other smooth weight. Combined with the GPY sieve, the estimate gave an initial bounded-gap constant of 70 million; later work reduced the bound.
+Zhang's estimate is a Bombieri--Vinogradov-type theorem for smooth moduli, with a level of distribution slightly beyond $x^{1/2}$ (his initial exponent was $1/2+1/584$). Combined with the GPY sieve, the estimate gave an initial bounded-gap constant of 70 million; later work reduced the bound.
 
 \subsection{What Was Stopping Progress}
-The GPY sieve needed a \emph{level of distribution} result: primes must be sufficiently well distributed in arithmetic progressions for moduli beyond the $x^{1/2}$ range. Bombieri--Vinogradov reaches that range, and extending its full conclusion was expected to require the unproved Elliott--Halberstam conjecture. Zhang found a restricted family of moduli for which a stronger estimate could be proved, enough for the sieve to yield a finite bound.
+The GPY sieve needed a \emph{level of distribution} result: primes had to be sufficiently well distributed in arithmetic progressions for moduli beyond the $x^{1/2}$ range. The Bombieri--Vinogradov theorem, the best general unconditional result available, reaches that range, and extending its full conclusion to all moduli was beyond the reach of known methods; the Elliott--Halberstam conjecture predicts such an extension for every level $\theta<1$. Zhang found a restricted family of moduli for which a stronger estimate could be proved, enough for the sieve to yield a finite bound.
+
+Classical sieve methods such as Brun's and Selberg's also faced the \emph{parity problem}: they could detect numbers with few prime factors but could not separate numbers with an odd number of prime factors from those with an even number. GPY's weighted sieve and its later refinements were designed to circumvent this obstacle just enough to force two primes in a tuple.
 
 \subsection{The Breakthrough}
-Zhang proved a Bombieri--Vinogradov-type estimate beyond the $x^{1/2}$ range for moduli with no large prime factors. Although weaker than the full Elliott--Halberstam conjecture, this restricted estimate was strong enough for the GPY sieve to prove that some bounded prime gap occurs infinitely often. The initial bound was 70 million.
+Zhang proved a Bombieri--Vinogradov-type estimate beyond the $x^{1/2}$ range for smooth squarefree moduli. Although weaker than the full Elliott--Halberstam conjecture, this restricted estimate was strong enough for the GPY sieve to prove that some bounded prime gap occurs infinitely often. The initial bound was 70 million.
 
 \subsection{How It Works}
 
 By 2009, Goldston, Pintz, and Yildirim (GPY) had proved that $\liminf (p_{n+1} - p_n)/\log p_n = 0$: prime gaps can be arbitrarily small compared to the average gap. But this is a \emph{relative} statement---it says gaps can be tiny as a fraction of $\log p_n$, without giving any fixed upper bound. What was missing was the leap from ``gaps are small on average'' to ``gaps are bounded infinitely often.'' Concretely, nobody had proved the existence of a finite constant $N$ such that $p_{n+1} - p_n \leq N$ for infinitely many $n$.
 
-The GPY sieve required a \emph{level of distribution} result for primes: one needed the prime counting function $\pi(x; q, a)$ to behave well in arithmetic progressions up to a range beyond $x^{1/2}$. The Bombieri--Vinogradov theorem, the best unconditional result available, provided this only up to $x^{1/2}$, which was insufficient to produce a bounded gap. Extending the level of distribution beyond $x^{1/2}$ was believed to require the Elliott--Halberstam conjecture, which remained unproven. Classical sieve methods (Brun, Selberg, large sieve) were inherently limited by this barrier: without a stronger equidistribution result, the error terms overwhelmed the main terms, and no finite bound could be extracted.
+The GPY sieve required a \emph{level of distribution} result for primes: one needed the prime counting function $\pi(x; q, a)$ to behave well in arithmetic progressions up to a range beyond $x^{1/2}$. The Bombieri--Vinogradov theorem, the best general unconditional result available, provided this only up to $x^{1/2}$, which was insufficient to produce a bounded gap. Extending the level of distribution beyond $x^{1/2}$ for all moduli was believed to require the Elliott--Halberstam conjecture, which remained unproven.
 
-Zhang's breakthrough was a Bombieri--Vinogradov-type equidistribution estimate for moduli with no large prime factors, reaching slightly beyond the $x^{1/2}$ level. He combined it with a refinement of the GPY sieve to control the error terms and prove that a bounded gap (initially at most 70 million) occurs infinitely often.
+Zhang's breakthrough was a Bombieri--Vinogradov-type equidistribution estimate for smooth squarefree moduli, reaching slightly beyond the $x^{1/2}$ level. He combined it with a refinement of the GPY sieve to control the error terms and prove that a bounded gap (initially at most 70 million) occurs infinitely often.
 
 Imagine the primes as mile markers on a very long road, and you want to know: do two mile markers ever sit within a fixed distance of each other, forever? Before Zhang, mathematicians knew the gaps could get very small \emph{relative} to the average spacing, but they couldn't rule out the possibility that every fixed window eventually goes gap-free. Zhang showed that no matter how far you travel, you will always find two primes within, say, 70 million of each other. He did this by strengthening a tool (the GPY sieve) in exactly the right way---like discovering a sharper lens that finally brought a blurry image into focus.
 
-In May 2013, Yitang Zhang, a mathematician at the University of New Hampshire, published a paper that stunned the mathematical world \cite{zhang2014}:
+In May 2013, Yitang Zhang, a mathematician at the University of New Hampshire, announced a proof that stunned the mathematical world; it was published in 2014 \cite{zhang2014}:
 
 \begin{theorem}[Zhang, 2014 \cite{zhang2014}]
-There exists a constant $N \leq 70,000,000$ such that there are infinitely many pairs of primes differing by $N$.
+There are infinitely many pairs of primes whose difference is at most $70{,}000{,}000$. Equivalently, there is an integer $N \leq 70{,}000{,}000$ such that infinitely many pairs of primes differ by exactly $N$.
 \end{theorem}
 
-This was the first time anyone had proved that prime gaps are bounded by some finite number. The exact value of $N$ was not optimal, but the mere existence of a bound was revolutionary.
+This was the first time anyone had proved that prime gaps are bounded by some finite number. The exact value $70{,}000{,}000$ was not optimal, but the mere existence of a bound was revolutionary.
 
-Zhang's key innovation was a refinement of the \emph{Selberg sieve} combined with a new estimate for correlations of primes in arithmetic progressions. He introduced a novel decomposition of the divisor sum that allowed him to control the error terms in a regime previously thought inaccessible.
+Zhang's key innovation was proving a new Bombieri--Vinogradov-type estimate for smooth squarefree moduli, beyond the $x^{1/2}$ barrier, and combining it with the GPY sieve. Earlier arguments could reach this regime only by assuming the Elliott--Halberstam conjecture; Zhang's restricted estimate was unconditional and sufficient to produce a finite bound.
 
 \subsection{Polymath Project and Maynard--Tao}
 
 Immediately after Zhang's announcement:
 
 \begin{itemize}
-\item The \emph{Polymath Project} successively reduced Zhang's 70-million bound to 4,680; Maynard then obtained 600, and Polymath8b reduced the unconditional bound to 246 \cite{polymath2014}.
-\item James Maynard (Oxford) independently developed a simpler approach that gave the bound 600 \cite{maynard2015}.
+\item The \emph{Polymath Project} (Polymath8a) reduced Zhang's 70-million bound to 4,680 \cite{polymath8a2014}.
+\item James Maynard independently refined the GPY sieve, obtaining the bound 600 and proving bounded gaps for arbitrarily many primes \cite{maynard2015}.
+\item Combining these ideas, Polymath8b reduced the unconditional bound to 246 \cite{polymath2014}.
 \item Terence Tao coordinated the Polymath effort to optimize Zhang's method.
 \end{itemize}
 
@@ -120,29 +123,29 @@ Immediately after Zhang's announcement:
 For any $m \geq 1$, there exist infinitely many intervals of the form $[n, n + C_m]$ containing at least $m$ primes, for some constant $C_m$ depending only on $m$.
 \end{theorem}
 
-\begin{theorem}[Tao (with Polymath), 2014 \cite{polymath2014}]
-There exist infinitely many pairs of primes with gap at most 246.
+\begin{theorem}[Polymath8b, 2014 \cite{polymath2014}]
+There exist infinitely many pairs of consecutive primes with gap at most 246.
 \end{theorem}
 
 \subsection{After the Proof}
 
-The question of bounded gaps between primes is partially settled. The unconditional bound is 246. The conditional bound 6 requires the generalized Elliott--Halberstam conjecture; ordinary Elliott--Halberstam yields 12 in the Maynard framework. The twin prime conjecture remains open.
+The bounded-gap problem itself is settled, though the smallest possible gap remains unknown. The best established unconditional bound is 246; conditional on the Elliott--Halberstam conjecture it is 12, and conditional on the generalized Elliott--Halberstam conjecture it is 6. The Twin Prime Conjecture (gap 2) remains open.
 
-The Maynard--Tao methods have unlocked a broad new range of results beyond twin primes. Maynard's multidimensional sieve gives not just bounded gaps between pairs of primes, but bounded gaps for $m$-tuples: for any $m$, there are infinitely many intervals of bounded length containing at least $m$ primes. This means clusters of primes are far more common than previously provable. These techniques have also been applied to problems about primes in polynomial sequences, smooth numbers, and other additive structures.
+Maynard's multidimensional sieve gives far more than bounded gaps between pairs of primes: for any $m$, there are infinitely many intervals of bounded length containing at least $m$ primes. In particular, $\liminf_{n\to\infty}(p_{n+m}-p_n)<\infty$ for every fixed $m$. These techniques have since been applied to primes in sparse sequences and to the study of large gaps between primes.
 
-The twin prime conjecture remains open. The Hardy--Littlewood prime $k$-tuples conjecture predicts asymptotic formulas for admissible prime patterns and would imply infinitely many twin primes.
+The Hardy--Littlewood prime $k$-tuples conjecture predicts asymptotic formulas for admissible prime patterns and would imply infinitely many twin primes.
 
 \section{Impact}
 
 \begin{itemize}
-\item \textbf{Prime gaps}: Zhang's proof opened an entirely new area of analytic number theory. The unconditional bound is 246; a bound of 6 follows under generalized Elliott--Halberstam.
+\item \textbf{Prime gaps}: Zhang's proof transformed the study of small prime gaps. The best established unconditional bound is 246; bounds of 12 and 6 follow under the Elliott--Halberstam and generalized Elliott--Halberstam conjectures, respectively.
 \item \textbf{Polymath collaboration}: The Polymath Project became a model for collaborative online mathematics.
-\item \textbf{Sieve theory}: Zhang's techniques have been applied to many other problems in additive number theory.
-\item \textbf{Yitang Zhang's story}: Zhang's journey from working as a delivery driver and sandwich maker to making a groundbreaking mathematical discovery became widely publicized.
+\item \textbf{Sieve theory}: Zhang's techniques and the Maynard--Tao sieve have been applied to many other problems in analytic number theory.
+\item \textbf{Yitang Zhang's story}: Zhang's path to the breakthrough, after years of working outside academia, became widely publicized.
 \end{itemize}
 
 \begin{highlightbox}
-The Twin Prime Conjecture remains open; bounded-gap results do not prove that a gap of 2 occurs infinitely often. Numerical improvements should be labeled by their publication status and assumptions.
+The Twin Prime Conjecture remains open; bounded-gap results do not prove that a gap of 2 occurs infinitely often. Record bounds together with their hypotheses: 246 is the best established unconditional bound, 12 follows from Elliott--Halberstam, and 6 from the generalized Elliott--Halberstam conjecture.
 \end{highlightbox}
 
 \section{Computational Verification}
@@ -178,10 +181,21 @@ print(f"Gaps <= 10 up to 10^6: {sum(gap_counts[g] for g in range(1, 11))}")
 \subsection{Admissible $k$-tuples}
 
 \begin{verbatim}
-def is_admissible(tup, max_prime=100):
-    """Check if a k-tuple is admissible."""
-    from sympy import primerange
-    for p in primerange(2, max_prime + 1):
+def primes_up_to(limit):
+    primes = []
+    for p in range(2, limit + 1):
+        if all(p % d != 0 for d in range(2, int(p**0.5) + 1)):
+            primes.append(p)
+    return primes
+
+def is_admissible(tup):
+    """Check if a k-tuple is admissible.
+
+    Only primes p <= k need to be checked: if p > k, k residues
+    cannot cover all p residue classes.
+    """
+    k = len(tup)
+    for p in primes_up_to(k):
         residues = set(h % p for h in tup)
         if len(residues) == p:
             return False
@@ -189,11 +203,12 @@ def is_admissible(tup, max_prime=100):
 
 # Common admissible tuples
 tuples = [
-    [0, 2],       # twin primes
-    [0, 2, 6],    # prime triple
-    [0, 4, 6],    # prime triple
-    [0, 2, 6, 8], # prime quadruple
-    [0, 6, 12, 18, 24],  # 5-tuple
+    [0, 2],           # twin primes
+    [0, 2, 6],        # prime triple
+    [0, 4, 6],        # prime triple
+    [0, 2, 6, 8],     # prime quadruple
+    [0, 2, 6, 8, 12], # prime quintuple
+    [0, 6, 12, 18, 24],  # inadmissible: covers all residues mod 5
 ]
 
 for tup in tuples:
@@ -204,10 +219,12 @@ for tup in tuples:
 \subsection{Zhang's Bound: Finding Close Prime Pairs}
 
 \begin{verbatim}
-primes = sieve(1000000)
-prime_set = set(primes)
+from collections import Counter
 
-# Find all gaps <= 246
+# Uses sieve() from the first script.
+primes = sieve(1000000)
+
+# Find all consecutive-prime gaps <= 246
 close_pairs = []
 for i in range(len(primes) - 1):
     gap = primes[i+1] - primes[i]
@@ -239,7 +256,7 @@ Show that the twin prime constant
 \[
 C_2 = \prod_{p \geq 3} \left(1 - \frac{1}{(p-1)^2}\right) \approx 0.66016
 \]
-is positive. Explain why this suggests there should be infinitely many twin primes.
+is positive. Explain the role of $C_2$ in the Hardy--Littlewood prediction that the number of twin primes up to $x$ is asymptotic to $2C_2 x/(\log x)^2$.
 \end{exercise}
 
 \begin{exercise}[Challenge]
@@ -260,27 +277,27 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 \begin{tabularx}{\linewidth}{lX}
 \toprule
 \textbf{Year} & \textbf{Event} \\ \midrule
-c.\ 300 BCE & Euclid proves infinitude of primes \\ 
-1849 & Alphonse de Polignac states the Twin Prime Conjecture \\ 
-1896 & Prime Number Theorem proved (Hadamard, de la Vall\'ee Poussin) \\ 
-1919 & Brun proves the twin primes sum converges (Brun's sieve) \cite{brun1919} \\ 
-1940 & Erd\H{o}s proves there exists a constant $c < 1$ such that infinitely many gaps satisfy $p_{n+1} - p_n < c \log p_n$ \cite{erdos1940} \\ 
-2004--2009 & Goldston, Pintz, Yildirim prove $\liminf (\text{gap})/\log p = 0$ (announced 2004, published 2009) \cite{gpy2009} \\ 
-2013 & Zhang proves bounded gaps (initially $\leq 70,000,000$) \cite{zhang2014} \\ 
-2014 & Polymath improves bound to 246; Maynard independently proves stronger results \cite{polymath2014,maynard2015} \\ 
-2015 & Maynard proves $m$-tuples result \cite{maynard2015} \\ 
-2025 & Open problem: Twin Prime Conjecture still unresolved, but bound is 246 \\ \bottomrule
+c.\ 300 BCE & Euclid proves infinitude of primes \\
+1849 & Alphonse de Polignac states the Twin Prime Conjecture \\
+1896 & Prime Number Theorem proved (Hadamard, de la Vall\'ee Poussin) \\
+1919 & Brun proves the twin primes sum converges (Brun's sieve) \cite{brun1919} \\
+1940 & Erd\H{o}s proves there exists a constant $c < 1$ such that infinitely many gaps satisfy $p_{n+1} - p_n < c \log p_n$ \cite{erdos1940} \\
+2005--2009 & Goldston, Pintz, and Yildirim prove $\liminf (\text{gap})/\log p = 0$ (announced 2005, published 2009) \cite{gpy2009} \\
+2013 & Zhang proves bounded gaps ($\leq 70,000,000$); Polymath8a reduces the bound to 4,680; Maynard announces bound 600 and bounded gaps for $m$ primes \cite{zhang2014,polymath8a2014,maynard2015} \\
+2014 & Polymath8b reduces the unconditional bound to 246 (12 under Elliott--Halberstam and 6 under generalized Elliott--Halberstam) \cite{polymath2014} \\
+2015 & Maynard's paper is published in the \emph{Annals of Mathematics} \cite{maynard2015} \\
+2026 & The Twin Prime Conjecture remains open; the best established unconditional bound is 246 \\ \bottomrule
 \end{tabularx}
 
 \section{Citations}
 
 \begin{enumerate}
-\item Zhang, Y. (2014). ``Bounded gaps between primes.'' Annals of Mathematics, 179(3), 1121--1174.
-\item Maynard, J. (2015). ``Small gaps between primes.'' American Journal of Mathematics, 138(1), 178--243.
-\item Goldston, D. A., Pintz, J., \& Yildirim, C. Y. (2009). ``Primes in tuples V.'' Advances in Mathematics, 220(2), 603--640.
-\item Polymath Project. (2014). ``New equidistribution estimates of Zhang type.'' Annals of Mathematics Studies.
-\item Tao, T. (2014). ``The twin prime conjecture.'' Blog post, What's New.
-\item Hardy, G. H., \& Littlewood, J. E. (1923). ``Some problems of `Partitio Numerorum'; III: On the expression of a number as a sum of primes.'' Acta Mathematica, 44, 1--70.
-\item Brun, V. (1919). ``Le crible d'Eratosthene et le theoreme de Goldbach.'' Comptes Rendus de l'Academie des Sciences.
-\item Erdos, P. (1940). ``The difference of consecutive primes.'' Duke Mathematical Journal, 6(3), 438--441.
+\item Zhang, Y. (2014). ``Bounded gaps between primes.'' Annals of Mathematics, 179(3), 1121--1174. DOI: 10.4007/annals.2014.179.3.7.
+\item Maynard, J. (2015). ``Small gaps between primes.'' Annals of Mathematics, 181(1), 383--413. DOI: 10.4007/annals.2015.181.1.7.
+\item Goldston, D. A., Pintz, J., \& Yildirim, C. Y. (2009). ``Primes in tuples I.'' Annals of Mathematics, 170(2), 819--862. DOI: 10.4007/annals.2009.170.819.
+\item Polymath, D. H. J. (2014). ``New equidistribution estimates of Zhang type.'' Algebra \& Number Theory, 8(9), 2067--2199. DOI: 10.2140/ant.2014.8.2067.
+\item Polymath, D. H. J. (2014). ``Variants of the Selberg sieve, and bounded intervals containing many primes.'' Research in the Mathematical Sciences, 1, Article 12. DOI: 10.1186/s40687-014-0012-7.
+\item Hardy, G. H., \& Littlewood, J. E. (1923). ``Some problems of `Partitio Numerorum'; III: On the expression of a number as a sum of primes.'' Acta Mathematica, 44, 1--70. DOI: 10.1007/BF02403921.
+\item Brun, V. (1919). ``Le crible d'Eratosth\`ene et le th\'eor\`eme de Goldbach.'' Comptes Rendus de l'Acad\'emie des Sciences, 168, 544--546.
+\item Erd\H{o}s, P. (1940). ``The difference of consecutive primes.'' Duke Mathematical Journal, 6(3), 438--441.
 \end{enumerate}
