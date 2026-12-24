@@ -19,23 +19,23 @@
 
 \subsection{Formal}
 
-The classification problem asks: can every finite simple group be placed in one of the following categories?
+The classification theorem states that every finite simple group is isomorphic to one of the following:
 \begin{enumerate}
 \item Cyclic groups of prime order
 \item Alternating groups $A_n$ for $n \geq 5$
 \item Groups of Lie type (over finite fields)
 \item The 26 sporadic groups (including the Monster)
 \end{enumerate}
-Moreover, is this list complete? The conjecture---known as the Classification of Finite Simple Groups---asserts that it is.
+The theorem also asserts that this list is complete. The Tits group ${}^2F_4(2)'$ is a small-parameter case associated with the Lie-type family ${}^2F_4$; conventions differ on whether to list it separately.
 
 \subsection{Historical Context}
-The classification is the largest theorem in mathematics, spanning approximately 15,000 pages across 500+ journal articles. It was declared complete in 2004, though a second-generation streamlined proof is still underway.
+The classification is often described as one of the largest theorems in mathematics: its proof is spread across many papers and thousands of pages. A final major gap, the quasithin case, was closed by Aschbacher and Smith's work published in 2004. A second-generation exposition in AMS volumes remains in progress.
 
 \subsection{What Was Known}
 By the 1970s, most of the infinite families of simple groups had been classified, and several sporadic groups had been discovered. The Monster group, the largest sporadic group, was predicted in 1973 and constructed in 1982. But the proof that the list was complete stretched across hundreds of papers and thousands of pages, and gaps were discovered that took decades to fill.
 
 \subsection{Why It Matters}
-Symmetry is everywhere---in snowflakes, crystals, music, and the laws of physics. Understanding all possible symmetry patterns is fundamental to physics (where symmetries dictate conservation laws), chemistry (where they determine molecular properties), and pure mathematics itself. The classification is the largest collaborative theorem in the history of mathematics.
+Symmetry is central to many areas of mathematics and science. The classification is a major example of a theorem assembled through decades of collaborative work.
 
 \subsection{Simplified Version}
 The cyclic groups of prime order and the alternating groups $A_n$ (for $n \ge 5$) were classified long ago as simple. The real mystery was the 26 \emph{sporadic} groups---strange, isolated objects that fit no pattern. The largest of these, the Monster group, has approximately $8 \times 10^{53}$ elements and was predicted to exist before it was actually constructed.
@@ -62,33 +62,37 @@ The \emph{alternating group} $A_n$ is the group of even permutations of $n$ elem
 \end{definition}
 
 \begin{definition}[Groups of Lie Type]
-The \emph{groups of Lie type} are the finite symmetry groups that arise from algebraic groups over finite fields. They are the ``regular'' infinite families---analogous to how the prime numbers are the regular building blocks of arithmetic. Each family comes from a different type of geometric symmetry:
+The \emph{groups of Lie type} are finite groups arising from algebraic groups over finite fields. The examples below illustrate several families; the list is not exhaustive. Each family is associated with a type of algebraic or geometric structure:
 \begin{itemize}
 \item $PSL_n(q)$: Groups of symmetries that preserve volume (``special linear'')---think of all the ways to rotate and stretch an $n$-dimensional space while keeping volume fixed, then reduce modulo a prime power $q$.
 \item $PSU_n(q)$: Like $PSL_n(q)$ but preserving a Hermitian form---a symmetry that mixes complex conjugation with linear algebra.
 \item $PSp_{2n}(q)$: Groups preserving a symplectic form---the kind of symmetry that appears in Hamiltonian mechanics (phase space).
 \item $P\Omega_{2n+1}(q)$ and $P\Omega_{2n}^{\pm}(q)$: Groups preserving quadratic forms---the symmetries of ellipsoids and hyperboloids, reduced mod $q$.
-\item Exceptional groups: $G_2(q)$, $^2F_4(q)$, $^3D_4(q)$, $E_6(q)$, $E_7(q)$, $E_8(q)$, $F_4(q)$---``exceptional'' because they do not fit into the infinite families above; they arise from exceptional Dynkin diagrams and have no analogue for arbitrary $n$.
+\item Exceptional types and their twisted forms include $G_2(q)$, $F_4(q)$, $E_6(q)$, $^2E_6(q)$, $E_7(q)$, $E_8(q)$, $^3D_4(q)$, and the Suzuki and Ree families ${}^2B_2(q)$, ${}^2G_2(q)$, and ${}^2F_4(q)$.
 \end{itemize}
 \end{definition}
 
-The groups of Lie type are parametrized by a prime power $q = p^f$ and a Dynkin diagram type (a small graph encoding the algebraic structure). They arise as the fixed points of Frobenius maps on algebraic groups---roughly, you take a continuous symmetry group over the complex numbers and ``reduce it modulo $q$'' to get a finite group.
+Groups of Lie type are parametrized by a prime power $q=p^f$ and a diagram type, with some twisted families arising from suitable diagram automorphisms. A useful rough picture is to take fixed points of Frobenius maps on algebraic groups over an algebraic closure of a finite field. This is more precise than describing the construction as reducing a complex group modulo $q$.
 
 \subsection{The Sporadic Groups}
 
-The 26 sporadic groups are the ``exceptions''---finite simple groups that do not fit into any of the infinite families above. They are called \emph{sporadic} because they appear ``out of nowhere'': there is no parameter $n$ or $q$ that generates them, and no obvious pattern connecting them. Think of them as the mathematical equivalent of exceptional particles in physics---they exist, they are necessary for completeness, but they do not obey the rules that govern the regular families.
+The 26 sporadic groups are finite simple groups that do not belong to the infinite families. They are called \emph{sporadic} because they do not arise as members of those parametrized families. The Tits group is treated separately as a small-parameter exception associated with a Lie-type family, rather than as one of these 26.
 
 The 26 sporadic groups are \cite{conway1985}:
 
 \begin{enumerate}
 \item Mathieu groups: $M_{11}, M_{12}, M_{22}, M_{23}, M_{24}$
 \item Conway groups: $Co_1, Co_2, Co_3$
+\item Janko groups: $J_1, J_2, J_3, J_4$
 \item McLaughlin group: $McL$
 \item Higman--Sims group: $HS$
 \item Held group: $He$
 \item Rudvalis group: $Ru$
-\item Suzuki group: $Su$
-\item Janko groups: $J_1, J_2, J_3, J_4$
+\item Sporadic Suzuki group: $Suz$
+\item O'Nan group: $O'N$
+\item Lyons group: $Ly$
+\item Thompson group: $Th$
+\item Harada--Norton group: $HN$
 \item Fischer groups: $Fi_{22}, Fi_{23}, Fi_{24}'$
 \item Baby Monster: $B$
 \item Monster (Fischer--Griess): $\mathbb{M}$
@@ -102,30 +106,30 @@ The largest sporadic group is the Monster $\mathbb{M}$, with order approximately
 The classification was assembled by many mathematicians over decades using a wide range of methods, including local analysis of subgroups and involution centralizers. Aschbacher and Smith classified the remaining quasi-thin case, closing a major gap in the program; their work was not by itself the entire classification proof.
 
 \subsection{What Was Stopping Progress}
-The original classification proof spanned roughly 15,000 pages across 500+ papers. Individual pieces had been proved by many different groups, but the quasi-thin case---groups whose 2-local structure satisfies certain constraints---sat at the intersection of several technically demanding threads: local analysis of 2-subgroups, permutation group methods, and representation-theoretic arguments. Each thread had grown enormously in complexity over the decades, and no single team had the breadth of expertise to close the final gap without new ideas about how groups with small 2-local subgroups interact with the families already classified. It was like assembling a 10,000-piece puzzle where 9,990 pieces are in place but the last 10 require understanding how they connect to every other section of the picture.
+The original classification proof is spread across hundreds of papers and thousands of pages. The quasithin case---groups whose 2-local structure satisfies particular constraints---required detailed work with 2-subgroups, permutation groups, and representation theory. Aschbacher and Smith's two-volume treatment of this case is about 1,221 pages. Their work closed a major remaining gap in the classification.
 
 \subsection{The Breakthrough}
-Aschbacher and Smith's 2004 completion combined deep knowledge of the entire classification with new structural results about groups of characteristic 2 type. The quasi-thin case was the final piece: groups that are ``almost'' thin (having very constrained local subgroups) but not quite. Their 2,000-page argument systematically eliminated every remaining possibility, leaving no gap in the classification. A second-generation project, led by Aschbacher, Lyons, and Solomon, is now rewriting the entire 15,000-page proof in a streamlined form of approximately 5,000 pages---like editing an encyclopedia down to a textbook while making sure no facts are lost.
+Aschbacher and Smith's 2004 work classified the quasithin case, a major remaining part of the proof. Their two-volume treatment is about 1,221 pages; it was not the entire classification proof. The separate second-generation project, developed by Gorenstein, Lyons, Solomon, and collaborators, is producing a more coherent proof in a series of volumes. Its projected length has often been estimated at about 5,000 pages, and the series remains in progress.
 
 \subsection{How It Works}
 
 \subsection{What Was Missing}
-By the 1980s, the classification of finite simple groups was declared essentially complete---with one critical gap remaining. The so-called \emph{quasi-thin groups} (groups whose 2-local structure satisfies certain constraints related to the characteristic~2 case) had not been fully classified. These groups were the last piece needed to close the proof that every finite simple group belongs to one of the known families. Without this case, the ``periodic table of symmetries'' had an unresolved blank entry.
+By the 1980s, much of the classification had been announced as complete, but the \emph{quasithin groups} (groups whose 2-local structure satisfies certain constraints) had not been fully classified. This was a major remaining case in the proof that every finite simple group belongs to the stated list.
 
 \subsection{Why Existing Methods Failed}
-The original classification proof spanned roughly 15,000 pages across 500+ papers by approximately 100 mathematicians. The quasi-thin case resisted resolution because it sits at the intersection of several technically demanding threads: local analysis of 2-subgroups, permutation group methods, and representation-theoretic arguments that each had grown enormously in complexity over the decades. Individual partial results (Gorenstein--Lyons--Solomon's series) handled many cases but could not close the final gap without new ideas about how groups with small 2-local subgroups interact with the families already classified.
+The original classification proof is distributed across hundreds of papers and thousands of pages by many mathematicians. The quasithin case involved local analysis of 2-subgroups, permutation group methods, and representation theory. Earlier work handled many cases, but Aschbacher and Smith's results were needed to close this major gap.
 
 \subsection{What Was Novel}
-Aschbacher and Smith's 2004 completion (spanning over 2,000 pages) settled the quasi-thin case by combining Aschbacher's deep knowledge of the classification with new structural results about groups of characteristic~2 type. The second-generation project, led by Aschbacher, Lyons, and Solomon, aims to rewrite the entire proof in a streamlined form of approximately 5,000 pages, correcting errors and modernizing the exposition. This ongoing effort uses updated techniques from modular representation theory, quasithin group theory, and computer-assisted verification where feasible.
+Aschbacher and Smith's two-volume work (about 1,221 pages) settled the quasithin case. The separate second-generation project, developed by Gorenstein, Lyons, Solomon, and collaborators, aims to present the proof more coherently in an AMS series. This rewrite is distinct from the work that closed the quasithin gap.
 
 \subsection{Student-Friendly Explanation}
-The classification theorem is like assembling a complete periodic table for all possible finite symmetries. By the 1980s, most of the table was filled in, but one row---the ``quasi-thin'' groups---remained incomplete. These are groups whose internal structure is delicate and doesn't fit neatly into the existing proof strategies. Aschbacher and Smith spent years closing this final gap, producing a 2,000-page argument that checked every remaining possibility. Now a team is rewriting the entire 15,000-page proof in a cleaner, shorter form---like editing an encyclopedia down to a textbook while making sure no facts are lost.
+The classification is like a periodic table for finite simple groups. Many families had been classified before the quasithin case was completed. Aschbacher and Smith's two-volume work closed that major gap, and a separate multi-volume project is working toward a more coherent presentation of the full proof.
 
 \subsection{Completion of the Classification (2004)}
 
-The classification theorem was announced as complete in 2004, when the remaining cases (primarily those involving groups of characteristic 2) were settled by Michael Aschbacher and Stephen Smith \cite{aschbacher2004}:
+The classification theorem is regarded as complete. Aschbacher and Smith's 2004 work settled the quasithin case, a major remaining part of the proof \cite{aschbacher2004}:
 
-\begin{theorem}[Aschbacher \& Smith, 2004 \cite{aschbacher2004}]
+\begin{theorem}[Classification of finite simple groups]
 The classification of finite simple groups is complete. Every finite simple group is one of the following:
 \begin{enumerate}
 \item A cyclic group of prime order
@@ -135,37 +139,37 @@ The classification of finite simple groups is complete. Every finite simple grou
 \end{enumerate}
 \end{theorem}
 
-The final case was the classification of \emph{quasi-thin groups} (groups with certain properties related to the 2-local structure). Aschbacher and Smith's proof spanned over 2000 pages.
+The quasithin case concerns groups with specified restrictions on their 2-local structure. Aschbacher and Smith treated it in a two-volume work of about 1,221 pages.
 
 \subsection{The Second Generation Project}
 
 After the classification was declared complete, a project began to rewrite the proofs in a more coherent and accessible form:
 
 \begin{itemize}
-\item \textbf{Goal}: Produce a streamlined proof of approximately 5,000 pages (down from 15,000).
-\item \textbf{Leaders}: Aschbacher, Smith, Gorenstein (deceased), Lyons, Solomon.
-\item \textbf{Status (2025)}: Significant progress has been made, but the project is ongoing. The revised proof is expected to be published in a series of volumes by the AMS.
+\item \textbf{Goal}: Present the classification proof in a more coherent series of AMS volumes; an overall length of about 5,000 pages has often been projected.
+\item \textbf{Project}: The GLS series was developed by Gorenstein, Lyons, Solomon, and collaborators. Aschbacher and Smith's quasithin volumes are a separate contribution to the overall proof.
+\item \textbf{Status}: The series has published substantial material and remains in progress.
 \end{itemize}
 
 \subsection{After the Proof}
 
-The classification of finite simple groups is complete. The final gap---the quasi-thin case---was closed by Aschbacher and Smith in 2004, and the theorem is now universally accepted. Every finite simple group is either cyclic of prime order, an alternating group, a group of Lie type, or one of the 26 sporadic groups. No exceptions exist.
+The classification of finite simple groups is complete. Aschbacher and Smith's 2004 work closed the major quasithin gap. Every finite simple group is cyclic of prime order, alternating, of Lie type, or one of the 26 sporadic groups, with the Tits group handled as a small-parameter Lie-type exception according to the convention used.
 
-The classification has had profound applications across mathematics. In coding theory, the sporadic groups provide the symmetry groups of the best known error-correcting codes. In cryptography, the structure of large simple groups underlies certain cryptographic protocols. The Monster group connects to modular forms through Monstrous Moonshine, and this connection has deepened with the Borcherds product formula and subsequent work on vertex operator algebras.
+The classification has applications throughout group theory and in areas where group actions matter. Specific sporadic groups occur as symmetries of objects in coding theory, including the Mathieu groups' connection with the Golay code. The Monster group connects to modular forms through Monstrous Moonshine, later proved in its principal form by Borcherds.
 
-The second-generation project---rewriting the original 15,000-page proof in a streamlined form of approximately 5,000 pages---is ongoing. This effort is important because the original proof is spread across hundreds of journals and involves contributions from roughly 100 mathematicians, making it difficult to verify as a whole. Completing the rewrite will provide a more accessible and reliable reference. Applications to physics, particularly the role of exceptional Lie algebras (closely related to the groups of Lie type) in string theory and conformal field theory, continue to be explored.
+The second-generation project is intended to make the proof easier to navigate by organizing results and supplying details that were scattered across the literature. Its progress is separate from the accepted status of the classification theorem. Connections between exceptional Lie algebras and mathematical physics are an active area, but are distinct from the classification theorem itself.
 
 \section{Impact}
 
 \begin{itemize}
 \item \textbf{Unification}: The classification unified dozens of disparate results in group theory into a single coherent picture.
 \item \textbf{Sporadic groups}: The discovery of the 26 sporadic groups (especially the Monster) led to unexpected connections with other areas (moonshine, string theory).
-\item \textbf{Applications}: The classification has applications to coding theory, cryptography, and the symmetry of mathematical objects.
-\item \textbf{Chemistry}: The classification helps explain molecular symmetry in chemistry.
+\item \textbf{Applications}: The theorem can reduce structural questions about finite groups to the known simple groups and their actions.
+\item \textbf{Coding theory}: Some sporadic groups appear as automorphism groups of important codes, including the Mathieu groups and the Golay code.
 \end{itemize}
 
 \begin{highlightbox}
-The classification of finite simple groups is often called the ``Big Theorem'' of group theory. It is the largest theorem ever proved, involving the work of approximately 100 mathematicians over 40 years.
+The classification of finite simple groups is often called the ``enormous theorem'' of group theory because its proof is distributed across a vast body of work by many mathematicians.
 \end{highlightbox}
 
 \section{Exercises}
@@ -205,13 +209,13 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 1981 & Harada identifies the Harada--Norton group as sporadic \cite{harada1981} \\ 
 1998 & Solomon completes the character table of the Baby Monster \cite{solomon1998} \\ 
 2004 & Aschbacher and Smith complete the quasi-thin case \cite{aschbacher2004} \\ 
-2004--2025 & Second generation project streamlines the proofs \cite{gls1994} \\ \bottomrule
+2004--present & Second-generation proof project continues in AMS volumes \\ \bottomrule
 \end{tabularx}
 
 \section{Citations}
 
 \begin{enumerate}
-\item Aschbacher, M., \& Smith, S. (2004). ``The classification of quasi-thin groups.'' In Handbook of Finite Simple Groups.
+\item Aschbacher, M., \& Smith, S. (2004). \emph{The Classification of Quasithin Groups}. Mathematical Surveys and Monographs, Volumes 111--112, American Mathematical Society.
 \item Gorenstein, D., Lyons, R., \& Solomon, R. (1994--1998). ``The classification of the finite simple groups.'' Mathematical Surveys and Monographs, Volumes 1--3, AMS.
 \item Wilson, R. A. (2009). ``The finite simple groups.'' Graduate Texts in Mathematics, 251, Springer.
 \item Aschbacher, M. (2004). ``The classification of finite simple groups.'' In Handbook of Finite Simple Groups.
