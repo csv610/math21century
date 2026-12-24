@@ -18,19 +18,19 @@
 \textbf{Example.} Take $n = 97$. Trial division checks divisors 2 through 9, finds none divide 97, and declares it prime. For $n = 104729$ (the 10,000th prime), trial division must check up to about 323---still feasible. But for a 200-digit number, trial division would take longer than the age of the universe. The AKS test, proved correct in 2002, gives the right answer for any number in polynomial time.
 
 \subsection{Formal}
-The AKS conjecture (now theorem) asks: is there a deterministic polynomial-time algorithm that correctly decides whether a given integer $n$ is prime or composite, without relying on any unproven assumptions?
+The AKS problem asks: is there a deterministic polynomial-time algorithm that correctly decides whether a given integer $n$ is prime or composite, without relying on any unproven assumptions?
 
 \subsection{Historical Context}
-The question was motivated by cryptography: RSA encryption relies on the difficulty of factoring, but key generation requires efficient primality testing. Before AKS, cryptographers relied on probabilistic tests.
+The question was motivated by cryptography: RSA encryption relies on the difficulty of factoring, but key generation requires efficient primality testing. Before AKS, implementations typically used fast probabilistic tests for key generation, while deterministic primality-proving methods such as ECPP and APR-CL were available for certification.
 
 \subsection{What Was Known}
-For centuries, trial division---checking every possible divisor---was the only method. It works but becomes impossibly slow for large numbers. In the 1970s and 1980s, probabilistic tests like Miller--Rabin were developed: they are extremely fast and almost always correct, but there is a tiny chance of error. The question of whether a fast, always-correct test existed was open for decades.
+For millennia, trial division---checking every possible divisor---was the standard general-purpose method. It works but becomes impossibly slow for large numbers. Number-theoretic tests from Fermat onward (Lucas tests, Pocklington, and later APR-CL and ECPP) improved matters greatly, but none had an unconditional polynomial-time worst-case bound for all inputs. In the 1970s and 1980s, probabilistic tests like Miller--Rabin and Solovay--Strassen were developed: they are extremely fast and almost always correct, but there is a tiny chance of error. The question of whether a fast, always-correct test existed was open for decades.
 
 \subsection{Why It Matters}
-Testing whether a number is prime is fundamental to cryptography. RSA encryption, which secures online banking and commerce, requires generating huge prime numbers. Before AKS, mathematicians relied on tests that were fast but could occasionally give wrong answers. A deterministic, always-correct, fast test was the holy grail.
+Testing whether a number is prime is fundamental to cryptography. RSA encryption, which secures online banking and commerce, requires generating huge prime numbers. Before AKS, fast general tests were probabilistic and could occasionally give wrong answers, while deterministic primality-proving methods had no proven polynomial-time worst-case bound. A deterministic, always-correct, fast test was the holy grail.
 
 \subsection{Simplified Version}
-For specific forms of numbers, fast primality tests already existed. Mersenne numbers ($2^p - 1$) can be tested using the Lucas--Lehmer test, and Proth's theorem handles numbers of the form $k \cdot 2^n + 1$. The challenge was a \emph{universal} deterministic test that works for \emph{all} numbers and runs in polynomial time---without relying on any unproven assumptions like the Extended Riemann Hypothesis.
+For specific forms of numbers, fast primality tests already existed. Mersenne numbers ($2^p - 1$, with $p$ prime) can be tested using the Lucas--Lehmer test, and Proth's theorem handles numbers of the form $k \cdot 2^n + 1$ with $k$ odd and $k < 2^n$. The challenge was a \emph{universal} deterministic test that works for \emph{all} numbers and runs in polynomial time---without relying on any unproven assumptions like the generalized Riemann Hypothesis.
 
 \section{Mathematical Theory}
 
@@ -69,9 +69,10 @@ The AKS algorithm (Agrawal, Kayal, Saxena, 2002) proceeds in several steps:
 
 \begin{enumerate}
 \item \textbf{Perfect power check}: Is $n = a^b$ for integers $a, b > 1$? If so, composite.
-\item \textbf{Find small factor}: Check if $\gcd(a, n) > 1$ for small $a$.
-\item \textbf{Size check}: If $n \leq r$, declare prime (where $r$ is a carefully chosen bound).
-\item \textbf{Polynomial congruence}: Check $(X + a)^n \equiv X^n + a \pmod{X^r - 1, n}$ for a range of values of $a$.
+\item \textbf{Choose $r$}: Find the smallest integer $r \geq 2$ for which $\operatorname{ord}_r(n)$ is defined (i.e., $\gcd(r,n)=1$) and $\operatorname{ord}_r(n) > (\log_2 n)^2$; if during the search $1<\gcd(r,n)<n$, declare composite.
+\item \textbf{Small factor check}: For $2 \leq a \leq \min(r, n-1)$, check whether $a$ divides $n$ (equivalently, $1 < \gcd(a,n) < n$). If so, composite.
+\item \textbf{Size check}: If $n \leq r$, declare prime.
+\item \textbf{Polynomial congruence}: Check $(X + a)^n \equiv X^n + a \pmod{X^r - 1, n}$ for $a = 1, 2, \ldots, \lfloor \sqrt{\phi(r)}\,\log_2 n \rfloor$, where $\phi$ is Euler's totient and $\operatorname{ord}_r(n)$ is the multiplicative order of $n$ modulo $r$.
 \end{enumerate}
 
 The key innovation was showing that a \emph{small} value of $r$ suffices, making the algorithm polynomial time.
@@ -89,21 +90,21 @@ Agrawal, Kayal, and Saxena's key idea: do not check $(X + a)^n \equiv X^n + a \p
 
 \subsection{How It Works}
 
-Before 2002, primality testing was split into two incompatible worlds. On one side stood fast algorithms that could be \emph{wrong}. Probabilistic tests like Miller--Rabin flip a coin (figuratively) for each candidate: they run in polynomial time but declare a number ``probably prime'' with a small but nonzero chance of error. For cryptography this was acceptable in practice---you can run the test 100 times and drive the error probability below any threshold---but a theoretical guarantee was impossible. On the other side stood algorithms that were always correct but \emph{slow}. Trial division is exponential: for a $d$-digit number you might need to check up to $10^{d/2}$ divisors. Even the fastest known deterministic methods at the time---elliptic curve primality proving (ECPP)---were only ``practically polynomial'' (heuristically $\tilde{O}((\log n)^4)$) and relied on unproven assumptions about the distribution of elliptic curve group orders.
+Before 2002, primality testing was split into two incompatible worlds. On one side stood fast algorithms that could be \emph{wrong}. Probabilistic tests like Miller--Rabin flip a coin (figuratively) for each candidate: they run in polynomial time but declare a number ``probably prime'' with a small but nonzero chance of error. For cryptography this was acceptable in practice---you can run the test 100 times and drive the error probability below any threshold---but a theoretical guarantee was impossible. On the other side stood algorithms that were always correct but \emph{had no proven polynomial-time worst-case bound}. Trial division is exponential: for a $d$-digit number you might need to check up to $10^{d/2}$ divisors. Even the practical primality-proving methods at the time---elliptic curve primality proving (ECPP) and APR-CL---were only ``practically polynomial'': ECPP has expected running time heuristically estimated as $\tilde{O}((\log n)^4)$, while APR-CL's analysis involves deep analytic results, and neither had a proven polynomial-time worst-case bound for all inputs.
 
-The key gap was therefore: \textbf{no known deterministic algorithm could prove primality in proven polynomial time, and it was widely believed that this might be impossible.} Many complexity theorists suspected that PRIMES might not be in P at all, or that proving it \emph{would} require resolving deep open questions like the Riemann Hypothesis.
+The key gap was therefore: \textbf{no known deterministic algorithm could prove primality in proven polynomial time for all inputs.} Whether PRIMES belongs to P was a long-standing open problem, and proving a deterministic polynomial-time algorithm without hypotheses such as the generalized Riemann Hypothesis (GRH) was a major challenge.
 
 Each previous approach hit a specific wall:
 
 \begin{itemize}
 \item \textbf{Fermat's test and its descendants} were undermined by Carmichael numbers---composites like $561 = 3 \cdot 11 \cdot 17$ that satisfy $a^{n-1} \equiv 1 \pmod{n}$ for every $a$ coprime to $n$. No choice of base could reliably distinguish them from primes.
-\item \textbf{Miller's deterministic test} (1976) is polynomial-time \emph{assuming} the Extended Riemann Hypothesis (ERH). It reduces the number of bases you need to check from all of $\mathbb{Z}_n^*$ to just $(\log n)^2$, but proving the ERH remains one of the deepest open problems in mathematics. The test is conditional, not unconditional.
-\item \textbf{Solovay--Strassen} avoids ERH but is probabilistic: it has a one-in-two error rate per round, and no finite number of rounds eliminates the error entirely.
-\item \textbf{Elliptic curve methods} (Goldwasser--Kilian 1986, Atkin--Morain 1993) are deterministic and have expected polynomial running time, but their polynomial-time guarantee is \emph{conditional on heuristics} about the probability that random elliptic curves yield large group orders. No proof that these heuristics always holds was known.
+\item \textbf{Miller's deterministic test} (1976) is polynomial-time \emph{assuming} the generalized Riemann Hypothesis (GRH, also called ERH). It reduces the number of bases needed from all of $\mathbb{Z}_n^*$ to $(\log n)^2$, but proving GRH remains one of the deepest open problems in mathematics. The test is conditional, not unconditional.
+\item \textbf{Solovay--Strassen} avoids GRH but is probabilistic: it has a one-in-two error rate per round, and no finite number of rounds eliminates the error entirely.
+\item \textbf{Elliptic curve methods} (Goldwasser--Kilian 1986, Atkin--Morain 1993) can prove primality unconditionally and are fast in practice. Goldwasser--Kilian is randomized, while ECPP's expected running time is only heuristically $\tilde{O}((\log n)^4)$; neither gives a proven polynomial-time worst-case bound for all inputs.
 \item \textbf{Special-form tests} (Lucas--Lehmer for Mersenne numbers, Proth's theorem for $k \cdot 2^n + 1$) are fast and unconditional, but they only work for numbers with a very specific algebraic structure. A general-purpose test was missing.
 \end{itemize}
 
-The fundamental obstacle was finding a purely algebraic characterization of primality that (a) is \emph{both necessary and sufficient}---not just one direction---and (b) can be checked using computations that scale polynomially with the number of digits. Every prior attempt either got the ``if and only if'' wrong (Fermat) or got it right but could not be checked efficiently without unproven assumptions (Miller, ECPP).
+The fundamental obstacle was finding a purely algebraic characterization of primality that (a) is \emph{both necessary and sufficient}---not just one direction---and (b) can be checked using computations that scale polynomially with the number of digits. Every prior approach either gave only a one-sided or incomplete characterization (Fermat), or gave an unconditional test without a proven polynomial-time worst-case bound (ECPP, APR-CL); Miller's polynomial-time deterministic test was conditional on GRH.
 
 Agrawal, Kayal, and Saxena's breakthrough was to realize that a beautiful identity from abstract algebra could serve as a \emph{perfect} primality test, and---crucially---that it could be made fast.
 
@@ -116,15 +117,23 @@ for every integer $a$. This follows from the binomial theorem and the fact that 
 This immediately gives a primality criterion: $n$ is prime if and only if $(X+a)^n \equiv X^n + a \pmod{n}$ as polynomials, for every $a$ coprime to $n$. The ``if'' direction is the hard part, and Agrawal--Kayal--Saxena proved it.
 
 \begin{theorem}[AKS Primality Test, 2002 \cite{agrawal2004}]
-There exists a deterministic algorithm that decides whether $n$ is prime in time $\tilde{O}((\log n)^6)$.
+There exists a deterministic algorithm that decides whether $n$ is prime in polynomial time. The initial manuscript gave a running time of $\tilde{O}((\log n)^{12})$, which was improved to $\tilde{O}((\log n)^{10.5})$ in the published version.
+\end{theorem}
+
+\begin{theorem}[Lenstra--Pomerance improvement \cite{lenstra2011}]
+There is a deterministic variant of AKS whose running time is bounded by
+\[
+(\log n)^6(2+\log\log n)^{c_0}
+\]
+for an absolute constant $c_0$; in particular, it runs in $\tilde{O}((\log n)^6)$.
 \end{theorem}
 
 The novelty was not the identity itself---it was known in algebra for over a century. The novelty was \emph{making it fast}. Na\"ively checking $(X+a)^n \pmod{X^r - 1, n}$ requires multiplying polynomials of degree up to $n$, which is too slow. The key ideas that made it polynomial were:
 
 \begin{enumerate}
-\item \textbf{Work modulo $X^r - 1$ for a \emph{small} $r$}. Reducing to degree $< r$ keeps polynomial multiplications manageable (each takes $\tilde{O}(r)$ time). The challenge is choosing $r$ small enough to be fast but large enough to make the test correct.
-\item \textbf{Choose $r$ so that the order of $n$ modulo $r$ is large}. Specifically, the algorithm finds $r$ such that $\operatorname{ord}_r(n) > (\log n)^2$. This ensures that if $n$ is composite, the algebraic contradictions propagate far enough to be detected.
-\item \textbf{Check only a polynomial number of values of $a$}. Instead of testing every $a$, checking $a = 1, 2, \ldots, \lceil \sqrt{\phi(r)} \log n \rceil$ (where $\phi$ is Euler's totient) suffices. This bounds the total work.
+\item \textbf{Work modulo $X^r - 1$ for a \emph{small} $r$}. Reducing to degree $< r$ keeps polynomial multiplications manageable (each takes $\tilde{O}(r)$ ring operations using fast polynomial multiplication). The challenge is choosing $r$ small enough to be fast but large enough to make the test correct.
+\item \textbf{Choose $r$ so that the order of $n$ modulo $r$ is large}. Specifically, the algorithm finds $r$ such that $\operatorname{ord}_r(n) > (\log_2 n)^2$. This ensures that if $n$ is composite, the algebraic contradiction propagates far enough to be detected. The existence of a suitably small $r$ (at most $\max(3,\lceil \log^5 n\rceil)$ in the standard analysis) is a number-theoretic lemma.
+\item \textbf{Check only a polynomial number of values of $a$}. Instead of testing every $a$, checking $a = 1, 2, \ldots, \lfloor \sqrt{\phi(r)} \log_2 n \rfloor$ (where $\phi$ is Euler's totient) suffices. This bounds the total work.
 \end{enumerate}
 
 Here is the intuition in plain language. To test whether $n$ is prime:
@@ -140,24 +149,27 @@ Think of it this way: \emph{composite numbers cannot consistently fake the Frobe
 
 \subsection{Complexity and Improvements}
 
-The original AKS paper ran in $\tilde{O}((\log n)^{12})$. Subsequent improvements dramatically reduced the running time:
+The original AKS manuscript gave $\tilde{O}((\log n)^{12})$, and the published \emph{Annals} version improved this to $\tilde{O}((\log n)^{10.5})$. Subsequent improvements reduced both the exponent and the constants:
 
 \begin{itemize}
-\item Bernstein (2003): practical optimizations, $\tilde{O}((\log n)^{12})$ with smaller constants.
-\item Lenstra and Pomerance (2011): obtained a deterministic bound of the form $(\log n)^6(2+\log\log n)^{c_0}$, for an absolute constant $c_0$ \cite{lenstra2011}.
-\item Cohen and Lenstra (2003): various structural optimizations \cite{bernstein2006}.
+\item Lenstra, Pomerance, Berrizbeitia, Cheng, and Bernstein (2002--2003) developed faster variants and practical optimizations; some analyses reduced the exponent to $\tilde{O}((\log n)^{7.5})$ using results from sieve theory.
+\item Lenstra and Pomerance (preliminary versions 2005 and 2011; published 2019) obtained a deterministic bound of the form $(\log n)^6(2+\log\log n)^{c_0}$ for an absolute constant $c_0$, i.e.\ $\tilde{O}((\log n)^6)$ \cite{lenstra2011}.
+\item Bernstein (2007) gave a randomized algorithm running in essentially quartic expected time, $\tilde{O}((\log n)^4)$, under the title ``Proving primality in essentially quartic random time'' \cite{bernstein2006}.
 \end{itemize}
 
-The algorithm's correctness proof uses deep algebraic number theory:
+The algorithm's correctness proof uses finite-field algebra and cyclotomic polynomials:
 
 \begin{enumerate}
-\item \textbf{Cyclotomic fields}: The proof studies splitting of primes in the $r$-th cyclotomic field $\mathbb{Q}(\zeta_r)$, using the fact that the Frobenius element controls how primes factor in extensions.
-\item \textbf{Order arguments}: The choice of $r$ ensures that if $n$ is composite and passes the polynomial tests, then $n$ must have a very specific algebraic structure---it must ``look like'' a prime in many cyclotomic extensions simultaneously.
-\item \textbf{Contradiction via irreducibility}: The proof shows that this structure is impossible for composite numbers: if $n$ is composite, the polynomial $X^r - 1$ would need to factor in a way that contradicts known results about cyclotomic polynomials.
+\item \textbf{Working ring}: Suppose a composite $n$ (not a perfect power) passes all five test steps. Let $G$ be the subgroup of the unit group of $(\mathbb{Z}/n\mathbb{Z})[X]/(X^r-1)$ generated by the elements $X+a$ for the tested values $a=1,\ldots,\lfloor\sqrt{\phi(r)}\log_2 n\rfloor$.
+\item \textbf{Lower bound on $|G|$}: Counting products of powers of the tested elements $X+a$ (using the size of the testing range and distinctness of the resulting polynomials) is the key combinatorial step: it shows that $|G|$ is larger than the upper bound obtained in the next item.
+\item \textbf{Upper bound via a prime factor}: Let $p$ be a prime divisor of $n$ and reduce modulo $p$. The map sends $G$ into a finite field $\mathbb{F}_p[X]/(\Phi_r(X))$ (or a suitable factor of the $r$-th cyclotomic polynomial $\Phi_r$); the degree of this field is at most $\phi(r)$. This gives an upper bound on $|G|$ in terms of $p$ and $r$.
+\item \textbf{Contradiction}: The choice $\operatorname{ord}_r(n) > (\log_2 n)^2$ makes the lower bound exceed the upper bound unless $n$ is a prime power. The perfect-power check rules out all prime powers, so $n$ must be prime.
 \end{enumerate}
 
+In particular, despite occasional descriptions in the literature, the proof does not require splitting primes in the number field $\mathbb{Q}(\zeta_r)$; its algebra is elementary, working with cyclotomic polynomials and finite fields.
+
 \begin{highlightbox}
-The AKS algorithm was the first \emph{general} deterministic polynomial-time primality test. It settled a decades-old open problem and proved unconditionally that PRIMES $\in$ P. While not the fastest in practice (probabilistic tests are still preferred for real-world applications), it is theoretically fundamental: it showed that primality is a property that can be checked in polynomial time, without any unproven assumptions. The proof introduced a novel bridge between computational complexity and algebraic number theory that continues to inspire research.
+The AKS algorithm was the first \emph{general} deterministic polynomial-time primality test. It settled a decades-old open problem and proved unconditionally that PRIMES $\in$ P. While not the fastest in practice (probabilistic tests and practical primality-proving methods like ECPP are still preferred for real-world applications), it is theoretically fundamental: it showed that primality is a property that can be checked in polynomial time, without any unproven assumptions. The proof introduced a novel use of finite-field algebra, cyclotomic polynomials, and multiplicative-order arguments in computational complexity.
 \end{highlightbox}
 
 \subsection{After the Proof}
@@ -166,14 +178,14 @@ The AKS result is completely settled: PRIMES $\in$ P is a theorem, and the quest
 
 However, the AKS algorithm is not practical. It is far too slow compared to probabilistic tests like Miller--Rabin, which are both faster and simple enough to implement. In real-world cryptography, nobody uses AKS. Its importance is theoretical: it settled a fundamental question about the boundary between efficient and inefficient computation. The proof also introduced new connections between algebraic number theory (cyclotomic fields, order of elements in multiplicative groups) and computational complexity that continue to inspire research.
 
-On the quantitative side, later analyses improved the original AKS bound. The Lenstra--Pomerance bound cited here is $(\log n)^6(2+\log\log n)^{c_0}$; different variants and soft-O conventions account for other exponents in the literature. A matching lower bound is not known.
+On the quantitative side, later analyses improved the original AKS bound. The Lenstra--Pomerance bound cited here is $(\log n)^6(2+\log\log n)^{c_0}$; different variants and soft-O conventions account for other exponents in the literature. All of these bounds establish the same qualitative theorem, PRIMES $\in$ P.
 
 \section{Impact}
 
 \begin{itemize}
 \item \textbf{Complexity theory}: Proved that PRIMES $\in$ P, resolving a major open problem.
-\item \textbf{Cryptography}: While not used in practice due to slower performance, it provides a theoretical foundation for primality testing.
-\item \textbf{Mathematical techniques}: The proof introduced novel use of cyclotomic polynomials and order arguments that have influenced other areas.
+\item \textbf{Cryptography}: While not used in practice due to slower performance, it provides a theoretical guarantee for primality testing and a benchmark for deterministic algorithms.
+\item \textbf{Mathematical techniques}: The proof introduced a novel use of finite-field algebra, cyclotomic polynomials, and multiplicative-order arguments that have influenced other areas.
 \end{itemize}
 
 \section{Computational Verification}
@@ -182,41 +194,133 @@ The AKS primality test can be implemented and verified computationally. The foll
 
 \subsection{The AKS Criterion in Python}
 
-The simplest version of the AKS test checks whether $(X+a)^n \equiv X^n + a \pmod{n}$ as polynomials.
+The simplest version of the AKS test checks whether $(X+a)^n \equiv X^n + a \pmod{n}$ as polynomials. Notice that the default base is $a=1$, which is always coprime to $n$ (using $a=2$ would fail for $n=2$).
 
 \begin{verbatim}
-from math import gcd
+from math import gcd, isqrt
 
-def aks_criterion(n, a=2):
-    """Check if n passes the AKS polynomial test for base a."""
+def aks_criterion(n, a=1):
+    """Check if n passes the degree-n AKS polynomial criterion."""
     # This degree-n check is not the fast AKS algorithm.
-    # The criterion requires gcd(a, n) = 1.
-    if n < 2 or gcd(a, n) != 1:
+    if n < 2:
         return False
-    # Expand (X + a)^n mod n as a polynomial
-    # Use the binomial theorem: coefficient of X^k is C(n,k) * a^(n-k)
+    a %= n
+    if gcd(a, n) != 1:
+        raise ValueError("base a must be coprime to n")
+    # Coefficient of X^k in (X+a)^n is C(n,k) * a^(n-k).
     coeffs = []
     binom = 1  # C(n, 0) = 1
     for k in range(n + 1):
-        coeff = (binom * pow(a, n - k, n)) % n
-        coeffs.append(coeff)
-        # Update binomial coefficient: C(n, k+1) = C(n, k) * (n - k) / (k + 1)
-        binom = (binom * (n - k) // (k + 1)) if k < n else 0
-
-    # Check: should equal X^n + a, i.e., coeff[0] = a mod n,
-    # coeff[n] = 1 mod n, all others = 0 mod n
+        coeffs.append((binom * pow(a, n - k, n)) % n)
+        if k < n:
+            binom = binom * (n - k) // (k + 1)
     for k in range(1, n):
-        if coeffs[k] % n != 0:
-            return False  # composite
-    return coeffs[0] % n == a % n and coeffs[n] % n == 1
+        if coeffs[k] != 0:
+            return False
+    return coeffs[0] == a % n and coeffs[n] == 1
+
+def is_prime_trial(n):
+    if n < 2:
+        return False
+    for p in range(2, isqrt(n) + 1):
+        if n % p == 0:
+            return False
+    return True
 
 # Test on small numbers
 for n in range(2, 50):
-    if aks_criterion(n):
-        assert all(n % p != 0 for p in range(2, int(n**0.5)+1) or n == p)
-        print(f"{n}: prime (AKS confirms)")
-    else:
-        print(f"{n}: composite")
+    aks = aks_criterion(n)
+    assert aks == is_prime_trial(n)
+    print(f"{n}: {'prime (AKS confirms)' if aks else 'composite'}")
+\end{verbatim}
+
+\subsection{The Full AKS Algorithm}
+
+The polynomial-time AKS algorithm works in the ring $(\mathbb{Z}/n\mathbb{Z})[X]/(X^r-1)$. The code below implements the steps from the algorithm outline and can be used to experiment with the choice of $r$.
+
+\begin{verbatim}
+from math import gcd, sqrt, log2
+
+def euler_phi(m):
+    result, x, p = m, m, 2
+    while p * p <= x:
+        if x % p == 0:
+            while x % p == 0:
+                x //= p
+            result -= result // p
+        p += 1
+    if x > 1:
+        result -= result // x
+    return result
+
+def poly_mul_mod(a, b, r, n):
+    """Multiply polynomials modulo X^r - 1 and modulo n."""
+    res = [0] * r
+    for i, ai in enumerate(a):
+        if ai:
+            for j, bj in enumerate(b):
+                if bj:
+                    res[(i + j) % r] = (res[(i + j) % r] + ai * bj) % n
+    return res
+
+def poly_pow_mod(base, exp, r, n):
+    res = [0] * r
+    res[0] = 1
+    while exp:
+        if exp & 1:
+            res = poly_mul_mod(res, base, r, n)
+        base = poly_mul_mod(base, base, r, n)
+        exp >>= 1
+    return res
+
+def is_perfect_power(n):
+    for b in range(2, n.bit_length()):
+        a = int(round(n ** (1.0 / b)))
+        for cand in (a - 1, a, a + 1):
+            if cand > 1 and cand ** b == n:
+                return True
+    return False
+
+def aks(n):
+    if n < 2:
+        return False
+    if is_perfect_power(n):
+        return False
+    # Find the smallest r with ord_r(n) > (log_2 n)^2.
+    r = 2
+    while True:
+        if gcd(n, r) == 1:
+            k, cur = 1, n % r
+            while cur != 1:
+                cur = (cur * n) % r
+                k += 1
+            if k > (log2(n) ** 2):
+                break
+        r += 1
+    # Check for small factors up to min(r, n-1).
+    for a in range(2, min(r, n - 1) + 1):
+        if n % a == 0:
+            return False
+    if n <= r:
+        return True
+    # Check polynomial congruences for a = 1 .. floor(sqrt(phi(r)) log_2 n).
+    limit = int(sqrt(euler_phi(r)) * log2(n))
+    for a in range(1, limit + 1):
+        base = [0] * r
+        base[0] = a % n
+        base[1] = 1  # polynomial X + a
+        lhs = poly_pow_mod(base, n, r, n)
+        rhs = [0] * r
+        rhs[n % r] = 1  # polynomial X^n
+        rhs[0] = (rhs[0] + a) % n  # plus a
+        if lhs != rhs:
+            return False
+    return True
+
+# Verify the full implementation against trial division on small inputs.
+for n in range(2, 300):
+    assert aks(n) == is_prime_trial(n)
+print("Full AKS matches trial division for 2 <= n < 300")
 \end{verbatim}
 
 \subsection{Carmichael Numbers: Fermat Test Fails}
@@ -224,6 +328,8 @@ for n in range(2, 50):
 Carmichael numbers pass the Fermat test for every base coprime to $n$, but fail the AKS test.
 
 \begin{verbatim}
+from math import gcd
+
 def fermat_test(n, a):
     """Fermat primality test: does a^(n-1) = 1 mod n?"""
     return pow(a, n - 1, n) == 1
@@ -233,41 +339,62 @@ for n in carmichael:
     # Fermat test passes for all coprime bases
     fermat_results = [fermat_test(n, a) for a in range(2, n) if gcd(a, n) == 1]
     all_pass = all(fermat_results)
-    # AKS test correctly identifies composite
+    # The naive AKS criterion correctly identifies compositeness
     aks_result = aks_criterion(n)
     print(f"{n}: Fermat all-pass={all_pass}, AKS prime={aks_result}")
 \end{verbatim}
 
 \subsection{Timing Comparison}
 
-Compare AKS with trial division and Miller--Rabin on small inputs.
+Compare the full AKS implementation with trial division and Miller--Rabin on a small input.
 
 \begin{verbatim}
 import time
 
 def trial_division(n):
-    if n < 2: return False
+    if n < 2:
+        return False
     for i in range(2, int(n**0.5) + 1):
-        if n % i == 0: return False
+        if n % i == 0:
+            return False
     return True
 
-# Time on a moderately large prime
-n = 104729  # 10000th prime
-start = time.time()
-aks_criterion(n)
-aks_time = time.time() - start
+def miller_rabin(n, bases=(2, 3, 5, 7, 11, 13, 17)):
+    """Miller--Rabin test. These bases are deterministic for small n."""
+    if n < 2:
+        return False
+    for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        if n % p == 0:
+            return n == p
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    for a in bases:
+        if a % n == 0:
+            continue
+        x = pow(a, d, n)
+        if x == 1 or x == n - 1:
+            continue
+        for _ in range(s - 1):
+            x = (x * x) % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
 
-start = time.time()
-trial_division(n)
-td_time = time.time() - start
-
-print(f"n = {n}")
-print(f"AKS time:              {aks_time:.4f}s")
-print(f"Trial division time:   {td_time:.4f}s")
+n = 1009  # small prime for illustration
+for name, fn in [("AKS", aks), ("Miller-Rabin", miller_rabin),
+                 ("Trial division", trial_division)]:
+    start = time.perf_counter()
+    result = fn(n)
+    elapsed = time.perf_counter() - start
+    print(f"{name:14s}: n={n}, result={result}, time={elapsed:.6f}s")
 \end{verbatim}
 
 \begin{highlightbox}
-Students should experiment with these scripts to observe: (1)~how Carmichael numbers fool the Fermat test but not AKS, (2)~how AKS scales compared to trial division, and (3)~the effect of choosing different values of $r$ in the full AKS algorithm.
+Students should experiment with these scripts to observe: (1)~how Carmichael numbers fool the Fermat test but not AKS, (2)~how full AKS compares with trial division and Miller--Rabin on small inputs, and (3)~how the choice of $r$ and the number of tested $a$-values affects the running time of the full AKS implementation.
 \end{highlightbox}
 
 \section{Exercises}
@@ -285,7 +412,7 @@ Explain why the polynomial congruence $(X+a)^n \equiv X^n + a \pmod{n}$ is a val
 \end{exercise}
 
 \begin{exercise}
-The AKS algorithm runs in $\tilde{O}((\log n)^6)$. If $n$ has $d$ digits, how does this compare to trial division? What is the practical implication?
+The Lenstra--Pomerance variant of AKS runs in $\tilde{O}((\log n)^6)$. If $n$ has $d$ digits, how does this compare to trial division? What is the practical implication?
 \end{exercise}
 
 
@@ -298,18 +425,18 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 \begin{tabularx}{\linewidth}{lX}
 \toprule
 \textbf{Year} & \textbf{Event} \\ \midrule
-1976 & Miller proposes a deterministic primality test (conditional on GRH) \\ 
-1976 & Rabin develops the Miller--Rabin probabilistic test \\ 
-1980s & Various probabilistic tests (Solovay--Strassen, Fermat test) \\ 
-2002 & Agrawal, Kayal, Saxena publish the AKS algorithm \cite{agrawal2004} \\ 
-2003 & Cohen and Lenstra optimize the algorithm \cite{bernstein2006} \\ 
-2011 & Lenstra and Pomerance obtain a deterministic bound of the form $(\log n)^6(2+\log\log n)^{c_0}$ \cite{lenstra2011} \\ \bottomrule
+1976 & Miller proposes a deterministic primality test (conditional on GRH) \\
+1977 & Solovay and Strassen introduce their probabilistic primality test \\
+1980 & Rabin develops the Miller--Rabin probabilistic test \\
+2002 & Agrawal, Kayal, and Saxena announce the AKS algorithm \cite{agrawal2004} \\
+2002--2003 & Lenstra, Pomerance, Berrizbeitia, Cheng, and Bernstein develop faster AKS variants and practical optimizations \\
+2005 (rev.\ 2011; published 2019) & Lenstra and Pomerance obtain the deterministic bound $(\log n)^6(2+\log\log n)^{c_0}$ \cite{lenstra2011} \\ \bottomrule
 \end{tabularx}
 
 \section{Citations}
 
 \begin{enumerate}
 \item Agrawal, M., Kayal, N., \& Saxena, N. (2004). ``PRIMES is in P.'' Annals of Mathematics, 160(2), 781--793.
-\item Lenstra, H. W., \& Pomerance, C. (2011). ``Highly robust error-correcting polynomial primality testing.'' Journal of the ACM, 58(1), Article 6.
-\item Bernstein, D. J. (2006). ``Speeding up the AKS primality test.'' In Algorithmic Number Theory.
+\item Lenstra, H. W., \& Pomerance, C. (2019). ``Primality testing with Gaussian periods.'' Journal of the European Mathematical Society, 21(4), 1229--1269. (Preliminary versions 2005 and 2011.)
+\item Bernstein, D. J. (2007). ``Proving primality in essentially quartic random time.'' Mathematics of Computation, 76(257), 389--403.
 \end{enumerate}
