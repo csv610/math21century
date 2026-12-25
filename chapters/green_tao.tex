@@ -20,7 +20,7 @@
 \subsection{Formal}
 
 The Green--Tao theorem answers the following question:
-\begin{theorem}[Green and Tao, 2004]
+\begin{theorem}[Green and Tao, announced 2004; published 2008]
 The prime numbers contain arbitrarily long arithmetic progressions. That is, for every $k \geq 1$, there exist primes $p_1, p_2, \ldots, p_k$ and a positive integer common difference $d$ such that
 \[
 p_i = p_1 + (i-1)d \quad \text{for } i = 1, \ldots, k.
@@ -166,7 +166,7 @@ These are examples, not claims of record length or minimality.
 primes = sieve_of_eratosthenes(100000)
 gaps = [primes[i+1] - primes[i] for i in range(len(primes)-1)]
 
-print(f"Prime gap statistics (primes up to 10^6):")
+print(f"Prime gap statistics (primes up to 10^5):")
 print(f"  Number of gaps: {len(gaps)}")
 print(f"  Mean gap: {sum(gaps)/len(gaps):.2f}")
 print(f"  Min gap: {min(gaps)}")
@@ -183,7 +183,7 @@ Students should run these scripts to observe: (1)~long APs of primes exist but a
 \section{Exercises}
 
 \begin{exercise}[Basic]
-Find a 5-term arithmetic progression of primes. How many such progressions exist with largest term less than 1000?
+Find a 5-term arithmetic progression of primes. How many increasing 5-term progressions (counting each progression once by its first term and positive common difference) have largest term less than 1000?
 \end{exercise}
 
 \begin{exercise}[Intermediate]
@@ -215,7 +215,7 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 2004 & Green and Tao announce the theorem \cite{greentao2008} \\ 
 2008 & Green and Tao's paper published in Annals of Mathematics \\ 
 2008 & Tao and Ziegler publish the polynomial progression theorem \\ 
- & Quantitative bounds remain a separate research question \\ \bottomrule
+Ongoing & Quantitative bounds for the least location remain a separate question \\ \bottomrule
 \end{tabularx}
 
 \section{Citations}

@@ -7,36 +7,36 @@
 
 \subsection{Informal}
 
-\textbf{Background.} Every curved surface has a natural measure of how much it bends at each point. For a donut-shaped surface (a torus), you can sum up this bending over the entire surface to get a single number called the Willmore energy. A perfectly smooth, symmetric torus has a lower energy than a wrinkled or distorted one.
+\textbf{Background.} Every curved surface has a natural measure of how much it bends at each point. For a torus, integrating this bending over the whole surface gives the Willmore energy.
 
-\textbf{Given.} You are given any donut-shaped surface, however distorted, twisted, or self-intersecting it may be, living in three-dimensional space.
+\textbf{Given.} You are given a closed surface of positive genus immersed in three-dimensional space.
 
-\textbf{Goal.} Determine the smallest possible Willmore energy that any donut-shaped surface can achieve, and identify which surface achieves it.
+\textbf{Goal.} Prove that its Willmore energy is at least $2\pi^2$, with equality only for conformal images of the Clifford torus.
 
-\textbf{Constraints.} The surface must be a torus (genus 1). It may self-intersect. The energy is computed from the surface's curvature at every point, averaged over the whole surface. The bound must hold for all tori, with no exceptions.
+\textbf{Constraints.} The surface is closed, immersed, and has genus at least 1. The energy is the integral of squared mean curvature over the surface, not an average.
 
-\textbf{Example.} A perfectly round, symmetric torus (like a smooth doughnut) has Willmore energy $2\pi^2 \approx 19.74$. A lumpy, distorted torus has higher energy. The question is whether $2\pi^2$ is the absolute minimum, or whether some cleverly deformed torus could achieve a lower energy.
+\textbf{Example.} The torus of revolution obtained by stereographically projecting the Clifford torus has energy $2\pi^2 \approx 19.74$. The conjecture says no closed positive-genus surface has lower energy.
 
 \subsection{Formal}
 \begin{conjecture}[Willmore, 1965]
-For any immersed torus $T^2 \subset \mathbb{R}^3$,
+For every closed immersed surface $\Sigma \subset \mathbb{R}^3$ of genus at least $1$,
 \[
-\mathcal{W}(T^2) \ge 2\pi^2.
+\mathcal{W}(\Sigma) \ge 2\pi^2.
 \]
 Equality holds for the Clifford torus in $S^3$ (stereographically projected to $\mathbb{R}^3$).
 \end{conjecture}
 
 \subsection{Historical Context}
-Willmore conjectured this in 1965. It became a central problem in geometric analysis, connecting conformal geometry, integrable systems, and algebraic geometry. The conjecture resisted all attempts for 47 years.
+Willmore conjectured the torus inequality in 1965. Marques and Neves announced their proof in 2012, and the paper appeared in 2014.
 
 \subsection{What Was Known}
-Willmore conjectured in 1965 that the minimum energy is $2\pi^2$, achieved by the Clifford torus. Li and Yau proved in 1993 that non-embedded tori have energy at least $2\pi^2$. Ros proved the conjecture for tori of revolution in 2005. But the general case---for all tori, including self-intersecting ones---remained open for 47 years.
+Willmore conjectured in 1965 that the minimum energy among immersed tori is $2\pi^2$, achieved by the Clifford torus. Li and Yau proved in 1982 that a closed immersed surface with a self-intersection has energy at least $8\pi$ \cite{liyau1982}. The embedded torus case remained open until Marques and Neves proved it.
 
 \subsection{Why It Matters}
 The Willmore energy measures how much a surface deviates from being round---it is the natural measure of ``smoothness'' for curved surfaces. It appears in physics (the elasticity of cell membranes), computer graphics (smoothing 3D models), and biology (the shape of red blood cells). Understanding its minimum value reveals fundamental truths about the geometry of surfaces.
 
 \subsection{Simplified Version}
-For spheres (genus 0), the answer is classical: the round sphere minimizes the Willmore energy, achieving the value $4\pi$. The torus (genus 1) is the next-simplest surface, and Willmore conjectured that the Clifford torus---a perfectly symmetric torus living in 4-dimensional space---minimizes the energy among all tori. This was proved by Marques and Neves in 2014.
+For spheres (genus 0), the round sphere minimizes the Willmore energy, achieving $4\pi$. For every positive genus, the conjectured lower bound is $2\pi^2$, attained by the Clifford torus of genus 1. Marques and Neves proved the inequality for all positive genus in 2012 (published in 2014); Li--Yau’s multiplicity estimate covers nonembedded immersions.
 
 \section{Mathematical Theory}
 
@@ -72,52 +72,52 @@ It is minimal in $S^3$. Its stereographic projection is a torus in $\mathbb{R}^3
 
 \subsection{The Big Idea}
 
-Imagine you want to prove that no donut shape can be smoother (lower Willmore energy) than the perfectly symmetric Clifford torus. The obvious approach---minimize the energy directly---fails because the space of all donut shapes is infinite-dimensional and wildly complicated. You cannot just ``optimize'' over all tori.
+The central problem is to show that no closed positive-genus surface has lower energy than the Clifford torus. Marques and Neves use a canonical family of surfaces and an area min-max theorem; a separate Li--Yau estimate handles self-intersections.
 
-Marques and Neves associate a canonical family of surfaces in $S^3$ to each immersed torus. The family is built from conformal transformations of the torus, and its maximal area is bounded above by the torus's Willmore energy. They then prove that this family must contain a surface of area at least $2\pi^2$. Thus the lower bound for the family gives the desired lower bound for the original torus. The min-max argument supplies this area threshold; it does not infer a bound for every torus merely from one high-energy surface in an unrelated sweepout.
+For an embedded positive-genus surface, Marques and Neves associate a canonical family in $S^3$, built from conformal transformations. Its maximal area is bounded above by the original surface's Willmore energy. Their min-max theorem gives a lower bound of $2\pi^2$ for this family, proving the inequality. Nonembedded immersions already satisfy the stronger Li--Yau bound $8\pi$.
 
 \subsection{What Was Stopping Progress}
 
-Previous approaches tried to minimize the Willmore energy directly, but the space of immersed tori is infinite-dimensional with complicated topology. A minimizing sequence might degenerate into something that is not a torus at all. Li and Yau (1993) proved the bound for non-embedded tori---but the most important case (embedded tori) was exactly what they excluded. Ros (2005) handled tori of revolution---but those are a very special subclass. The fundamental obstacle was that variational methods could not control the topology of the minimizer: how do you guarantee a minimizing sequence stays within the right genus? Every approach was either too local (analyzing one surface at a time) or too global (trying to control the entire moduli space at once).
+Earlier results handled special cases. Li and Yau's 1982 multiplicity estimate gives $\mathcal W\geq8\pi$ for a surface with a self-intersection \cite{liyau1982}, but leaves embedded tori as the central case. The challenge was to use global variational information while retaining control over the topology.
 
 \subsection{The Breakthrough}
 
-Marques and Neves used Almgren--Pitts min-max theory for the area functional in $S^3$, together with the canonical family associated to a torus. A positive-genus min-max argument gives the area threshold $2\pi^2$; comparing this threshold with the maximal area in the canonical family yields the Willmore inequality.
+For embedded positive-genus surfaces, Marques and Neves use Almgren--Pitts min-max theory for area in $S^3$. A canonical family has maximal area at most the Willmore energy, while a min-max theorem gives a lower bound of $2\pi^2$. Li--Yau’s $8\pi$ bound handles nonembedded immersions.
 
 \subsection{How It Works}
 
-The breakthrough of Marques and Neves (2014) \cite{marquesneves2014} was to apply \textbf{Almgren--Pitts min-max theory} for area in $S^3$ to a canonical family associated with each torus, turning a min-max area lower bound into a Willmore-energy bound.
+Marques and Neves (announced in 2012, published in 2014) applied \textbf{Almgren--Pitts min-max theory} to canonical families associated with embedded positive-genus surfaces.
 
 The key ideas are:
 
 \begin{enumerate}
 \item \textbf{Min-max lower bound.} The width of the positive-genus min-max class is at least $2\pi^2$. The classification of low-index minimal surfaces in $S^3$ is a key ingredient in proving this estimate.
 
-\item \textbf{Canonical family comparison.} For an immersed torus $\Sigma$, the canonical family consists of surfaces in $S^3$ obtained from conformal images of $\Sigma$. Its maximal area is bounded above by $\mathcal{W}(\Sigma)$, and the min-max lower bound forces that maximum to be at least $2\pi^2$.
+\item \textbf{Canonical family comparison.} For an embedded positive-genus surface $\Sigma$, the canonical family consists of surfaces in $S^3$ obtained from conformal images of $\Sigma$. Its maximal area is at most $\mathcal{W}(\Sigma)$, and the min-max lower bound therefore gives $\mathcal{W}(\Sigma)\geq2\pi^2$. Li--Yau gives the stronger bound for nonembedded immersions.
 
 \end{enumerate}
 
-The proof does not directly run min-max on the fourth-order Willmore functional. It uses the area min-max theory for minimal surfaces in $S^3$, together with the conformal invariance of Willmore energy and the canonical-family construction.
+The proof does not directly run min-max on the fourth-order Willmore functional. It uses area min-max theory for minimal surfaces in $S^3$, together with conformal invariance and the canonical-family construction. Li--Yau's estimate extends the result from embedded surfaces to immersions with self-intersections.
 
-\begin{theorem}[Marques-Neves \cite{marquesneves2014}]
-The Willmore conjecture is true: $\mathcal{W}(T^2) \ge 2\pi^2$ for any immersed torus $T^2 \subset \mathbb{R}^3$, with equality only for the Clifford torus (up to conformal transformations).
+\begin{theorem}[Marques--Neves \cite{marquesneves2014}]
+For every closed immersed surface $\Sigma \subset \mathbb{R}^3$ of genus at least $1$, $\mathcal{W}(\Sigma) \ge 2\pi^2$, with equality only for a conformal image of the Clifford torus.
 \end{theorem}
 
 \begin{highlightbox}
-The proof is a tour de force of geometric measure theory: it combines Almgren-Pitts min-max, conformal geometry, and the classification of minimal surfaces in $S^3$ to solve a 47-year-old problem.
+The proof combines Almgren--Pitts min-max theory, conformal geometry, and results about minimal surfaces in $S^3$.
 \end{highlightbox}
 
 \subsection{After the Proof}
 
-The Willmore conjecture is completely settled: Marques and Neves proved that every immersed torus in $\mathbb{R}^3$ has Willmore energy at least $2\pi^2$, with equality only for the Clifford torus. The proof is complete and no further cases or refinements of the original conjecture are needed.
+The Willmore conjecture is settled: every closed immersed surface of positive genus in $\mathbb{R}^3$ has Willmore energy at least $2\pi^2$, with equality only for conformal images of the Clifford torus.
 
 The proof also strengthened the role of min-max methods in geometric analysis. In this argument, the area min-max theory is combined with conformal geometry to address a problem about Willmore energy. The connection between Willmore energy, conformal geometry, and integrable systems continues to yield new insights.
 
-The natural open questions concern higher-genus surfaces. What is the minimum Willmore energy for an immersed surface of genus $g \ge 2$? This is known as the higher-genus Willmore problem, and the lower bound $\mathcal W\geq 2\pi^2$ holds for positive genus, while identifying minimizers for each fixed genus is a separate question. The Willmore energy of non-orientable surfaces (such as the real projective plane) is also not fully understood. Determining whether the min-max approach can be extended to these settings, or whether fundamentally new ideas are needed, is an active area of research in geometric analysis.
+For genus $g\geq2$, the lower bound $\mathcal W\geq2\pi^2$ is known, but the minimum within each fixed genus and the minimizing surfaces remain open questions. Nonorientable surfaces have their own Willmore minimization problems.
 
 \section{Impact}
 \begin{itemize}
-\item \textbf{Geometric analysis}: Almgren-Pitts min-max became the standard tool for Willmore-type problems.
+\item \textbf{Geometric analysis}: The proof demonstrates how Almgren--Pitts area min-max methods can resolve a problem about Willmore energy.
 \item \textbf{Integrable systems}: Willmore surfaces are related to soliton equations; the Clifford torus corresponds to a finite-gap solution.
 \item \textbf{Conformal geometry}: The Willmore energy is the natural energy for conformal immersions.
 \item \textbf{Physics}: Willmore energy appears in membrane elasticity (Helfrich energy).
@@ -130,11 +130,11 @@ Compute the Willmore energy of the Clifford torus in $\mathbb{R}^3$ (stereograph
 \end{exercise}
 
 \begin{exercise}[Intermediate]
-Show that the Willmore energy is conformally invariant in $\mathbb{R}^3$. Why does this fail in higher dimensions?
+Show that the Willmore energy of a closed surface is invariant under conformal transformations of $\mathbb{R}^3$. What power of mean curvature gives the analogous scale-invariant functional for an $m$-dimensional submanifold?
 \end{exercise}
 
 \begin{exercise}[Advanced]
-Explain how Almgren-Pitts min-max produces a minimal surface in $S^3$ from a given sweepout of a torus.
+Explain how a canonical family associated to an embedded positive-genus surface leads to the min-max lower bound in $S^3$.
 \end{exercise}
 
 \section{Timeline}
@@ -143,16 +143,16 @@ Explain how Almgren-Pitts min-max produces a minimal surface in $S^3$ from a giv
 \toprule
 \textbf{Year} & \textbf{Event} \\ \midrule
 1965 & Willmore conjectures $2\pi^2$ lower bound for tori \\ 
-1993 & Li-Yau proves $\mathcal{W} \ge 2\pi^2$ for non-embedded tori \\ 
-2005 & Ros proves Willmore conjecture for tori of revolution \\ 
-2012--2014 & Marques--Neves prove Willmore conjecture (preprint 2012, published 2014) \\
-2014 & Marques and Neves prove the Willmore conjecture \\ \bottomrule
+1982 & Li--Yau prove the $8\pi$ lower bound for immersed surfaces with self-intersections \\
+2012--2014 & Marques and Neves announce and publish the Willmore proof \\
+\bottomrule
 \end{tabularx}
 
 \section{Citations}
 
 \begin{enumerate}
 \item Marques, F. C., \& Neves, A. (2014). ``Min-max theory and the Willmore conjecture.'' Annals of Mathematics, 179(2), 683--782.
-\item Willmore, T. J. (1965). ``Note on embedded surfaces.'' Anais da Academia Brasileira de Ciências, 37, 475--478.
+\item Li, P., \& Yau, S.-T. (1982). ``A new conformal invariant and its applications to the Willmore conjecture and the first eigenvalue of compact surfaces. \emph{Inventiones Mathematicae}, 69, 269--292.
+\item Willmore, T. J. (1965). ``Note on embedded surfaces. Anais da Academia Brasileira de Ciências, 37, 475--478.
 \item Simon, L. (1993). ``Existence of surfaces minimizing the Willmore functional.'' Communications in Analysis and Geometry, 1(2), 281--326.
 \end{enumerate}

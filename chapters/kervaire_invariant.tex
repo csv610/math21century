@@ -15,27 +15,27 @@
 
 \textbf{Constraints.} The manifold must be framed (equipped with a consistent trivialization of its tangent bundle). The Kervaire invariant is only defined in dimensions of the form $2^k - 2$ (dimensions 2, 6, 14, 30, 62, 126, 254, and so on). In other dimensions, no framed manifold can have Kervaire invariant 1.
 
-\textbf{Example.} Framed manifolds with Kervaire invariant 1 are known in dimensions 2, 6, 14, 30, and 62. Whether one exists in dimension 126 remains open.
+\textbf{Example.} Framed manifolds with Kervaire invariant 1 are known in dimensions 2, 6, 14, 30, and 62. A framed manifold with Kervaire invariant one also exists in dimension 126, as shown by Lin, Wang, and Xu.
 
 \subsection{Formal}
 For which dimensions $n$ does there exist a framed manifold with Kervaire invariant equal to 1?
 
-Such manifolds exist in dimension 2 (trivially), and have been constructed in dimensions 6, 14, 30, and 62. The possible dimensions are:
+Such manifolds exist in dimensions 2, 6, 14, 30, 62, and 126. Browder's theorem restricts the possible dimensions to:
 \[2, 6, 14, 30, 62, 126, 254, \ldots\]
 
-The dimension-126 case remains open. Hill, Hopkins, and Ravenel proved nonexistence in dimensions $2^k-2$ for $k\geq 8$, beginning with 254.
+Lin, Wang, and Xu established existence in dimension 126. Hill, Hopkins, and Ravenel proved nonexistence in dimensions $2^k-2$ for $k\geq 8$, beginning with 254.
 
 \subsection{Historical Context}
 The Kervaire invariant problem sat at the intersection of algebraic topology and differential topology. It was a deceptively simple question about the existence of certain manifolds, but its resolution required some of the deepest machinery in stable homotopy theory.
 
 \subsection{What Was Known}
-Examples are known in dimensions 2, 6, 14, 30, and 62. In 1969, Browder proved that Kervaire invariant 1 can occur only in dimensions $2^k-2$. Hill, Hopkins, and Ravenel later ruled out all cases with $k\geq 8$, leaving dimension 126 ($k=7$) unresolved.
+Examples are known in dimensions 2, 6, 14, 30, and 62. In 1969, Browder proved that Kervaire invariant 1 can occur only in dimensions $2^k-2$. Hill, Hopkins, and Ravenel ruled out all cases with $k\geq 8$. Lin, Wang, and Xu resolved the last candidate, dimension 126 ($k=7$), in a 2024 preprint.
 
 \subsection{Why It Matters}
 The Kervaire invariant question touches the deepest layers of topology---the study of shapes and spaces. Understanding which dimensions admit exotic structures helps mathematicians classify all possible geometric objects, much like the periodic table classifies chemical elements. The result also connects to string theory and quantum field theory, where the dimension of spacetime matters.
 
 \subsection{Simplified Version}
-Examples with Kervaire invariant 1 are known in dimensions 2, 6, 14, 30, and 62. The dimension-126 case remains open; Hill--Hopkins--Ravenel ruled out the candidate dimensions $2^k-2$ for $k\geq8$.
+Examples with Kervaire invariant 1 exist exactly in dimensions 2, 6, 14, 30, 62, and 126. Hill--Hopkins--Ravenel ruled out the candidate dimensions $2^k-2$ for $k\geq8$.
 
 \section{Mathematical Theory}
 
@@ -56,7 +56,7 @@ Given a framed manifold $M^{2k}$ of dimension $2k$, the Kervaire invariant is de
 The Kervaire invariant $\theta(M) \in \mathbb{Z}/2$ of a framed manifold $M$ measures whether the manifold can be ``knotted'' in a specific way.
 \end{definition}
 
-The invariant is defined as follows: let $M$ be a framed manifold of dimension $2k$. The framing gives a trivialization of the stable normal bundle, which yields a map $M \to \Omega^\infty S^\infty$. The Kervaire invariant is the Arf invariant of the quadratic form on $H^k(M; \mathbb{Z}/2)$ induced by the framing.
+The stable framing gives the quadratic refinement on $H^{2m+1}(M;\mathbb{F}_2)$; its Arf invariant is the Kervaire invariant. This invariant is defined for dimensions congruent to $2$ modulo $4$.
 
 \subsection{Browder's Theorem (1969)}
 
@@ -66,13 +66,13 @@ If a framed manifold has Kervaire invariant 1 in dimension $n$, then $n = 2^k - 
 
 This reduced the problem to checking whether the invariant is 1 in dimensions $2, 6, 14, 30, 62, 126, 254, \ldots$
 
-\subsection{The Remaining Case}
+\subsection{Status of the Candidate Dimensions}
 
-The dimensions $2, 6, 14, 30, 62$ were known to admit manifolds with Kervaire invariant 1. The dimension-126 case ($k=7$) remains open; Hill--Hopkins--Ravenel ruled out candidate dimensions for $k\geq8$, starting at 254.
+Manifolds with Kervaire invariant one exist exactly in dimensions $2,6,14,30,62,126$. The Lin--Wang--Xu result settles $126$; Hill--Hopkins--Ravenel ruled out candidate dimensions for $k\geq8$, starting at 254.
 
 \subsection{Stable Homotopy Groups and the Adams Spectral Sequence}
 
-The problem is deeply connected to the stable homotopy groups of spheres $\pi_*^S$. The Kervaire invariant one problem is equivalent to asking whether certain elements $\theta_j$ exist in $\pi_{2^{j+1}-2}^S$ for $j \geq 8$.
+The problem is deeply connected to the stable homotopy groups of spheres $\pi_*^S$. The Kervaire invariant one problem is equivalent to asking whether certain elements $\theta_j$ exist in $\pi_{2^{j+1}-2}^S$. The classes for $j=1,2,3,4,5$ and $j=6$ exist; Hill--Hopkins--Ravenel proved that none exist for $j\geq7$.
 
 The \emph{Adams spectral sequence} is the primary computational tool:
 \begin{equation}
@@ -80,86 +80,77 @@ E_2^{s,t} = \operatorname{Ext}_{\mathcal{A}}^{s,t}(\mathbb{F}_2, \mathbb{F}_2) \
 \end{equation}
 where $\mathcal{A}$ is the mod-2 Steenrod algebra.
 
-The elements $\theta_j$ (if they exist) would be detected by certain classes $h_j^2$ in the $E_2$-page of the Adams spectral sequence. The question is whether these classes survive to $E_\infty$.
+The elements $\theta_j$ are detected by classes $h_j^2$ in the $E_2$-page of the Adams spectral sequence. Their existence is equivalent to the survival of these classes to $E_\infty$.
 
 \section{The Solution}
 
 \subsection{The Big Idea}
 
-Hill, Hopkins, and Ravenel constructed a highly structured $C_8$-equivariant spectrum and used equivariant stable homotopy theory to obstruct Kervaire invariant one classes. Their argument uses equivariant homotopy fixed-point and geometric fixed-point methods together with periodicity and vanishing results. It is not a direct computation in ordinary topological modular forms; the dimension-126 case is not ruled out by their theorem.
+Hill, Hopkins, and Ravenel used equivariant stable homotopy theory to prove that no Kervaire invariant one element exists in dimensions $2^k-2$ for $k\geq8$. Their theorem left dimension 126 open. Lin, Wang, and Xu later proved that the class $h_6^2$ survives in the Adams spectral sequence, giving a Kervaire invariant one element in the 126-stem.
 
 \subsection{What Was Stopping Progress}
 
-After Browder's 1969 theorem confined the possible dimensions to
-\[
-2,6,14,30,62,126,254,\ldots\qquad (2^k-2),
-\]
-the first five cases were settled by explicitly constructing manifolds with Kervaire invariant one. But dimension 126 and above resisted all attacks. The problem was deeply strange: each dimension was independent of the previous ones, so no induction was possible. Proving an object does \emph{not} exist is inherently harder than proving one does: you need a universal negative statement. The Adams spectral sequence---the workhorse of stable homotopy theory---could be carried out explicitly in low dimensions but became intractable beyond 62. Higher-order tools like Toda brackets could not reach far enough. Stable homotopy theory lacked a cohomological theory powerful enough to detect the elements but structured enough to allow non-existence proofs.
+Browder's theorem reduced the question to dimensions $2^k-2$. Examples in dimensions 2 through 62 were constructed over time, and Hill--Hopkins--Ravenel ruled out all candidate dimensions from 254 onward. The remaining issue was the survival of the class $h_6^2$ in the Adams spectral sequence, which detects the possible 126-dimensional example.
 
 \subsection{The Breakthrough}
 
-Hill, Hopkins, and Ravenel constructed a map from the stable homotopy of spheres into a different cohomological universe---topological modular forms (TMF)---where the computations are tractable. TMF has a multiplicative structure that forces the Kervaire invariant one elements to map to zero in dimensions 126 and above. Because TMF is sensitive enough to detect these elements when they exist (verified in low dimensions), their vanishing in TMF implies they vanish in stable homotopy too. The radar found nothing, so there is nothing to find.
+The final case was settled by Lin, Wang, and Xu, who proved that $h_6^2$ is a permanent cycle in the Adams spectral sequence. Browder's criterion then gives a framed manifold with Kervaire invariant one in dimension 126. Their proof combines stable homotopy theory with extensive computer-assisted Adams spectral sequence calculations.
 
 \subsection{How It Works}
 
-The Hill--Hopkins--Ravenel proof introduced new equivariant stable homotopy methods to obstruct the relevant elements in high dimensions.
+The story has two parts: Hill--Hopkins--Ravenel excluded candidate classes in dimensions 254 and above, and Lin--Wang--Xu proved the remaining class in dimension 126 survives.
 
 \begin{enumerate}
 \item \textbf{Equivariant spectra:} The authors built a structured $C_8$-equivariant spectrum tailored to the Kervaire invariant problem.
 
-\item \textbf{The equivariant construction:} To make TMF work as a detector, Hill, Hopkins, and Ravenel developed \emph{equivariant} versions of TMF---cohomology theories that incorporate the actions of finite groups. The group $\mathbb{Z}/2$ acts on the relevant spaces, and by working equivariantly, one can construct maps from the sphere spectrum to TMF that carry more information than the non-equivariant maps.
+\item \textbf{The obstruction:} Equivariant stable homotopy methods rule out Kervaire invariant one elements for candidate dimensions indexed by $k\geq8$.
 
-\item \textbf{The obstruction:} Equivariant homotopy-theoretic vanishing and periodicity arguments rule out Kervaire invariant one elements for the candidate dimensions indexed by $k\geq8$.
+\item \textbf{The last case:} Lin, Wang, and Xu use Adams spectral sequence calculations to prove that $h_6^2$ survives, settling dimension 126.
 \end{enumerate}
 
 \begin{theorem}[Hill--Hopkins--Ravenel, 2016 \cite{hill2016}]
-There is no framed manifold with Kervaire invariant one in dimension $2^k-2$ for $k\geq8$ (that is, dimensions 254 and above in this sequence). The case $k=7$, dimension 126, remains unresolved.
+There is no framed manifold with Kervaire invariant one in dimensions $2^k-2$ for $k\geq8$ (254 and above).
 \end{theorem}
 
-Thus known examples occur in dimensions 2, 6, 14, 30, and 62; dimension 126 remains open.
+\begin{theorem}[Lin--Wang--Xu, 2024 preprint \cite{lin2024kervaire}]
+The class $h_6^2$ survives in the Adams spectral sequence. Consequently, a framed manifold with Kervaire invariant one exists in dimension 126.
+\end{theorem}
+
+Thus examples occur exactly in dimensions 2, 6, 14, 30, 62, and 126.
 
 \begin{highlightbox}
-The proof was a tour de force of modern algebraic topology. It combined topological modular forms, equivariant homotopy theory, and the Adams spectral sequence in a novel way that had never been attempted before.
+The resolution combines two different arguments: an equivariant obstruction above dimension 126 and an Adams spectral sequence calculation that establishes the dimension-126 class.
 \end{highlightbox}
 
-\subsection{The Three Pillars of the Proof}
+\subsection{The Main Techniques}
 
-\begin{enumerate}
-\item \textbf{Topological modular forms (TMF):} A generalized cohomology theory connecting algebraic topology and modular forms. TMF provides the ``detector'' that is sensitive to Kervaire invariant one elements \cite{hopkins2004}.
-
-\item \textbf{Equivariant homotopy theory:} The construction of equivariant versions of TMF, incorporating $\mathbb{Z}/2$-actions, which is essential for capturing the $\mathbb{Z}/2$-symmetry inherent in the Kervaire invariant \cite{hill2010}.
-
-\item \textbf{The key computation:} A careful analysis of how Kervaire invariant one elements map into TMF, showing they must be zero in dimensions $126$ and above. This computation uses the multiplicative structure of TMF and the relationship between modular forms and the Adams spectral sequence.
-\end{enumerate}
+The Hill--Hopkins--Ravenel nonexistence theorem uses equivariant stable homotopy theory. The later Lin--Wang--Xu proof of existence in dimension 126 establishes permanence of $h_6^2$ in the Adams spectral sequence with substantial computer-assisted calculations.
 
 \subsection{Subsequent Developments}
 
 \begin{itemize}
-\item The Liquid Tensor Experiment formalized major results in condensed mathematics; it did not formalize the Hill--Hopkins--Ravenel proof.
-\item The techniques have been extended to study the stable homotopy groups of spheres at odd primes, opening new avenues in computational homotopy theory.
-\item The method of using TMF as a computational tool has become a standard technique, applied to other problems in stable homotopy theory.
+\item The Liquid Tensor Experiment concerns condensed mathematics and did not formalize either proof in this chapter.
+\item The Lin--Wang--Xu proof uses computer-assisted calculations of Adams differentials and extensions in the 126-stem.
 \end{itemize}
 
 \subsection{After the Proof}
 
-Framed manifolds with Kervaire invariant one are known in dimensions 2, 6, 14, 30, and 62. Hill--Hopkins--Ravenel ruled out dimensions $2^k-2$ for $k\geq8$; the dimension-126 case remains open.
+Framed manifolds with Kervaire invariant one exist exactly in dimensions 2, 6, 14, 30, 62, and 126. No such examples exist in the remaining candidate dimensions 254 and above.
 
-The proof spawned entirely new techniques in algebraic topology. Topological modular forms (TMF), which had been constructed earlier but were not yet a computational workhorse, became a standard tool in stable homotopy theory after this proof demonstrated their power. The equivariant versions of TMF developed by Hill, Hopkins, and Ravenel have been applied to other problems in homotopy theory. The formal verification of the proof in Lean (the Liquid Tensor Experiment) also demonstrated that even the most complex proofs in topology can be machine-checked, setting a precedent for formalized mathematics.
-
-Several natural questions remain open. The stable homotopy groups of spheres at odd primes remain poorly understood---the TMF methods that were so effective at the prime 2 have analogues at odd primes, but they are far less developed. The techniques are being extended to study these groups, but a complete picture is distant. Understanding the full structure of TMF and its variants, and applying them to other classification problems in topology, is an active area of research. The Kervaire invariant story showed that the right cohomological theory can transform an intractable problem into a tractable one; finding such theories for other problems remains a central challenge.
+The result illustrates how explicit spectral-sequence arguments and large computations can work together in stable homotopy theory. The Adams spectral sequence remains a central tool, while the Lin--Wang--Xu calculation uses computer assistance to manage a difficult range of differentials and extensions. Other questions about stable homotopy groups of spheres remain open; settling this problem does not determine those groups in general.
 
 \section{Impact}
 
 \begin{itemize}
-\item \textbf{Stable homotopy theory}: The proof validated the use of topological modular forms as a computational tool.
+\item \textbf{Stable homotopy theory}: The combined HHR and Lin--Wang--Xu results settle the existence question in every possible dimension.
 \item \textbf{Differential topology}: It resolved a 56-year-old problem about the existence of certain manifolds.
-\item \textbf{TMF}: The techniques developed for this proof have applications to other problems in homotopy theory.
+\item \textbf{Computational topology}: The final case shows how machine-assisted Adams spectral sequence calculations can contribute to a proof in stable homotopy theory.
 \end{itemize}
 
 \section{Exercises}
 
 \begin{exercise}[Basic]
-Show that a framed 2-manifold has Kervaire invariant 1. Why is this trivial?
+Describe a framed surface whose associated quadratic form has Arf invariant 1, and compute that Arf invariant.
 \end{exercise}
 
 \begin{exercise}[Intermediate]
@@ -183,10 +174,8 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 1960 & Kervaire constructs the invariant \cite{kervaire1960} \\ 
 1969 & Browder proves the dimension constraint \cite{browder1969} \\ 
 1970s--2000s & Partial results in dimensions up to 62 \\ 
-2004 & Hopkins and Miller construct TMF \cite{hopkins2004} \\ 
-2010 & Hill, Hopkins, Ravenel develop equivariant TMF \cite{hill2010} \\ 
 2016 & Hill, Hopkins, and Ravenel prove the main result \cite{hill2016} \\ 
-2021--2023 & Formal verification in Lean \\ \bottomrule
+2024 & Lin, Wang, and Xu post a preprint proving the dimension-126 case \cite{lin2024kervaire} \\ \bottomrule
 \end{tabularx}
 
 \section{Citations}
@@ -195,6 +184,5 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 \item Hill, M. J., Hopkins, M. J., \& Ravenel, D. C. (2016). ``On the nonexistence of elements of Kervaire invariant one.'' Annals of Mathematics, 184(1), 1--262.
 \item Browder, W. (1969). ``The Kervaire invariant of framed manifolds and its generalization.'' Annals of Mathematics, 90(1), 157--184.
 \item Kervaire, M. (1960). ``A manifold which does not admit any differentiable structure.'' Commentarii Mathematici Helvetici, 34(1), 257--270.
-\item Hopkins, M. J., \& Mahowald, M. (2002). ``The Kervaire invariant in the stable homotopy of spheres.'' In Homotopy Theory: Relations with Algebraic Geometry, Group Cohomology, and Algebraic K-Theory.
-\item Hill, M. J., Hopkins, M. J., \& Ravenel, D. C. (2010). ``Equivariant topological modular forms.'' In Topology and Geometry in Interaction.
+\item Lin, W., Wang, G., \& Xu, Z. (2024). ``On the last Kervaire invariant problem.'' arXiv:2412.10879.
 \end{enumerate}

@@ -11,20 +11,20 @@
 
 \textbf{Given.} You are given a gas of hard spheres (billiard balls) governed by Newton's laws of motion. The gas starts in a state close to equilibrium (nearly uniform, with small perturbations).
 
-\textbf{Goal.} Prove rigorously that, as the number of particles grows and the mean free path shrinks, the solutions of the Boltzmann equation converge to solutions of the fluid equations.
+\textbf{Goal.} Prove that, in specified dilute-gas and hydrodynamic limits, hard-sphere mechanics leads through the Boltzmann equation to particular fluid equations.
 
-\textbf{Constraints.} The particles must interact via realistic hard-sphere collisions (not simplified models). The convergence must hold for a mathematically controlled time interval. The initial data must be close to equilibrium. The result must be a rigorous theorem, not a heuristic argument.
+\textbf{Constraints.} The results concern hard-sphere collisions on specified domains and in specified scalings. The limiting Boltzmann or fluid solution must satisfy the paper’s regularity and data hypotheses; the theorem does not cover every gas or every fluid regime.
 
 \textbf{Example.} Imagine a box filled with hard spheres that start nearly evenly distributed with nearly equal velocities. As time passes, the particles collide and the distribution evolves. The Boltzmann equation describes this evolution statistically. Zoom out far enough, and the gas should behave like a smooth fluid governed by the Euler equations. The question is whether this transition can be proved rigorously.
 
 \subsection{Formal}
 \begin{equation}
-\frac{\partial f}{\partial t} + v \cdot \nabla_x f = Q(f, f)
+\frac{\partial f}{\partial t} + v \cdot \nabla_x f = \alpha Q(f, f)
 \end{equation}
 
-where $f(t, x, v)$ is the density of molecules at position $x$ with velocity $v$ at time $t$, and $Q(f,f)$ is the collision operator encoding binary collisions. In the macroscopic limit (as the number of particles $N \to \infty$ with the mean free path $\varepsilon \to 0$), the solutions of the Boltzmann equation should converge to solutions of the Euler or Navier--Stokes equations.
+where $f(t, x, v)$ is the density of molecules at position $x$ with velocity $v$ at time $t$, and $Q(f,f)$ is the collision operator encoding binary collisions. The kinetic limit holds $N\varepsilon^{d-1}=\alpha$ fixed as $N\to\infty$ and $\varepsilon\to0$. A further hydrodynamic limit sends the collision rate $\alpha$ to infinity in selected scalings.
 
-The challenge is that this transition---from discrete particles to continuous fluid---had never been made rigorous for realistic molecular interactions. For decades, progress was limited to special cases: the Lorentz gas (dilute scatterers), linearized Boltzmann, or simplified kinetic models.
+The work treats two limits: the Boltzmann--Grad kinetic limit from hard-sphere dynamics to Boltzmann, then selected hydrodynamic limits from Boltzmann to fluid equations. Each step has specific scaling and regularity assumptions.
 
 \subsection{Historical Context}
 Hilbert's sixth problem, posed at the 1900 ICM in Paris, asked for the axiomatization of physics. Specifically, he challenged mathematicians to show that the macroscopic equations of fluid dynamics---which treat matter as a continuous medium---follow necessarily from the microscopic laws governing the jostling of individual molecules.
@@ -32,13 +32,13 @@ Hilbert's sixth problem, posed at the 1900 ICM in Paris, asked for the axiomatiz
 The microscopic picture treats a fluid as a vast collection of molecules---think of them as tiny billiard balls---colliding elastically according to Newton's laws. In the late 19th century, Ludwig Boltzmann wrote down an equation describing the statistical distribution of these molecules.
 
 \subsection{What Was Known}
-The Boltzmann equation was proposed in 1872, and the macroscopic fluid equations (Euler and Navier--Stokes) were known even earlier. But the rigorous derivation---starting from Newton's laws for individual particles and arriving at the fluid equations---had never been achieved for realistic molecular interactions. Progress was limited to simplified models like the Lorentz gas, where particles interact with fixed scatterers rather than with each other.
+The Boltzmann equation was proposed in 1872, and the macroscopic fluid equations (Euler and Navier--Stokes) were known even earlier. Lanford derived Boltzmann from hard-sphere dynamics for short times, and fluid limits from Boltzmann were known in selected regimes. The long-time kinetic derivation and its combination with fluid limits for hard spheres were the new advances in Deng, Hani, and Ma’s work.
 
 \subsection{Why It Matters}
-If this derivation can be made rigorous, it would justify using fluid equations to model everything from weather prediction to aircraft design. It would also resolve a philosophical puzzle: how can irreversible behavior emerge from reversible microscopic laws? The answer has implications for thermodynamics, information theory, and the arrow of time.
+These results rigorously justify selected fluid equations as limits of a dilute hard-sphere gas, while leaving other physical regimes outside their scope. The kinetic limit also clarifies how an irreversible statistical equation can emerge from reversible particle mechanics under a limiting procedure.
 
 \subsection{Simplified Version}
-The idea is simple to state but fiendishly hard to prove. Start with a gas of hard spheres---billiard balls bouncing off each other---and describe their joint distribution using Newton's laws. Zoom out to the kinetic scale, and one expects the Boltzmann equation to emerge. A further hydrodynamic limit connects Boltzmann to fluid equations, but that is a separate problem. Deng--Hani--Ma's result addresses the first step for dilute hard-sphere interactions and does not claim the full chain.
+The idea is simple to state but fiendishly hard to prove. Start with a gas of hard spheres---billiard balls bouncing off each other---and describe their joint distribution using Newton's laws. Zoom out to the kinetic scale, and one expects the Boltzmann equation to emerge. Deng--Hani--Ma’s 2025 work combines both steps in specific regimes, deriving compressible Euler and incompressible Navier--Stokes--Fourier limits from dilute hard-sphere dynamics.
 
 \section{Mathematical Theory}
 
@@ -52,111 +52,72 @@ This chapter assumes familiarity with:
 
 \subsection{The Boltzmann Equation}
 
-The Boltzmann equation describes the statistical evolution of a dilute gas. For $N$ hard spheres of diameter $\varepsilon$ in a box of side length 1, the empirical measure is:
+For $N$ hard spheres of diameter $\varepsilon$ in dimension $d$, the particle configurations lie in the non-overlap domain. In the Boltzmann--Grad limit, $N\to\infty$ and $\varepsilon\to0$ with
 \[
-f^\varepsilon_N(t, x, v) = \frac{1}{N} \sum_{i=1}^{N} \delta_{(x_i(t), v_i(t))}
+N\varepsilon^{d-1}=\alpha
 \]
-where $(x_i(t), v_i(t))$ is the position and velocity of the $i$-th particle at time $t$.
-
-The Boltzmann equation is:
+held fixed. The one-particle density is expected to approach a solution of
 \[
-\frac{\partial f}{\partial t} + v \cdot \nabla_x f = Q(f, f),
+\frac{\partial f}{\partial t}+v\cdot\nabla_x f=\alpha Q(f,f).
 \]
-where the collision operator is:
-\[
-Q(f, g)(v) = \int_{\mathbb{R}^3} \int_{\mathbb{S}^2} [f(v')g(v'_*) - f(v)g(v_*)] \, |v - v_*| \, d\sigma \, dv_*.
-\]
-
-The collision operator encodes binary elastic collisions: two molecules with velocities $v$ and $v_*$ collide and emerge with velocities $v'$ and $v'_*$, conserving momentum and energy.
+For hard spheres, $Q$ is the gain-minus-loss collision operator for elastic binary collisions. The post-collision velocities are determined by conservation of momentum and kinetic energy. The rigorous theorem controls the particle correlation functions and their approximation by products of the Boltzmann solution; an empirical measure itself is a random measure, not a smooth density.
 
 \subsection{Propagation of Chaos}
 
-The fundamental assumption linking microscopic and macroscopic descriptions is:
-
 \begin{definition}[Propagation of Chaos]
-The $N$-particle system is \emph{chaotic at time $t$} with parameter $f$ if the joint distribution of any $k$ particles factorizes as:
-\[
-\mathbb{P}[(x_1, v_1), \ldots, (x_k, v_k)] \approx f(t, x_1, v_1) \cdots f(t, x_k, v_k).
-\]
+A sequence of symmetric $N$-particle probability laws is chaotic with one-particle density $f(t)$ if, for each fixed $k$, its $k$-particle marginal converges to $f(t)^{\otimes k}$ in the stated topology as $N\to\infty$.
 \end{definition}
 
-In other words, after many collisions, different molecules become statistically independent, each distributed according to the density $f$. Proving this rigorously---with explicit error bounds depending on $N$ and $\varepsilon$---is the core technical challenge.
+Hard-sphere collisions generate correlations, so factorization is not automatic. The proof must estimate the difference between finite-particle marginals and products of the limiting one-particle solution.
 
-\subsection{The Hierarchy Expansion}
+\subsection{The BBGKY Hierarchy}
 
-The $N$-particle Liouville equation governs the joint distribution of all particles:
-\[
-\frac{\partial F_N}{\partial t} + \sum_{i=1}^{N} v_i \cdot \nabla_{x_i} F_N = \sum_{i < j} \mathcal{L}_{ij} F_N,
-\]
-where $\mathcal{L}_{ij}$ is the binary collision operator acting on particles $i$ and $j$.
-
-The Dyson--Schwinger hierarchy expands this into a system of equations for reduced distribution functions $f_k$ (marginals for $k$ particles):
-\[
-\frac{\partial f_k}{\partial t} + \sum_{i=1}^{k} v_i \cdot \nabla_{x_i} f_k = \sum_{i < j \le k} \mathcal{L}_{ij} f_k + (N - k) \sum_{i=1}^{k} \int \mathcal{L}_{i, k+1} f_{k+1} \, dv_{k+1}.
-\]
-
-The hierarchy closes in the limit $N \to \infty$: as the number of particles grows, the coupling between $f_k$ and $f_{k+1}$ weakens, and the system decouples into independent Boltzmann equations.
-
-\subsection{Bilinear Estimates}
-
-The key technical innovation in Deng--Hani--Ma is the use of \emph{bilinear} energy estimates rather than the classical linear $L^2$ theory. The collision operator has a product structure:
-\[
-Q(f, g) = \int [f' g'_* - f g_*] \, d\sigma \, dv_*,
-\]
-and bilinear estimates exploit this by controlling $Q(f, g)$ in norms adapted to the product structure, rather than treating $f$ and $g$ separately. This provides stronger decay and stability bounds essential for the convergence proof.
+The $N$-particle density evolves by free transport in the non-overlap configuration space, with a specular reflection condition at collision boundaries. Its reduced marginals satisfy the BBGKY hierarchy: each $k$-particle equation couples to the $(k+1)$-particle marginal through collision-boundary integrals. In the Boltzmann--Grad limit, controlling this hierarchy is the route to the Boltzmann equation. The coupling does not simply vanish term by term; the scaling and collision geometry produce the limiting collision operator.
 
 \section{The Solution}
 
 \subsection{The Big Idea}
-Imagine watching a flowing river from far away: the water moves smoothly as a single unit. Zoom in close and you see billions of individual molecules bouncing off each other like tiny billiard balls. Hilbert's sixth problem (1900) asks how macroscopic equations can be derived from microscopic mechanics. Yu Deng, Zaher Hani, and Xiao Ma's 2024 work establishes a long-time derivation of the Boltzmann equation for dilute hard-sphere gases. The core insight is ``propagation of chaos'': in the kinetic limit, correlations remain controlled for as long as the limiting Boltzmann solution remains regular. This is a major step toward the microscopic foundations of fluid mechanics, but it does not by itself derive Navier--Stokes.
+Hilbert’s sixth problem asks, in part, how continuum laws of motion emerge from microscopic mechanics. The proof has two stages. In the Boltzmann--Grad limit, hard-sphere dynamics yields the Boltzmann equation. In selected hydrodynamic limits, Boltzmann yields fluid equations. Deng, Hani, and Ma’s 2025 paper combines these steps for the compressible Euler and incompressible Navier--Stokes--Fourier equations under its hypotheses.
 
 \subsection{What Was Stopping Progress}
-The Boltzmann equation (1872) and the fluid equations (Euler, Navier--Stokes) were known individually, and physicists had long assumed that the former should follow from the latter in the right limit. But proving this rigorously---starting from Newton's laws for hard spheres and arriving at the Boltzmann equation with quantitative error bounds---had never been achieved for realistic molecular interactions. Previous progress was limited to simplified models: the Lorentz gas (particles bouncing off fixed obstacles rather than each other), linearized Boltzmann, or simplified kinetic models. The full chain from hard-sphere dynamics to Boltzmann resisted all attempts because controlling correlations between molecules over many collisions requires estimates far beyond what classical $L^2$ energy methods could provide.
+Lanford’s classical hard-sphere derivation of Boltzmann applied only for short times. Extending it requires controlling long collision histories and the correlations they create. The hydrodynamic limit adds a second difficulty: the kinetic equation must be controlled in a regime where collisions become frequent and its solutions approach local Maxwellians.
 
 \subsection{The Breakthrough}
-Deng, Hani, and Ma propagate a long-time cumulant expansion that retains collision-history information instead of truncating at Lanford's short-time scale. A combinatorial cutting algorithm controls the associated collision-history diagrams and yields convergence in the kinetic limit. The result is a rigorous bridge from hard-sphere dynamics to the Boltzmann equation, not a general derivation of fluid equations.
+Deng, Hani, and Ma developed a long-time cumulant expansion that retains collision-history information. They control the resulting interaction diagrams, called molecules, with a combinatorial cutting algorithm. Their 2024--2025 work derives Boltzmann from hard spheres over the full lifespan of regular solutions in the stated setting; their 2025 paper then combines that result with known hydrodynamic limits to derive specific fluid equations from the particle system.
 
-\subsection{How It Works}
+\subsection{Deng--Hani--Ma (2024--2025)}
 
-\subsection{Deng--Hani--Ma (2024)}
-
-\begin{theorem}[Deng--Hani--Ma, 2024 \cite{denghani2024}]
-For hard-sphere gases with sufficiently smooth initial data, the empirical measure of the $N$-particle system converges, in the limit $N \to \infty$ with mean free path $\varepsilon \to 0$, to the solution of the Boltzmann equation with quantitative error bounds.
+\begin{theorem}[Deng--Hani--Ma, 2024--2025 \cite{denghani2024}]
+In the Boltzmann--Grad limit, for hard-sphere systems with the paper’s initial-data hypotheses, the fixed-order particle marginals converge quantitatively to products of a regular solution of the Boltzmann equation. The derivation is valid for the lifespan of that solution in the Euclidean setting; the periodic and fluid-limit results are stated in dimensions 2 and 3 with additional parameter and regularity conditions.
 \end{theorem}
 
-Their proof introduced several new technical innovations:
+The proof propagates a long-time cumulant ansatz, which records collision history. A cutting algorithm bounds the interaction diagrams and controls the cumulants in $L^1$.
 
-\begin{enumerate}
-\item \textbf{Long-time cumulants}: The expansion retains the full collision history rather than using only a short-time series.
-\item \textbf{Collision-history combinatorics}: A cutting algorithm controls the associated diagrams.
-\item \textbf{Propagation of chaos}: The estimates control correlations and yield convergence on every interval where the limiting Boltzmann solution is regular.
-\end{enumerate}
+\begin{theorem}[Selected fluid limits from hard spheres, Deng--Hani--Ma (2025)]
+Under the paper’s near-equilibrium, well-prepared data, smooth-solution, domain, and scaling assumptions, the authors derive the compressible Euler and incompressible Navier--Stokes--Fourier equations from hard-sphere dynamics by combining the kinetic and hydrodynamic limits \cite{dengfluid2025}.
+\end{theorem}
 
 \begin{highlightbox}
-The result supplies a rigorous kinetic-limit bridge between reversible hard-sphere dynamics and the effective Boltzmann description. Entropy production still requires the usual kinetic-limit and regularity hypotheses; this is not a general theorem about every fluid model.
+This is a rigorous Newton-to-Boltzmann-to-fluid derivation in specified regimes. It does not establish every fluid model or every interaction potential from microscopic mechanics.
 \end{highlightbox}
 
 \subsection{Wave Kinetic Equations}
 
-In separate work, Deng also derived the \emph{wave kinetic equation} from nonlinear dispersive systems, showing how the kinetic theory of waves---originally developed for nonlinear optics and plasma physics---emerges from the fundamental wave equation. This extends the microscopic-to-macroscopic paradigm from particle physics to wave physics.
-
-\begin{theorem}[Deng, 2025]
-The wave kinetic equation describing the long-time evolution of nonlinear dispersive waves on a torus can be derived from the fundamental wave equation via a mean-field limit.
-\end{theorem}
+In separate work, Deng and Hani rigorously derived the wave kinetic equation from the cubic nonlinear Schr\"odinger equation in a specified thermodynamic and weak-nonlinearity scaling, on kinetic time scales \cite{denghaniwave2023}. This is a wave-turbulence result.
 
 \subsection{After the Proof}
 
-The long-time derivation of the Boltzmann equation from dilute hard-sphere dynamics is established under the hypotheses of the paper. It resolves an important kinetic-theory case related to Hilbert's sixth problem, but it does not derive Navier--Stokes and does not cover general molecular potentials.
+The hard-sphere results establish long-time kinetic limits and selected hydrodynamic limits under their hypotheses, including a Newton-to-Boltzmann-to-fluid chain for compressible Euler and incompressible Navier--Stokes--Fourier regimes. They do not cover all boundary conditions, potentials, dimensions, or solution classes.
 
-These results strengthen the foundations of kinetic theory by extending propagation-of-chaos control far beyond Lanford's short-time regime. The estimates are specific to hard spheres and the kinetic scaling used in the theorem; they should not be presented as a universal justification of molecular independence.
+The proof’s cumulant expansion and collision-history combinatorics extend the reach of propagation-of-chaos methods beyond Lanford’s short-time result. The wave-kinetic work applies related ideas to a separate problem for nonlinear Schrödinger dynamics.
 
-The full Hilbert sixth problem---deriving the Navier--Stokes equations from Newtonian mechanics---remains wide open. The current result covers hard-sphere gases with smooth initial data, but realistic molecular interactions involve softer potentials (attractive forces, Lennard-Jones interactions) that require fundamentally different analytic techniques. Connecting the Boltzmann equation to Navier--Stokes (the hydrodynamic limit) in the right regime is another major open challenge. These remaining problems sit at the frontier of mathematical physics and would complete the rigorous foundations of fluid mechanics.
+Further questions include extending the results to other interaction potentials, broader data classes, dimensions, and fluid scalings. The theorem’s conclusions should be read with the stated regularity, well-preparedness, and limit-order assumptions.
 
 \section{Impact}
 \begin{itemize}
-\item \textbf{Mathematical physics}: Provides the first rigorous justification for using fluid equations as a macroscopic description of molecular gases.
+\item \textbf{Mathematical physics}: Derives specific fluid equations from dilute hard-sphere dynamics under the paper’s assumptions.
 \item \textbf{Statistical mechanics}: The quantitative propagation of chaos gives explicit bounds on when ``molecular independence'' holds, a foundational assumption in kinetic theory.
-\item \textbf{Irreversibility}: The microscopic-to-macroscopic derivation explains how time-reversible particle dynamics produce irreversible macroscopic behavior---a philosophical question that has haunted physics since Boltzmann.
+\item \textbf{Irreversibility}: The derivation shows how the irreversible Boltzmann equation can emerge from reversible hard-sphere mechanics in the kinetic limit.
 \end{itemize}
 
 \section{Exercises}
@@ -180,16 +141,18 @@ The propagation of chaos assumption states that after many collisions, distinct 
 \textbf{Year} & \textbf{Event} \\ \midrule
 1872 & Boltzmann introduces the Boltzmann equation \\
 1900 & Hilbert poses his sixth problem (axiomatization of physics) at the ICM in Paris \\
-2024--2025 & Deng, Hani, and Ma prove rigorous derivation of Boltzmann from hard spheres \\
-2025 & Deng derives the wave kinetic equation from nonlinear dispersive systems \\
-2026 & Yu Deng awarded the Fields Medal at ICM Philadelphia \\
+2024--2025 & Deng, Hani, and Ma derive Boltzmann from hard spheres over regular-solution lifespans \\
+2023 & Deng and Hani publish a rigorous wave-kinetic limit for cubic nonlinear Schrödinger dynamics (preprint 2021) \\
+2026 & Yu Deng receives the Fields Medal at ICM Philadelphia \cite{fields2026yudeng} \\
 \bottomrule
 \end{tabularx}
 
 \section{Citations}
 
 \begin{enumerate}
-\item Deng, Y., Hani, Z., \& Ma, X. (2024). ``Rigorous derivation of the Boltzmann equation from hard-sphere dynamics.'' arXiv:2408.07818.
-\item Deng, Y. (2025). ``Derivation of the wave kinetic equation from nonlinear dispersive systems.'' (Preprint).
-\item Hilbert, D. (1900). ``Mathematische Probleme.'' Nachrichten von der K\"onigl. Gesellschaft der Wissenschaften zu G\"ottingen.
+\item Deng, Y., Hani, Z., \& Ma, X. (2024). ``Long time derivation of the Boltzmann equation from hard sphere dynamics.'' arXiv:2408.07818.
+\item Deng, Y., Hani, Z., \& Ma, X. (2025). ``Hilbert’s sixth problem: derivation of fluid equations via Boltzmann’s kinetic theory.'' arXiv:2503.01800.
+\item Deng, Y., \& Hani, Z. (2023). ``Full derivation of the wave kinetic equation.'' \emph{Inventiones Mathematicae}, 233, 543--724.
+\item International Mathematical Union. (2026). ``Fields Medal: Yu Deng.'' ICM 2026.
+\item Hilbert, D. (1900). ``Mathematische Probleme.'' Nachrichten der K"onigl. Gesellschaft der Wissenschaften zu G"ottingen.
 \end{enumerate}

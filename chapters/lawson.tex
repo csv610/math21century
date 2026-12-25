@@ -7,15 +7,15 @@
 
 \subsection{Informal}
 
-\textbf{Background.} A minimal surface is a surface that locally minimizes area---like a soap film stretched across a wire frame. Among minimal surfaces, some are embedded (they never pass through themselves) and some are immersed (they may cross themselves). A torus is a surface shaped like a doughnut.
+\textbf{Background.} A minimal surface is a surface that is stationary for area under compactly supported variations---like an ideal soap film spanning a wire frame. Among minimal surfaces, some are embedded (they never pass through themselves) and some are immersed (they may cross themselves). A torus is a surface shaped like a doughnut.
 
 \textbf{Given.} You are given any embedded minimal torus living inside the 3-sphere (the higher-dimensional analogue of an ordinary sphere).
 
 \textbf{Goal.} Determine whether the Clifford torus---a perfectly symmetric, standard torus in the 3-sphere---is the only embedded minimal torus, or whether other, less symmetric embedded minimal tori exist.
 
-\textbf{Constraints.} The torus must be embedded (no self-intersections). It must be minimal (locally area-minimizing). It lives in the 3-sphere, not in ordinary 3-dimensional space. The claim must hold for all such tori, regardless of how they are shaped.
+\textbf{Constraints.} The torus must be embedded (no self-intersections). It must be minimal (stationary for area under variations). It lives in the 3-sphere, not in ordinary 3-dimensional space. The claim applies to all such tori, regardless of symmetry.
 
-\textbf{Example.} The Clifford torus is the most symmetric torus in the 3-sphere: it sits exactly halfway between the equator and the pole, curving equally in all directions. It is the analogue of a perfectly round doughnut. Lawson showed in 1970 that there is a whole family of minimal tori in the 3-sphere, but only the Clifford torus is embedded---all the others intersect themselves. The conjecture asks whether this is always the case, even for minimal tori outside Lawson's family.
+\textbf{Example.} The Clifford torus is the most symmetric torus in the 3-sphere: it sits exactly halfway between the equator and the pole, curving equally in all directions. It is the analogue of a perfectly round doughnut. Lawson conjectured in 1970 that the Clifford torus is the only embedded minimal torus in $S^3$. Brendle proved the conjecture for all embedded minimal tori, without assuming they belong to a previously classified family.
 
 \subsection{Formal}
 \begin{conjecture}[Lawson, 1970]
@@ -23,16 +23,16 @@ The only embedded minimal torus in $S^3$ is the Clifford torus (up to rigid moti
 \end{conjecture}
 
 \subsection{Historical Context}
-Lawson (1970) classified all minimal tori in $S^3$ as a one-parameter family. The Clifford torus is the unique embedded member, but proving that no other embedded minimal torus exists resisted all attempts for over 40 years.
+Lawson (1970) constructed embedded minimal surfaces in $S^3$ and posed the uniqueness question for the torus. Brendle proved that any embedded minimal torus in $S^3$ is congruent to the Clifford torus.
 
 \subsection{What Was Known}
-Lawson constructed a family of minimal surfaces in 1970 and conjectured that his torus was the only embedded minimal torus of genus 1 in the 3-sphere. Partial results were obtained over the following decades, but the general case was open for over 40 years. Brendle's 2013 proof used innovative techniques from geometric measure theory.
+Lawson conjectured in 1970 that the Clifford torus is the unique embedded minimal torus in $S^3$. Brendle announced a proof in 2012 and published it in 2013, using a maximum-principle argument based on a two-point function.
 
 \subsection{Why It Matters}
 Soap films are nature's solution to a deep optimization problem: they minimize area while spanning a given boundary. The Lawson conjecture asks whether the most symmetric soap-film donut is the only one of its kind. Understanding this question sheds light on the classification of minimal surfaces, which are fundamental objects in differential geometry and mathematical physics.
 
 \subsection{Simplified Version}
-Lawson himself classified all minimal tori in $S^3$ as a one-parameter family in 1970. Within this family, the Clifford torus is the unique \emph{embedded} (self-avoiding) member---all others self-intersect. The conjecture asks whether this is true more generally: is the Clifford torus the only embedded minimal torus in $S^3$, regardless of whether it comes from Lawson's family?
+The question is whether every embedded minimal torus in $S^3$ must be congruent to the Clifford torus. Brendle proved that it must.
 
 \section{Mathematical Theory}
 
@@ -45,107 +45,61 @@ This chapter assumes familiarity with:
 \item Maximum principle methods in geometric analysis
 \end{itemize}
 
-\subsection{Lawson's Classification}
-Lawson showed that minimal tori in $S^3$ form a one-parameter family $\{\Sigma_\theta\}_{\theta \in [0, \pi/2]}$, where:
-\begin{itemize}
-\item $\Sigma_0 = T_{\text{Cl}}$ is the Clifford torus.
-\item For $\theta > 0$, the surfaces $\Sigma_\theta$ are immersed but not embedded (they self-intersect).
-\end{itemize}
+\subsection{The Clifford Torus}
+
+Writing $S^3$ as the unit sphere in $\mathbb{C}^2$, the Clifford torus is
+\[
+\{(z_1,z_2): |z_1|=|z_2|=1/\sqrt{2}\}.
+\]
+It is embedded and minimal. Lawson's conjecture asks whether any other embedded minimal torus exists, up to isometry of $S^3$.
 
 \subsection{The Key Difficulty}
-To prove the Lawson conjecture, one must show that among all minimal tori in $S^3$, only the Clifford torus is embedded. The challenge is that the space of all minimal tori is infinite-dimensional, and one needs a global argument that rules out every possible competitor.
+
+The theorem concerns every embedded minimal torus in $S^3$, with no symmetry assumption. A proof therefore needs a global argument that applies to an arbitrary embedding.
 
 \section{The Solution}
 
 \subsection{The Big Idea}
 
-Lawson classified all minimal tori in $S^3$ as a one-parameter family, and within that family the Clifford torus is obviously the only embedded member. But the conjecture asks something stronger: \emph{could there be a rogue minimal torus, outside Lawson's family, that is also embedded?} Think of it like this: you have a catalog of all known minimal tori, and the Clifford torus stands out as the only non-self-intersecting one. But how do you know you have not missed one?
-
-Brendle's approach was to use Simon's integral identity as a \emph{budget equation}. The identity says the total curvature of the surface equals a topological cost plus a non-negative ``waste'' term. For a torus, the topological cost is zero---the topology is ``free.'' So the entire curvature budget is accounted for by waste. If the curvature exceeds 2 anywhere, the waste must be positive---but Brendle chose a test function so perfectly that when curvature is too high, the waste \emph{cannot} be large enough to balance the budget. Contradiction. The art was not inventing a new tool but finding the right \emph{input} to a well-understood machine.
+Brendle studies a two-point function comparing the normal direction at one point of the torus with the position of a second point in $S^3$. A maximum-principle argument controls this function and forces rigidity. The argument shows the second fundamental form is parallel; the induced metric is then flat, and Lawson's result that the Clifford torus is the only flat minimal torus in $S^3$ finishes the proof.
 
 \subsection{What Was Stopping Progress}
 
-For over 30 years, geometers attacked this from multiple angles and failed. Curvature flow methods could deform surfaces toward minimal ones but could not establish uniqueness among all embedded tori. Variational methods tried to analyze the infinite-dimensional moduli space directly but could not control its global topology. Classification theorems could show uniqueness \emph{within Lawson's family} but could not rule out tori \emph{outside} it. The maximum principle and Simon's integral identity were both well-known tools, and both had been tried before. The subtle problem was that Simon's identity relates curvature to the gradient of a test function $\phi$, and a poor choice of $\phi$ yields a gradient term too large to control. Previous researchers chose test functions that were either too simple or too general---none exploited the specific geometry of tori in $S^3$.
+The difficulty was ruling out an arbitrary embedded minimal torus, not just examples with a particular symmetry. Brendle's proof uses a carefully chosen two-point function and a maximum principle to obtain the needed global rigidity.
 
 \subsection{The Breakthrough}
 
-Brendle chose \emph{exactly the right test function} for the maximum principle---one tailored to exploit the topology of tori ($\chi = 0$, making the topological term vanish) and the specific geometry of $S^3$. With this choice, if $|A|^2 > 2$ anywhere, the maximum principle forces a strict inequality that contradicts Simon's integral identity. Therefore $|A|^2 = 2$ everywhere, which characterizes the Clifford torus. The proof is remarkably short (about 15 pages) and uses only classical tools.
+Brendle proved in 2012 (published in 2013) that any embedded minimal torus in $S^3$ is congruent to the Clifford torus. His proof combines a two-point function with maximum-principle estimates, then deduces that the second fundamental form is parallel. This makes the induced metric flat, so Lawson's classification of flat minimal tori identifies the surface as the Clifford torus.
 
 \subsection{How It Works}
 
-Simon Brendle's 2013 breakthrough was deceptively simple in its final form: he chose \emph{exactly the right test function} for the maximum principle. The novelty was:
-
-\begin{enumerate}
-\item \textbf{A tailored test function}: Brendle constructed a function $\phi$ built from the second fundamental form $|A|^2$ and the geometry of the torus, specifically designed so that the maximum principle applied to $\phi$ (not to $|A|^2$ directly) yields a contradiction if $|A|^2 > 2$ at any point.
-
-\item \textbf{Exploiting the torus topology}: The key insight was that tori have $\chi(\Sigma) = 0$, so the topological term in Simon's identity vanishes. This means the integral identity is \emph{exactly} an identity about $\int |A|^2\,dA$ and the gradient of $\phi$, with no leftover topological correction. Brendle's test function was chosen to make the gradient term $\int |\nabla\phi|^2\,dA$ precisely measurable against the curvature term.
-
-\item \textbf{Rigidity at equality}: If $|A|^2 > 2$ somewhere, the maximum principle forces a strict inequality in Simon's identity, contradicting the integral identity. Therefore $|A|^2 = 2$ everywhere, which is the defining property of the Clifford torus.
-\end{enumerate}
-
-Think of Simon's identity as a \emph{budget equation}:
-
-\[
-\underbrace{\int_\Sigma (|A|^2 - 2)\,dA}_{\text{``curvature budget''}} = \underbrace{4\pi \chi(\Sigma)}_{\text{topological cost}} + \underbrace{\int_\Sigma |\nabla \phi|^2\,dA}_{\text{``waste term''} \ge 0}
-\]
-
-For a torus, the topological cost is zero (since $\chi = 0$). So the equation says: \emph{the total curvature budget equals the waste}, and the waste is always non-negative. If $|A|^2 > 2$ anywhere, the left side is positive, so the waste must be positive---but Brendle's choice of $\phi$ shows that if $|A|^2$ achieves a large enough maximum, the waste term \emph{cannot} be large enough to balance. This is a contradiction.
+The proof first establishes a sharp comparison inequality for a two-point function associated with the embedding. At a limiting equality case, a local maximum-principle argument shows that the second fundamental form is parallel. The Gauss equation then gives constant intrinsic curvature; Gauss--Bonnet and the torus topology imply that this curvature is zero. Lawson's result that the Clifford torus is the only flat minimal torus in $S^3$ completes the argument.
 
 \begin{theorem}[Brendle \cite{brendle2013}]
 The only embedded minimal torus in $S^3$ is the Clifford torus (up to rigid motions).
 \end{theorem}
 
-Brendle's proof proceeds in three steps:
-
-\begin{enumerate}
-\item \textbf{Simon's identity}: A sharp integral inequality relating the second fundamental form $|A|^2$ to the metric:
-\[
-\int_\Sigma \left( |A|^2 - 2 \right) \, dA = 4\pi \chi(\Sigma) + \int_\Sigma |\nabla \phi|^2 \, dA
-\]
-where $\phi$ is a specific function constructed from the second fundamental form.
-
-\item \textbf{Maximum principle}: A clever application of the Omori-Yau maximum principle to the quantity $|A|^2$, showing that if $|A|^2 > 2$ at any point, then $|A|^2$ must achieve a maximum that contradicts Simon's identity.
-
-\item \textbf{Rigidity}: Equality in Simon's identity forces $|A|^2 = 2$ everywhere, which characterizes the Clifford torus.
-\end{enumerate}
+\begin{proof}[Proof sketch]
+Brendle obtains a two-point comparison inequality for an embedded minimal torus and applies the maximum principle to its limiting equality case. This forces the second fundamental form to be parallel, hence the induced metric to be flat. Lawson's characterization of flat minimal tori in $S^3$ then identifies the torus as the Clifford torus.
+\end{proof}
 
 \begin{highlightbox}
-\textbf{The punchline:} Brendle's proof is remarkably short (about 15 pages) and uses only classical differential geometry---Simon's integral identity, the maximum principle, and rigidity. The breakthrough was not a new theorem or a new technique, but the \emph{correct instantiation} of an existing framework: the right test function, exploiting the topology of tori, to close a 30-year gap. This is a powerful lesson: sometimes the hardest part of a proof is choosing the right input to a well-understood machine.
+Brendle's proof uses a two-point comparison function and maximum-principle estimates to prove rigidity for an arbitrary embedded minimal torus. The resulting parallel second fundamental form makes the torus flat, and Lawson's flat case identifies it with the Clifford torus.
 \end{highlightbox}
-
-\subsection{Brendle's Proof in Detail}
-
-\begin{theorem}[Brendle \cite{brendle2013}]
-The only embedded minimal torus in $S^3$ is the Clifford torus (up to rigid motions).
-\end{theorem}
-
-Brendle's proof proceeds in three steps:
-
-\begin{enumerate}
-\item \textbf{Simon's identity}: A sharp integral inequality relating the second fundamental form $|A|^2$ to the metric:
-\[
-\int_\Sigma \left( |A|^2 - 2 \right) \, dA = 4\pi \chi(\Sigma) + \int_\Sigma |\nabla \phi|^2 \, dA
-\]
-where $\phi$ is a specific function constructed from the second fundamental form.
-
-\item \textbf{Maximum principle}: A clever application of the Omori-Yau maximum principle to the quantity $|A|^2$, showing that if $|A|^2 > 2$ at any point, then $|A|^2$ must achieve a maximum that contradicts Simon's identity.
-
-\item \textbf{Rigidity}: Equality in Simon's identity forces $|A|^2 = 2$ everywhere, which characterizes the Clifford torus.
-\end{enumerate}
 
 \subsection{After the Proof}
 
-The Lawson conjecture is completely settled: Brendle proved that the Clifford torus is the unique embedded minimal torus in $S^3$. The proof uses only classical tools---Simon's integral identity and the maximum principle---and leaves no remaining cases. The specificity of the result (only one ambient space, only one genus) reflects the method rather than any gap in the theorem.
+The Lawson conjecture is settled: Brendle proved that every embedded minimal torus in $S^3$ is congruent to the Clifford torus. The theorem does not classify embedded minimal surfaces of higher genus.
 
-The proof methods, while classical, were applied in a novel way. Simon's identity provides a sharp integral inequality, and the maximum principle converts pointwise information into global conclusions. The specific choice of test function---tailored to exploit the topology of tori and the geometry of $S^3$---was the key innovation. This combination of integral identities with maximum principle arguments has been influential in geometric analysis, demonstrating that the right test function can unlock problems that have resisted more sophisticated machinery.
+Brendle's two-point maximum-principle method gives a rigidity theorem for this embedded genus-one case.
 
-Several natural generalizations remain open. Classifying minimal surfaces of higher genus in $S^3$ is a major unsolved problem---for genus 2 and above, very little is known. The Lawson conjecture for other ambient spaces, such as other three-dimensional space forms (hyperbolic space, lens spaces), is also largely open. Whether the Clifford torus is the unique embedded minimal torus in other positively curved three-manifolds is an active area of research. Extending Brendle's technique to these settings, or finding fundamentally new approaches, is an ongoing challenge in minimal surface theory.
+Several natural generalizations remain open. Classifying minimal surfaces of higher genus in $S^3$ is a major unsolved problem---for genus 2 and above, very little is known. Uniqueness questions for embedded minimal tori in other ambient geometries are separate problems and do not follow from Brendle's theorem in the round $S^3$.
 
 \section{Impact}
 \begin{itemize}
 \item \textbf{Minimal surface theory}: Established the Clifford torus as the unique minimal torus in $S^3$, completing Lawson's 1970 classification.
-\item \textbf{Maximum principle methods}: Demonstrated the power of combining integral identities with pointwise maximum arguments.
-\item \textbf{Connection to Willmore}: The Lawson result complements the Willmore conjecture (Chapter 16) by characterizing the unique minimizer.
+\item \textbf{Maximum principle methods}: Demonstrated how a two-point comparison argument can yield a global rigidity result.
+\item \textbf{Geometric rigidity}: Identified the only embedded minimal torus in the round 3-sphere.
 \end{itemize}
 
 \section{Exercises}
@@ -155,11 +109,11 @@ Verify that the Clifford torus is minimal in $S^3$ by computing its mean curvatu
 \end{exercise}
 
 \begin{exercise}[Intermediate]
-Explain why Lawson's one-parameter family $\Sigma_\theta$ for $\theta > 0$ consists of immersed (not embedded) tori. What causes the self-intersection?
+Explain why the embeddedness assumption matters to Brendle's theorem, and why the result does not classify all immersed minimal tori.
 \end{exercise}
 
 \begin{exercise}[Challenge]
-Sketch how Simon's identity relates the total curvature $\int |A|^2 \, dA$ to the topology $\chi(\Sigma)$ of the surface. Why is this useful for rigidity?
+Explain how a two-point function can compare geometry at two points of an embedded surface, and why a maximum principle can turn such a comparison into a rigidity result.
 \end{exercise}
 
 \section{Timeline}
@@ -167,16 +121,14 @@ Sketch how Simon's identity relates the total curvature $\int |A|^2 \, dA$ to th
 \begin{tabularx}{\linewidth}{lX}
 \toprule
 \textbf{Year} & \textbf{Event} \\ \midrule
-1970 & Lawson classifies minimal tori in $S^3$ \\ 
-1993 & Simon's identity proves existence of surfaces minimizing Willmore-type functionals \\
+1970 & Lawson poses the uniqueness question for embedded minimal tori in $S^3$ \\
 2013 & Brendle proves the Lawson conjecture \\
-2014 & Brendle wins Fields Medal \\ \bottomrule
+ \bottomrule
 \end{tabularx}
 
 \section{Citations}
 
 \begin{enumerate}
-\item Brendle, S. (2013). ``Embedded minimal tori in $S^3$ and the Lawson conjecture.'' Acta Mathematica, 211(1), 177--190.
+\item Brendle, S. (2013). ``Embedded minimal tori in $S^3$ and the Lawson conjecture.'' Acta Mathematica, 211(2), 177--190.
 \item Lawson, H. B. (1970). ``Complete minimal surfaces in $S^3$.'' Annals of Mathematics, 92(2), 335--374.
-\item Simon, L. (1993). ``Existence of surfaces minimizing the Willmore functional.'' Communications in Analysis and Geometry, 1(2), 281--326.
 \end{enumerate}

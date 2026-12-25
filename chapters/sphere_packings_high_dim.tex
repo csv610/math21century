@@ -18,7 +18,7 @@
 \textbf{Example.} In dimension 8, the $E_8$ lattice is a highly symmetric arrangement of spheres. Its density is $\pi^4/384 \approx 0.2537$. Viazovska proved in 2016 that no packing in dimension 8 can beat this density. In dimension 24, the Leech lattice achieves an even more remarkable density, and Viazovska with collaborators proved it is optimal.
 
 \subsection{Formal}
-The problem is to determine the \emph{sphere packing constant} $\Delta_n$, the densest possible packing of unit spheres in $\mathbb{R}^n$. In dimension $n$, what is the maximum fraction of space that can be covered by non-overlapping spheres of equal radius?
+The problem is to determine the \emph{sphere packing constant} $\Delta_n$, the supremal density of a packing of congruent spheres in $\mathbb{R}^n$. By scaling, the chosen common radius does not affect this density.
 
 \subsection{Historical Context}
 After nearly 400 years since Kepler, the problem remained wide open in most dimensions. Maryna Viazovska's 2016 breakthrough solved it for two specific dimensions using an entirely new analytic method.
@@ -59,7 +59,7 @@ where $2r$ is the minimal distance between lattice points.
 Two lattices stand out in dimension theory:
 
 \begin{definition}[$E_8$ Lattice]
-The \emph{$E_8$ lattice} is the unique even unimodular lattice in dimension 8. It can be constructed as:
+The \emph{$E_8$ lattice} is, up to isometry, the unique even unimodular lattice in dimension 8. One construction is:
 \begin{equation}
 E_8 = \{(x_1, \ldots, x_8) \in \mathbb{Z}^8 \cup (\mathbb{Z} + \tfrac{1}{2})^8 : \sum x_i \equiv 0 \pmod{2}\}
 \end{equation}
@@ -70,9 +70,9 @@ Its minimal norm is 2, and its kissing number is 240 \cite{conway1999}.
 The \emph{Leech lattice} $\Lambda_{24}$ is the unique even unimodular lattice in dimension 24 with no vectors of norm 2. Its kissing number is 196,560 \cite{conway1999}.
 \end{definition}
 
-\subsection{The Cohn--Kumar Method}
+\subsection{The Cohn--Elkies Method}
 
-In 2001, Henry Cohn and Abhinav Kumar showed that if a certain class of radial functions satisfied a pair of inequalities, then the $E_8$ and Leech lattice packings would be optimal. This approach, now called the \emph{Cohn--Kumar linear programming bound}, required constructing an auxiliary function $f: \mathbb{R}^n \to \mathbb{R}$ with specific properties \cite{cohn2003}.
+In 2003, Henry Cohn and Noam Elkies established a Fourier-analytic linear-programming bound for sphere packings. A sharp auxiliary function satisfying its sign conditions can certify that a candidate packing is optimal \cite{cohnelkies2003}.
 
 \begin{theorem}[Linear-programming bound]
 If a sufficiently regular radial function $f$ satisfies:
@@ -84,36 +84,36 @@ If a sufficiently regular radial function $f$ satisfies:
 then the density of any unit-ball packing is at most $\operatorname{vol}(B_n(1/2))f(0)/\widehat f(0)$. A sharp bound matching a candidate packing proves its optimality.
 \end{theorem}
 
-Cohn and Kumar developed the linear-programming framework and identified candidate sharp bounds. An exact auxiliary function satisfying the required hypotheses is needed to prove optimality among all packings.
+The Fourier-analytic bound gives an upper bound for arbitrary packings. An exact auxiliary function with the required sign conditions is needed to make that bound sharp for a candidate packing.
 
 \section{The Solution}
 
 \subsection{The Big Idea}
-Imagine you want to prove that a certain arrangement of objects in an 8-dimensional room is the absolute densest possible. Cohn and Kumar had shown in 2001 that this boils down to constructing a special ``witness function''---a mathematical certificate that, if you can build it, immediately proves optimality. The catch was that nobody could construct this witness exactly. Previous attempts used computer-searched approximations, which are like a witness who says ``I'm 99.99\% sure''---close, but not proof. Viazovska's stroke of genius was to realize that modular forms---ancient number-theoretic functions with extraordinary symmetry---already encode exactly the witness you need. The deep symmetries of modular forms automatically force the witness function to have the right shape at every point, not just at the points you checked.
+To prove that a candidate packing is densest, one can seek a radial ``witness function'' whose Fourier and sign properties give a matching upper bound. Viazovska constructed this function exactly using modular forms and Fourier analysis.
 
 \subsection{What Was Stopping Progress}
-The Cohn--Kumar linear programming bound had already reduced the packing problem to an explicit construction task: find a radial function satisfying three specific inequalities. Previous attempts used numerically optimized functions---piecewise polynomial approximations checked on a computer grid. But a numerical check is not a proof: the inequalities could fail at untested points, and no exact analytic formula was known. It was like trying to prove a bridge can hold any weight by testing it with trucks up to 100 tons---you can never be sure an 101-ton truck wouldn't cause collapse.
+The Cohn--Elkies linear-programming bound reduced the problem to finding a radial function satisfying sign conditions in physical and Fourier space. Numerical searches can suggest candidates, but checking a finite grid does not prove inequalities for every radius.
 
 \subsection{The Breakthrough}
-Viazovska noticed that the $E_8$ lattice's theta series---the function that counts lattice vectors at each distance---is a modular form, a function with profound symmetry properties. Modular forms satisfy identities that relate their values at different points, automatically enforcing exactly the three inequalities Cohn and Kumar needed. By constructing the witness function as an integral transform of a carefully chosen modular form, Viazovska obtained an \emph{exact} proof---no approximations, no numerical checks. The modular symmetries do all the work, guaranteeing correctness at every point simultaneously. The proof was completed in a single weekend and spans only 20 pages.
+Viazovska used modular forms and Fourier analysis to construct the auxiliary function required by the linear-programming bound. The construction is an exact analytic argument: the needed transform and sign properties are proved, rather than checked at a finite set of numerical samples. The theta series of $E_8$ helps explain why modular forms are natural here, but it does not by itself provide the certificate.
 
 \subsection{How It Works}
 
 \subsection{What Was Missing}
-The $E_8$ lattice (dimension 8) and the Leech lattice (dimension 24) had been conjectured optimal for decades, and Cohn--Kumar (2001) showed that if a certain auxiliary radial function satisfying three inequalities could be constructed, then optimality would follow. What was missing was an explicit construction of this function. Cohn and Kumar found numerically optimized candidates that worked for many lattice packings, but numerical approximations are not proofs: the inequalities could fail at untested points, and no exact analytic formula was known.
+The $E_8$ and Leech lattice packings had long been conjectured optimal. What was missing was an exact auxiliary function making the Fourier-analytic upper bound sharp for each packing.
 
-\subsection{Why Existing Methods Failed}
-The Cohn--Kumar linear programming bound reduces the packing problem to constructing a radial function $f$ with $f(x) \leq 0$ for $\|x\| \geq 1$, $\hat{f}(\xi) \leq 0$ for $0 < \|\xi\| \leq 1$, and $f(0) = \hat{f}(0)$. Previous attempts used piecewise polynomial or numerically optimized functions, which could only verify the inequalities on a finite grid---leaving open the possibility that violations existed elsewhere. Moreover, extending these methods to prove optimality for \emph{arbitrary} (not just lattice) packings required a fundamentally different approach, because the Fourier-analytic framework for non-lattice packings is much less constrained.
+\subsection{Why the Construction Was Difficult}
+The linear-programming bound reduces the problem to finding a radial function with the required sign conditions in both physical and Fourier space. Numerical searches can suggest a candidate, but checking finitely many values does not establish inequalities for every radius. Viazovska's achievement was an exact construction whose analytic properties could be proved globally. The same framework applies to arbitrary packings, not only lattice packings.
 
 \subsection{What Was Novel}
 Viazovska's 2016 proof constructed an exact auxiliary function using modular forms and Fourier analysis. The theta series of $E_8$ is the weight-4 Eisenstein series for $SL_2(\mathbb Z)$; the auxiliary-function construction uses a more elaborate modular-form integral transform. The proof is not simply an automatic consequence of the theta series.
 
 \subsection{Student-Friendly Explanation}
-Imagine you want to prove that stacking oranges in the $E_8$ pattern (in an 8-dimensional room) is the absolute best way to pack them. Cohn and Kumar showed that this boils down to constructing a special ``test function'' that certifies optimality---like a mathematical witness. Previous attempts found approximate witnesses by computer search, but an approximation is not a proof. Viazovska's insight was that modular forms---functions with deep symmetry properties from number theory---can be used to write down the witness \emph{exactly}. The symmetry of modular forms automatically forces the test function to have the right shape everywhere, not just at finitely many checked points.
+The $E_8$ proof uses a special test function to certify optimality. Modular forms provide the structure for constructing it, while the proof establishes the required properties exactly.
 
 \subsection{Viazovska's Breakthrough (2016)}
 
-In February 2016, Maryna Viazovska, then at the Institute for Advanced Study in Princeton, posted a paper on arXiv proving that the $E_8$ lattice gives the densest sphere packing in dimension 8 \cite{viazovska2017}:
+In 2016, Maryna Viazovska proved that the $E_8$ lattice gives the densest sphere packing in dimension 8 \cite{viazovska2017}:
 
 \begin{theorem}[Viazovska, 2016 \cite{viazovska2017}]
 The $E_8$ lattice achieves the maximal packing density among all sphere packings in $\mathbb{R}^8$. The optimal density is:
@@ -125,13 +125,9 @@ The $E_8$ lattice achieves the maximal packing density among all sphere packings
 Viazovska's method was revolutionary:
 
 \begin{enumerate}
-\item \textbf{Modular forms as auxiliary functions}: She constructed the required function $f$ explicitly using a specific modular form of weight 4 for $\Gamma_0(2)$:
-\begin{equation}
-f(r) = \int_0^\infty \left(\frac{J_4(\pi r t)}{(\pi r t)^4} - e^{-\pi r^2 t^2/4}\right) P(t) t^7 \, dt
-\end{equation}
-where $J_4$ is the Bessel function and $P$ is a polynomial determined by modular form coefficients \cite{viazovska2017}.
-\item \textbf{Exact interpolation}: Unlike Cohn--Kumar who needed approximate inequalities, Viazovska's function satisfies the inequalities \emph{exactly} at the critical points (the norms appearing in the $E_8$ lattice).
-\item \textbf{Radial Fourier transform}: She exploited the explicit formula for the radial Fourier transform in dimension 8, which simplifies dramatically due to the special properties of $E_8$.
+\item \textbf{Modular forms and Fourier analysis}: She built the auxiliary function from integral transforms of modular forms and proved its Fourier-transform and sign properties exactly.
+\item \textbf{Interpolation}: The function has the values and zeros required at the radii determined by the $E_8$ lattice, making the linear-programming bound sharp.
+\item \textbf{Radial Fourier transform}: The construction uses the radial Fourier transform in dimension 8 together with identities arising from modular-form symmetries.
 \end{enumerate}
 
 The proof was remarkably short (about 20 pages) compared to Hales's 250-page proof of the Kepler conjecture.
@@ -147,11 +143,7 @@ The Leech lattice $\Lambda_{24}$ achieves the maximal packing density among all 
 \end{equation}
 \end{theorem}
 
-The dimension 24 proof required a more sophisticated auxiliary function involving a linear combination of modular forms for $\Gamma_0(4)$, and the polynomial $P$ had to satisfy 47 interpolation conditions \cite{cohn2017}.
-
-\begin{highlightbox}
-Viazovska's proof of the dimension 8 case was completed in a single weekend. She was inspired by the Cohn--Kumar method but found a way to construct the auxiliary function exactly using modular forms, bypassing the need for numerical optimization.
-\end{highlightbox}
+The dimension 24 proof uses a related but more elaborate auxiliary-function construction adapted to the Leech lattice \cite{cohn2017}.
 
 \subsection{Why Only Dimensions 8 and 24?}
 
@@ -161,7 +153,7 @@ The unrestricted optimum remains unknown outside dimensions 1, 2, 3, 8, and 24. 
 
 \subsection{After the Proof}
 
-The optimal sphere packing problem is settled for dimensions 8 and 24. Viazovska's 2016 proof for dimension 8, and the subsequent extension to dimension 24 by Viazovska with Cohn, Kumar, Miller, and Radchenko, are complete and have been published in the \emph{Annals of Mathematics}. The proofs use exact constructions via modular forms, leaving no room for doubt.
+The unrestricted optimal sphere packing problem is settled in dimensions 8 and 24. Viazovska proved the dimension 8 case; Cohn, Kumar, Miller, Radchenko, and Viazovska proved the dimension 24 case. Both papers appeared in the \emph{Annals of Mathematics}.
 
 The method opened a new chapter in discrete geometry by connecting modular forms---objects from number theory---to the geometry of sphere packings. This unexpected bridge has become a major research direction, with researchers exploring analogous connections in other areas of combinatorics and geometry. Viazovska received the Fields Medal in 2022 in part for this breakthrough.
 
@@ -170,10 +162,10 @@ The optimal unrestricted sphere-packing density is known in dimensions 1, 2, 3, 
 \section{Impact}
 
 \begin{itemize}
-\item \textbf{Fields Medal (2022)}: Viazovska was awarded the Fields Medal at the ICM in St. Petersburg (held virtually due to the war in Ukraine), partly for this work \cite{fields2022}.
+\item \textbf{Fields Medal (2022)}: Viazovska received the Fields Medal in part for her work on sphere packing \cite{fields2022}.
 \item \textbf{Modular forms in discrete geometry}: The connection between modular forms and sphere packing is now a major research area \cite{viazovska2017, cohn2017}.
 \item \textbf{Other dimensions}: Numerical linear-programming bounds and results about lattice packings do not settle unrestricted optimal packing.
-\item \textbf{Connection to codes}: The $E_8$ lattice is related to the extended Golay code in dimension 24, and the sphere packing results have applications to coding theory.
+\item \textbf{Connection to codes}: The Leech lattice has a construction from the extended binary Golay code. Lattices also provide a standard bridge between sphere packing and error-correcting codes.
 \item \textbf{String theory}: The $E_8$ and Leech lattices appear in bosonic string theory and conformal field theory, connecting discrete geometry to physics.
 \end{itemize}
 
@@ -188,7 +180,7 @@ Prove that the density of the hexagonal lattice packing in $\mathbb{R}^2$ is $\p
 \end{exercise}
 
 \begin{exercise}[Challenge]
-Explain why the Poisson summation formula is essential in the Cohn--Kumar method. How does it relate the primal problem (sphere packing) to the dual problem (Fourier analysis)? \cite{cohn2003}
+Explain why the Poisson summation formula is essential in the Cohn--Elkies method. How does it relate sphere packing to Fourier analysis? \cite{cohnelkies2003}
 \end{exercise}
 
 \begin{exercise}
@@ -205,24 +197,17 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 \begin{tabularx}{\linewidth}{lX}
 \toprule
 \textbf{Year} & \textbf{Event} \\ \midrule
-1900 & Hermite computes the density of $E_8$ lattice packing \\ 
-1978 & Montgomery proves optimal density for Fourier-transform-limited functions \cite{montgomery1978} \\ 
-2001 & Cohn and Kumar develop the linear programming bound \cite{cohn2003} \\ 
-Feb 2016 & Viazovska proves optimality in dimension 8 \cite{viazovska2017} \\ 
-Apr 2016 & Viazovska, Cohn, Kumar, Miller, Radchenko prove dimension 24 \cite{cohn2017} \\ 
-2017 & Cohn and Kumar extend the method to dimensions 12, 18--23 \cite{cohn2017b} \\ 
+2003 & Cohn and Elkies establish a Fourier-analytic linear-programming bound \\
+2016 & Viazovska proves optimality in dimension 8 \cite{viazovska2017} \\
+2017 & Cohn, Kumar, Miller, Radchenko, and Viazovska prove optimality in dimension 24 \cite{cohn2017} \\
 2022 & Viazovska receives the Fields Medal \\ \bottomrule
 \end{tabularx}
 
 \section{Citations}
 
 \begin{enumerate}
-\item Viazovska, M. (2017). ``The packing problem in dimension 8.'' Annals of Mathematics, 185(3), 991--1015.
-\item Cohn, H., Kumar, A., Miller, S. D., Radchenko, D., \& Viazovska, M. (2017). ``Modular forms and sphere packing in dimension 24.'' Annals of Mathematics, 190(2), 481--507.
-\item Cohn, H., \& Kenyon, N. (2003). ``Lower bounds for periodic packings in dimensions eight and twenty-four.'' Annales de l'Institut Fourier, 53(5), 1371--1398.
-\item Cohn, H., Kumar, A., Miller, S. D., Viazovska, M., \& Zaugg, M. (2017). ``Optimal packings of congruent spheres in dimension 12.'' Discrete \& Computational Geometry, 58(4), 725--752.
-\item Kabatiansky, G. A., \& Levenshtein, V. I. (1978). ``Codes and bounds on the size of codes.'' In Problems of Information Transmission.
+\item Viazovska, M. (2017). ``The sphere packing problem in dimension 8.'' \emph{Annals of Mathematics}, 185(3), 991--1015.
+\item Cohn, H., Kumar, A., Miller, S. D., Radchenko, D., \& Viazovska, M. (2017). ``The sphere packing problem in dimension 24.'' \emph{Annals of Mathematics}, 185(3), 1017--1033.
 \item Thue, A. (1910). ``\"{U}ber die dichteste Zusammenstellung von kongruenten Kreisen in einer Ebene.'' Norske Vid. Selsk. Skr.
 \item Conway, J. H., \& Sloane, N. J. A. (1999). ``Sphere Packings, Lattices and Groups.'' Third edition, Springer.
-\item Montgomery, H. L. (1978). ``The pair correlation of zeros of the zeta function.'' In Analytic Number Theory.
 \end{enumerate}

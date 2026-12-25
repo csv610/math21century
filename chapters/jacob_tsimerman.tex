@@ -13,13 +13,13 @@
 
 \textbf{Goal.} If densely packed special points fill up a smaller piece of the Shimura variety, must that piece itself be defined by special symmetry?
 
-\textbf{Constraints.} The Shimura variety can be of any dimension. The special points must be dense in the subvariety (no proper closed algebraic subset contains all the special points). The result must hold for all Shimura varieties and all subvarieties, with no exceptions.
+\textbf{Constraints.} The Shimura variety can be of any dimension. The special points must be Zariski dense in the subvariety (no proper closed algebraic subset contains all of them). The theorem discussed here concerns pure Shimura varieties and their algebraic subvarieties.
 
 \textbf{Example.} For modular curves (one-dimensional Shimura varieties), the special points are the $j$-invariants of elliptic curves with complex multiplication. If a subvariety of the $j$-line contains infinitely many such points, it must be the entire line---there is no proper sub-curve that can contain them all. The conjecture asks whether this rigidity persists in higher dimensions.
 
 \subsection{Formal}
 
-The André--Oort conjecture asks: if a collection of ``extra-symmetric'' points on a Shimura variety is dense in some subvariety, must that subvariety itself be defined by extra symmetry? This conjecture, now a theorem, connects number theory, geometry, and model theory.
+The André--Oort conjecture asks whether every irreducible closed subvariety of a pure Shimura variety that contains a Zariski-dense set of special points is itself special. This conjecture, now a theorem, connects number theory, geometry, and model theory.
 
 \subsection{Historical Context}
 The André--Oort conjecture was developed from questions of Yves André and Frans Oort. It grew out of the study of modular curves and Shimura varieties, which had been central objects in number theory since the work of Shimura and Taniyama in the 1950s and 1960s. The conjecture asked whether algebraic geometry and model theory could together explain the structure of special points on these varieties.
@@ -31,7 +31,7 @@ The André--Oort conjecture was developed from questions of André and Oort. By 
 Shimura varieties are central objects in modern number theory, connecting to the Langlands program, the theory of elliptic curves, and the study of Galois representations. Understanding their structure has implications for the arithmetic of special points and the connections between algebra and geometry.
 
 \subsection{Simplified Version}
-The André--Oort conjecture was already proved for \emph{modular curves}---one-dimensional Shimura varieties that parametrize elliptic curves. In this case, the special points are the CM $j$-invariants (like $j = 0$ and $j = 1728$), and the conjecture reduces to showing that algebraic subsets of the $j$-line containing infinitely many CM points must be the entire line. The hard part was extending this to higher-dimensional Shimura varieties, where the geometry is far more complex.
+The André--Oort conjecture was already proved for \emph{modular curves}---one-dimensional Shimura varieties that parametrize elliptic curves. In this case, the special points are the CM $j$-invariants (including $j = 0$ and $j = 1728$). Every proper closed algebraic subset of the $j$-line is finite, so an infinite set of CM points is Zariski dense in the whole line. The hard part was extending this to higher-dimensional Shimura varieties, where the geometry is far more complex.
 
 \section{Mathematical Theory}
 
@@ -104,7 +104,7 @@ The proof connects arithmetic height theory, definable geometry and functional t
 \section{Exercises}
 
 \begin{exercise}[Basic]
-What is a Shimura variety? Explain how the modular curve $Y(N)$ (parametrizing elliptic curves with level-$N$ structure) is the simplest example.
+What is a Shimura variety? Explain how $Y(N)$ for $N\geq3$ (parametrizing elliptic curves with full level-$N$ structure) is a basic example.
 \end{exercise}
 
 \begin{exercise}[Intermediate]

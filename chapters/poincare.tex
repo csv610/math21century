@@ -77,84 +77,50 @@ where $g_{ij}$ is the Riemannian metric tensor and $R_{ij}$ is the Ricci curvatu
 The \emph{Ricci curvature} $Ric(X,Y)$ measures how the volume of a small ball in a manifold deviates from the volume of a ball in Euclidean space, in the direction of vectors $X$ and $Y$.
 \end{definition}
 
-Hamilton proved that on a 3-manifold with positive Ricci curvature, the Ricci flow converges to a constant positive curvature metric. However, his approach broke down when singularities formed. The central challenge was understanding and controlling these singularities.
+Hamilton proved that a closed 3-manifold with positive Ricci curvature evolves under Ricci flow toward constant positive curvature. His general program faced the challenge of understanding and controlling singularities.
 
 \subsection{Singularities}
 
 As the Ricci flow evolves, the curvature may blow up at certain points. A \emph{singularity} occurs when the curvature tensor $Rm(g(t))$ becomes unbounded as $t \to T$ for some finite time $T$.
 
-Hamilton developed the technique of \emph{surgery}: cutting out the singular regions and gluing in smooth caps. He proved that if one can perform surgery at every singularity, the flow eventually eliminates all topology except spherical pieces.
+Hamilton proposed Ricci flow with surgery as a way to continue the evolution after singularities. Perelman established the estimates and canonical-neighborhood structure needed to make the surgery analysis rigorous and apply it to geometrization.
 
 \begin{highlightbox}
-The fundamental insight: Ricci flow tends to make manifolds more spherical. If we can control the singularities, the flow should reveal whether a 3-manifold is $S^3$.
+Ricci flow changes the metric, while surgery handles certain high-curvature regions. Perelman used this analysis to prove geometrization; the Poincaré conjecture follows as a special case.
 \end{highlightbox}
 
 \section{The Solution}
 
 \subsection{The Big Idea}
-Imagine inflating a crumpled, wrinkled balloon. As the air goes in, sharp dents flatten and bumpy regions round off---the balloon wants to become a perfect sphere. Ricci flow smooths the geometry of a 3-manifold, pushing it toward more uniform curvature. Perelman's work showed how to continue the flow through singularities using surgery and ultimately derive the topological conclusion. The deep insight is that \emph{geometry has an arrow of time}: there is a natural direction in which shapes become simpler.
+Imagine inflating a crumpled, wrinkled balloon. As the air goes in, sharp dents flatten and bumpy regions round off---the balloon wants to become a perfect sphere. Ricci flow smooths the geometry of a 3-manifold, pushing it toward more uniform curvature. Perelman proved the analytic estimates needed for Ricci flow with surgery and its long-time behavior. Combined with the topological classification of geometric 3-manifolds, this yields the Poincaré conjecture.
 
 \subsection{What Was Stopping Progress}
-Hamilton had the right engine---Ricci flow---but it kept stalling. As the flow runs, certain regions develop ever-sharper curvature, like wrinkles tightening into needle-thin pinch points. If you cannot deal with these pinch points, the flow breaks down and you learn nothing. It was like having a powerful smoothing machine that kept jamming on certain materials. Everyone could see the machine \emph{should} work, but nobody could prove that every singularity could be handled and the flow resumed.
+Hamilton introduced Ricci flow and developed an initial surgery program. The hard part was proving quantitative control of high-curvature regions, showing that they have standard neck-like models, and establishing that surgeries can be chosen and tracked while preserving the needed global information.
 
 \subsection{The Breakthrough}
-Perelman introduced two key tools. First, entropy and reduced-volume monotonicity formulas control geometric change along the flow. Second, a no-local-collapsing theorem prevents regions of bounded curvature from collapsing to arbitrarily small volume. Together with careful surgery control, these tools allowed Hamilton's program---flow, cut out singularities, glue in smooth caps, repeat---to be carried through.
+Perelman proved monotonicity formulas for entropy and reduced volume and a no-local-collapsing theorem at the curvature scale. He also established canonical-neighborhood and surgery estimates. These results supplied the control needed for the geometrization argument.
 
 \subsection{How It Works}
 
-By the early 2000s, the Poincar\'e conjecture had been settled in every dimension except three. Smale (1961) proved it for dimensions five and above, and Freedman (1982) handled dimension four. Dimension 3 remained stubbornly open. Hamilton's Ricci flow, introduced in 1982, was the most promising approach: it smoothly deforms a manifold's geometry toward uniform curvature. But after two decades of effort, a single critical obstacle remained---the flow develops singularities (pinch points where curvature blows up), and no one knew how to systematically control them and continue the flow past those singularities.
+Hamilton introduced Ricci flow in 1982 and developed a surgery program for three-manifolds. Perelman's papers supplied key monotonicity, noncollapsing, canonical-neighborhood, and surgery estimates. With Ricci flow with surgery, he proved Thurston's Geometrization Conjecture. A closed simply connected 3-manifold is then the spherical space form with trivial fundamental group, namely $S^3$.
 
-Higher-dimensional techniques (Smale's handle-trading, Freedman's Casson handles) exploit the fact that there is ``room'' in dimensions $\geq 4$ to untangle topological obstructions by general position arguments. In dimension 3, such room does not exist---surfaces cannot be pushed past each other generically. Hamilton's Ricci flow was the right idea, but his surgery procedure could only handle a limited taxonomy of singularities. Without a proof that \emph{all} singularities fall into manageable types, and that surgeries do not proliferate without bound, the program could not be completed.
-
-Perelman introduced two foundational innovations that cracked the singularity problem:
-\begin{enumerate}
-\item \textbf{Perelman's entropy functional ($\mathcal{W}$-entropy):} A new monotone quantity $\mathcal{W}(g,f,\tau)$ that governs the Ricci flow, analogous to thermodynamic entropy. Its monotonicity ($\frac{d\mathcal{W}}{dt}\geq 0$) provides global control over the flow's evolution, preventing the formation of unmanageable singularities.
-\item \textbf{The no-local-collapsing theorem:} Perelman proved that regions of bounded curvature under Ricci flow cannot collapse to lower dimensions---the volume of geodesic balls is bounded below. This prevented the pathological ``pinching'' that had derailed previous attempts and guaranteed that surgery could be performed uniformly.
-\end{enumerate}
-Together, these tools gave complete control of singularity formation and allowed Hamilton's surgery program to be carried out to completion.
-
-Think of a crumpled rubber ball slowly inflating. The Ricci flow smooths out wrinkles---sharp dents flatten, and bumpy regions round off---just as heat spreads out hot spots in a metal plate. The trouble is, some wrinkles become so sharp that they pinch off, creating a singularity (like a needle forming on the surface). Perelman's key insight was to invent a ``thermometer for complexity''---his $\mathcal{W}$-entropy---that tracks whether the overall geometry is becoming simpler or more tangled. He proved this quantity never decreases, so the flow is always making progress. He also proved that no region can collapse to zero volume, so the manifold never ``folds in on itself.'' With these guarantees, one can surgically remove each pinch point and keep flowing until the manifold is revealed to be a perfect 3-sphere.
-
-\bigskip
-
-In 2002 and 2003, Grigori Perelman, a Russian mathematician working at the Steklov Institute in St. Petersburg, posted three preprints on arXiv that completed the proof \cite{perelman2002,perelman2003a,perelman2003b}:
-
-\begin{enumerate}
-\item \textbf{Perelman I (2002)}: Introduced the concept of \emph{entropy functionals} for Ricci flow, providing new monotonicity formulas that control the flow's behavior.
-\item \textbf{Perelman II (2003)}: Proved that Ricci flow with surgery is finite and classified the possible singularities.
-\item \textbf{Perelman III (2003)}: Completed the proof by showing that any simply connected closed 3-manifold becomes $S^3$ under Ricci flow with surgery.
-\end{enumerate}
-
-Perelman's key innovations were:
-
-\begin{enumerate}
-\item \textbf{Reduced volume}: A quantity analogous to thermodynamic volume that is monotone under Ricci flow, preventing certain pathological behaviors.
-\item \textbf{Reduced distance}: A new distance function adapted to the Ricci flow that controls the geometry near singularities.
-\item \textbf{No local collapsing}: Proving that regions of bounded curvature cannot collapse to lower dimensions.
-\end{enumerate}
+Perelman's monotonicity formulas control the flow, while no-local-collapsing gives lower volume bounds for balls at scales where curvature is bounded. Canonical-neighborhood results describe regions of sufficiently high curvature and support the surgery procedure. These tools work together; no single entropy inequality by itself rules out every singularity or proves that surgeries are finite.
 
 \begin{theorem}[Poincar\'e Conjecture, Perelman 2003]
 Every simply connected, closed, smooth 3-manifold is homeomorphic to the 3-sphere $S^3$.
 \end{theorem}
 
 \begin{proof}[Sketch]
-The proof proceeds by running Ricci flow with surgery on the given 3-manifold $M$. Perelman showed that:
-\begin{enumerate}
-\item The flow exists for a finite time and develops singularities of controlled type (necklaces and handles).
-\item Surgery at these singularities preserves the fundamental group's triviality.
-\item After finitely many surgeries, the manifold decomposes into spherical pieces.
-\item Since $\pi_1(M)$ is trivial, there is only one piece, which must be $S^3$.
-\end{enumerate}
-The key technical ingredient is Perelman's entropy functional $\mathcal{W}(g,f,\tau)$, which satisfies $\frac{d\mathcal{W}}{dt} \geq 0$, providing the necessary compactness to prevent infinite surgery sequences.
+Perelman proved Thurston's Geometrization Conjecture using Ricci flow with surgery. Applying geometrization to a closed simply connected 3-manifold, all non-spherical geometric possibilities are excluded by the trivial fundamental group. The remaining spherical space form has trivial fundamental group, so it is $S^3$.
 \end{proof}
 
 \subsection{After the Proof}
 
 The Poincar\'e conjecture is completely settled, as is the more general Geometrization Conjecture. Perelman proved both, and the mathematical community has fully verified the proof through the work of Kleiner--Lott, Morgan--Tian, and others. There is no remaining doubt about the result. The Ricci flow with surgery procedure is now a proven tool for understanding 3-manifolds.
 
-The proof spawned Ricci flow as a major tool in geometric analysis, far beyond the Poincar\'e conjecture. Geometers now use Ricci flow to study the structure of manifolds in many dimensions, to classify spaces with special curvature properties, and to investigate the relationship between local geometry and global topology. The entropy functional and no-collapsing techniques that Perelman introduced have become standard in the field. The interaction between analysis (heat-type equations on curved spaces) and topology (classification of shapes) that the proof exemplifies continues to be one of the most productive areas of mathematics.
+Ricci flow, introduced by Hamilton before Perelman\'s work, became a major tool in geometric analysis. Perelman\'s entropy, noncollapsing, and surgery estimates substantially advanced the theory and its use in 3-manifold topology.
 
-Open questions remain in several directions. Understanding singularities of Ricci flow more explicitly---beyond the classification into ``necks'' and ``capsules''---is an active area. In dimensions higher than three, the behavior of Ricci flow is much less understood, and related curvature-flow questions are wide open. There are also computational aspects: can Ricci flow be used effectively to determine the topology of a given manifold in practice? This connects to questions in geometric computing and numerical relativity.
+Open questions remain in several directions. Questions about singularity models and Ricci flow in dimensions higher than three remain active. Perelman's three-dimensional results do not give a general classification in higher dimensions.
 
 \section{Impact}
 
@@ -164,11 +130,11 @@ Perelman's proof resolved one of the seven Millennium Prize Problems. The implic
 \item \textbf{Geometrization Conjecture}: Perelman also proved Thurston's Geometrization Conjecture \cite{thurston1982}, which states that every closed 3-manifold decomposes into geometric pieces. The Poincar\'e Conjecture is a special case.
 \item \textbf{Ricci Flow}: Hamilton--Perelman theory became a central tool in geometric analysis.
 \item \textbf{Fields Medal}: Perelman was awarded the Fields Medal in 2006, which he declined. He also declined the \$1 million Millennium Prize.
-\item \textbf{Verification}: The mathematical community spent years verifying the proof. By 2006, most experts were convinced. A detailed exposition by Kleiner and Lott \cite{kleiner2008} and the book by Morgan and Tian \cite{morgan2006} completed the verification.
+\item \textbf{Verification}: Detailed expositions by Kleiner--Lott \cite{kleiner2008} and Morgan--Tian \cite{morgan2006} made the proof accessible and checked its main arguments.
 \end{itemize}
 
 \begin{historicalbox}
-Perelman's refusal of both the Fields Medal and the Millennium Prize money has become legendary. When asked why, he reportedly said: ``Either they don't understand what I did, or if they do understand, then they are not interested in mathematics but in money.''
+Perelman declined the Fields Medal in 2006 and the Millennium Prize in 2010.
 \end{historicalbox}
 
 \section{Exercises}
@@ -203,7 +169,6 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 1961 & Smale proves the conjecture for $n \geq 5$ \cite{smale1961} \\ 
 1982 & Freedman proves the conjecture for $n = 4$ \cite{freedman1982} \\ 
 1982 & Hamilton introduces Ricci flow \cite{hamilton1982} \\ 
-1999 & Hamilton proves the conjecture for manifolds with positive sectional curvature \\ 
 2002--2003 & Perelman posts three preprints solving the conjecture \cite{perelman2002,perelman2003a,perelman2003b} \\ 
 2006 & Perelman awarded the Fields Medal (declined) \\ 
 2010 & Clay Mathematics Institute awards the Millennium Prize (declined) \\ \bottomrule
@@ -212,9 +177,9 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 \section{Citations}
 
 \begin{enumerate}
-\item Perelman, G. (2002). ``Entropy formulas for Ricci flow and the Poincar\'e conjecture.'' ArXiv:math/021159.
-\item Perelman, G. (2003). ``The entropy formula for the Ricci flow and its geometric applications.'' ArXiv:math/0211245.
-\item Perelman, G. (2003). ``Finite extinction time for the solutions to the Ricci flow on certain manifolds.'' ArXiv:math/0307245.
+\item Perelman, G. (2002). ``The entropy formula for the Ricci flow and its geometric applications.'' arXiv:math/0211159.
+\item Perelman, G. (2003). ``Ricci flow with surgery on three-manifolds.'' arXiv:math/0303109.
+\item Perelman, G. (2003). ``Finite extinction time for the solutions to the Ricci flow on certain three-manifolds.'' arXiv:math/0307245.
 \item Kleiner, B., \& Lott, J. (2008). ``Notes on Perelman's papers.'' Geometry \& Topology, 12(5), 2587--2855.
 \item Morgan, J., \& Tian, G. (2006). ``Ricci Flow and the Poincar\'e Conjecture.'' Clay Mathematics Monographs, AMS.
 \item Hamilton, R. (1982). ``Three-manifolds with positive Ricci curvature.'' Journal of Differential Geometry, 17(2), 255--306.

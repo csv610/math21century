@@ -7,7 +7,7 @@
 
 \subsection{Informal}
 
-\textbf{Background.} Number theory studies equations over two fundamentally different kinds of number systems: those of characteristic 0 (like the ordinary integers and rational numbers) and those of characteristic $p$ (like clock arithmetic with a prime number of hours). These two worlds have different tools and different structures, and for decades there was no way to translate between them.
+\textbf{Background.} Number theory studies equations over two fundamentally different kinds of number systems: those of characteristic 0 (like the ordinary integers and rational numbers) and those of characteristic $p$ (like clock arithmetic with a prime number of hours). These worlds have different tools and structures, though comparison theorems already related them in important settings.
 
 \textbf{Given.} You are given a geometric object (a space of solutions to equations) defined over a $p$-adic number field---a number system that extends the integers using a prime $p$.
 
@@ -15,23 +15,23 @@
 
 \textbf{Constraints.} Tilting applies to perfectoid spaces and their morphisms. It does not identify every rigid analytic space with a characteristic-$p$ space.
 
-\textbf{Example.} For a single smooth projective variety over a $p$-adic field, Fontaine's $p$-adic Hodge theory already provided a dictionary to characteristic $p$. The breakthrough was extending this to \emph{families} of spaces, which required the entirely new framework of perfectoid spaces.
+\textbf{Example.} For a perfectoid field $K$ of mixed characteristic, tilting produces a characteristic-$p$ perfectoid field $K^\flat$. The construction extends to perfectoid spaces and preserves their étale-site information.
 
 \subsection{Formal}
 
-The central question is: can one construct a geometric framework that provides a ``dictionary'' between $p$-adic geometry (mixed characteristic $(0,p)$) and geometry over $\mathbb{F}_p((t))$ (equal characteristic $p$)? Specifically, can one build a category of spaces over a $p$-adic field that is equivalent to a corresponding category over characteristic $p$, preserving cohomological information?
+The central question is how to compare perfectoid geometry over a mixed-characteristic field $K$ with geometry over its characteristic-$p$ tilt $K^\flat$. Tilting gives an equivalence of perfectoid spaces and their étale sites; further cohomological comparison statements depend on additional hypotheses.
 
 \subsection{Historical Context}
-Peter Scholze, then a 23-year-old PhD student at Bonn, invented a new kind of geometric object---perfectoid spaces---that serves as a universal bridge between these two languages. The work earned him the 2018 Fields Medal and has reshaped modern number theory.
+Peter Scholze introduced perfectoid spaces as a framework for comparing mixed-characteristic and equal-characteristic geometry. His work contributed to the 2018 Fields Medal award. The work earned him the 2018 Fields Medal and has reshaped modern number theory.
 
 \subsection{What Was Known}
-Before Scholze, mathematicians had partial translation tools between mixed characteristic and equal characteristic $p$ geometry, but they were limited to special cases. Fontaine's theory of p-adic Hodge theory worked for individual spaces but not for families. The pro-\'etale topology, which Scholze later developed, did not yet exist. The full power of perfectoid spaces was completely new.
+Before Scholze, Fontaine's period rings and almost purity already provided major comparison tools. Scholze introduced perfectoid spaces and tilting, then used these methods to prove comparison theorems for rigid-analytic varieties, including results with coefficients and in families.
 
 \subsection{Why It Matters}
-Perfectoid spaces provide a universal bridge between two fundamentally different ways of studying equations. This bridge has already led to major breakthroughs in number theory, including progress on the p-adic Langlands program and the weight-monodromy conjecture. The techniques have also spawned new fields like prismatic cohomology and condensed mathematics.
+Perfectoid spaces let mathematicians transfer questions between mixed and equal characteristic within the perfectoid category. This has enabled results in p-adic Hodge theory and weight-monodromy in specified cases, and has influenced later work such as prismatic cohomology.
 
 \subsection{Simplified Version}
-For individual spaces, the translation between characteristic 0 and characteristic $p$ was already understood: Fontaine's $p$-adic Hodge theory provided a dictionary for smooth projective varieties over $p$-adic fields. The breakthrough was making this dictionary work for \emph{families} of singular, non-projective spaces---which required an entirely new geometric framework.
+For perfectoid spaces, tilting gives a characteristic-$p$ counterpart and an equivalence of étale sites. Comparison theorems for other rigid-analytic spaces require their own hypotheses.
 
 \section{Mathematical Theory}
 
@@ -46,7 +46,7 @@ This chapter assumes familiarity with:
 \end{itemize}
 
 \subsection{Perfectoid Fields}
-The key insight: many problems in p-adic geometry become trivial in the limit of \emph{perfect} fields.
+Perfectoid fields provide a setting where passage to characteristic $p$ preserves finite-extension and étale information.
 
 \begin{definition}[Perfectoid Field]
 A complete non-archimedean field $K$ of characteristic $0$ with residue characteristic $p>0$ is \emph{perfectoid} if:
@@ -86,7 +86,7 @@ Key properties:
 \begin{itemize}
 \item Perfectoid spaces form a class of adic spaces; many rigid analytic spaces admit perfectoid covers, but are not themselves all perfectoid.
 \item There is a \emph{tilt functor} $(-)^{\flat}$ from char $0$ to char $p$ perfectoid spaces.
-\item \emph{Pro-\'etale site}: this topology supports p-adic comparison theorems; acyclicity statements for $\mathcal{O}_X^+$ require hypotheses, such as affinoid perfectoid covers.
+\item \emph{Pro-\'etale site}: this topology supports p-adic comparison theorems. On affinoid perfectoid objects, integral structure sheaves satisfy almost-acyclicity results under the relevant hypotheses; this is not unconditional acyclicity for every space.
 \end{itemize}
 
 \section{The Solution}
@@ -95,37 +95,37 @@ Key properties:
 For a perfectoid field $K$, tilting constructs a characteristic-$p$ field $K^\flat$ with equivalent finite-extension theory. This extends to an equivalence between perfectoid spaces over $K$ and over $K^\flat$, preserving their underlying topological spaces and relating their étale sites. The equivalence is powerful but applies within the perfectoid setting; it is not a universal equivalence of all analytic spaces or all cohomology theories.
 
 \subsection{What Was Stopping Progress}
-The existing dictionary (Fontaine's $p$-adic Hodge theory) could translate individual sentences---a single smooth variety over a $p$-adic field could be compared with its characteristic-$p$ shadow. But when you tried to translate \emph{families} of spaces---saying something about an entire family at once---the dictionary broke down. It was like having a word-by-word translator who can handle individual sentences but freezes when confronted with an entire novel. The tools of rigid analytic geometry were too rigid (pun intended): their underlying ``topology'' was too coarse to detect the fine arithmetic phenomena that needed translating.
+The central challenge was to build a robust comparison method for rigid-analytic geometry, including non-algebraic varieties and families. Perfectoid covers and the pro-étale site gave Scholze tools to establish such comparison results.
 
 \subsection{The Breakthrough}
-Scholze introduced three interlocking ideas that together replace the old toolkit entirely. First, the \textbf{tilt equivalence}: a construction that takes any perfectoid field of characteristic 0 and produces a perfectoid field of characteristic $p$ carrying exactly the same arithmetic information---like a photograph that captures every detail of its subject. Second, the category of \textbf{perfectoid spaces}: geometric objects that exist natively in both characteristics. Third, the \textbf{pro-étale topology}: a new way of ``gluing'' these spaces together that makes the dictionary work globally, for families of spaces, not just individual ones. The result: a Rosetta Stone for number theory.
+Scholze introduced perfectoid fields and spaces with a tilting operation that exchanges characteristic $0$ and characteristic $p$ while preserving the étale theory within this category. Perfectoid covers and the pro-étale site also provide tools for proving p-adic comparison theorems under suitable hypotheses.
 
 \subsection{How It Works}
 
 \subsection{What Was Missing}
-For decades, mathematicians had a ``dictionary'' between characteristic~$0$ and characteristic~$p$ geometry, but only for individual, well-behaved spaces. Fontaine's $p$-adic Hodge theory gave a precise comparison between de Rham and crystalline cohomology for a \emph{single} smooth proper variety over a $p$-adic field. What was missing was any framework that could handle \emph{families}---families of singular, non-projective spaces whose geometry changes from fibre to fibre. Without such a framework, fundamental questions (like the weight-monodromy conjecture) could not even be stated globally, let alone proved.
+Before Scholze, comparison theorems were already known in important algebraic settings. His work used perfectoid methods to extend de Rham comparison results to rigid-analytic varieties, with coefficients and in families. The scope of each comparison theorem still depends on its hypotheses.
 
 \subsection{Why Existing Methods Failed}
-The classical tools---rigid analytic geometry and the étale topology---were designed for individual spaces. The étale site of a rigid space is too coarse: it cannot detect $p$-adic Hodge-theoretic phenomena, and $\mathcal{O}_X^+$ has non-trivial cohomology. Attempts to extend Fontaine's constructions to families ran into walls: comparison isomorphisms would break down, filtrations would become ill-defined, and there was no cohomology theory that was simultaneously $p$-adic and well-behaved for non-smooth spaces. In short, the existing geometric foundations were not powerful enough.
+Rigid-analytic varieties can have complicated local étale geometry, which makes cohomological comparison arguments difficult. The pro-étale site and perfectoid covers provide a more suitable setting for constructing period sheaves and proving comparison theorems. They do not make every structure sheaf acyclic or settle comparison questions without additional hypotheses.
 
 \subsection{What Was Novel}
-Scholze's innovation was threefold: (1)~the \textbf{tilt equivalence}, which associates to every perfectoid field of characteristic~$0$ a perfectoid field of characteristic~$p$ while preserving all arithmetic data; (2)~the category of \textbf{perfectoid spaces}, which are locally isomorphic to adic spaces built from perfectoid rings and carry a natural tilt functor between characteristic~$0$ and characteristic~$p$; and (3)~the \textbf{pro-étale topology}, a new Grothendieck topology in which $\mathcal{O}_X^+$ becomes acyclic and comparison isomorphisms extend to families. Together these three innovations replace the rigid-analytic toolkit with a far more flexible foundation.
+Scholze's innovation was threefold: (1)~the \textbf{tilt equivalence}, which associates to every perfectoid field of characteristic~$0$ a perfectoid field of characteristic~$p$ preserving finite-extension theory and étale sites within this category; (2)~the category of \textbf{perfectoid spaces}, which are locally isomorphic to adic spaces built from perfectoid rings and carry a natural tilt functor between characteristic~$0$ and characteristic~$p$; and (3)~the \textbf{pro-étale topology}, which provides a site for period sheaves and comparison arguments. Almost-acyclicity for integral structure sheaves holds in specified affinoid perfectoid settings, and comparison theorems retain their stated hypotheses.
 
 \subsection{Student-Friendly Explanation}
-Imagine you have two languages---one for describing geometry over numbers like $0, 1, 2, \ldots$ (characteristic~$0$) and one for geometry over numbers like $0, 1, 1+1, \ldots$ where eventually $p=0$ (characteristic~$p$). For a long time, people had a pocket dictionary that worked for individual ``words'' (individual spaces), but it broke down when you tried to translate whole ``paragraphs'' (families of spaces). Scholze built a universal translator by first introducing a perfectoid space, which lives in both languages simultaneously, and then proving that the two languages are secretly the same---you just need the right topology to see it. This is like discovering that two apparently unrelated writing systems are actually encoding the same story.
+For a mixed-characteristic perfectoid space, tilting produces a characteristic-$p$ perfectoid space with the same underlying topological space and an equivalent étale site. The result is a precise translation inside the perfectoid category; it does not automatically compare every cohomology theory.
 
 \subsection{Scholze's Thesis (2011) and Annals Papers (2012-2013)}
 
-\begin{theorem}[Scholze \cite{scholze2012} -- Local Langlands for $\text{GL}_n$]
+\begin{theorem}[Scholze \cite{scholze2013ll} -- Local Langlands for $\text{GL}_n$]
 The local Langlands correspondence for $\text{GL}_n$ over a p-adic field can be realized geometrically in the \'etale cohomology of \emph{Lubin-Tate perfectoid spaces}.
 \end{theorem}
 
 \begin{theorem}[Scholze \cite{scholze2013} -- p-adic Hodge Theory for Rigid Spaces]
-For a smooth proper rigid space $X$ over a p-adic field, there is a natural comparison isomorphism:
+For a smooth proper rigid-analytic variety $X$ over a $p$-adic field $K$, Scholze proves the de Rham comparison isomorphism
 \[
-H^i_{\text{\'et}}(X_{\mathbb{C}_p}, \mathbb{Z}_p) \otimes_{\mathbb{Z}_p} \mathbf{B}_{\text{dR}} \cong H^i_{\text{dR}}(X) \otimes_K \mathbf{B}_{\text{dR}}
+H^i_{\mathrm{et}}(X_{\mathbb C_p},\mathbb Q_p)\otimes_{\mathbb Q_p} B_{\mathrm{dR}} \cong H^i_{\mathrm{dR}}(X/K)\otimes_K B_{\mathrm{dR}},
 \]
-compatible with filtrations and Galois actions. This extends Fontaine's theory to families.
+compatible with the Galois action and the filtrations. His paper also treats coefficients and families under its stated hypotheses.
 \end{theorem}
 
 \begin{highlightbox}
@@ -136,33 +136,33 @@ Perfectoid methods have proved important cases of the \emph{weight-monodromy con
 \begin{itemize}
 \item \textbf{Bhatt-Morrow-Scholze (2016)}: Integral p-adic Hodge theory via $A_{\text{inf}}$-cohomology.
 \item \textbf{Scholze-Weinstein (2016)}: Moduli of p-divisible groups and the Rapoport-Zink space as a perfectoid space.
-\item \textbf{Fargues-Fontaine curve (2018)}: A geometric object classifying vector bundles on perfectoid spaces; central to the \emph{Fargues-Fontaine conjecture} (geometric Langlands for p-adic fields).
+\item \textbf{Fargues-Fontaine curve}: A curve built from a pair of perfectoid fields, whose vector bundles are central to the Fargues--Scholze geometric formulation of local Langlands.
 \item \textbf{Bhatt-Scholze (2019)}: Prismatic cohomology -- a unified cohomology theory for p-adic formal schemes.
-\item \textbf{Scholze (2020+)}: Condensed mathematics -- extending perfectoid ideas to all of topology/algebra.
+
 \end{itemize}
 
-\textbf{Why This Matters Beyond Number Theory.} Prismatic cohomology, born from perfectoid spaces, is now the standard tool for $p$-adic Hodge theory and is being extended to singular and non-proper families. The condensed mathematics program is using perfectoid ideas to replace traditional topological spaces with a more flexible foundation, reaching into homotopy theory and quantum field theory far beyond the original number-theoretic setting.
+\textbf{Why This Matters Beyond Number Theory.} Prismatic cohomology is a later integral framework for p-adic cohomology theories. The condensed mathematics program is a separate development beyond the scope of this chapter.
 
 \subsection{After the Proof}
 
 The theory of perfectoid spaces is established. Scholze's construction of the tilt equivalence, the category of perfectoid spaces, and the pro-étale topology have been rigorously developed and widely adopted. The foundational constructions---including $A_{\mathrm{inf}}$-cohomology, the pro-étale theory, and prismatic cohomology---are established, while important conjectures such as full weight-monodromy remain open in general.
 
-Perfectoid spaces have transformed number theory by providing the bridge between mixed characteristic and equal characteristic $p$ that the field had long needed. Prismatic cohomology unified crystalline, de Rham, and étale cohomology into a single framework. Condensed mathematics, Scholze's later project, extended these ideas beyond number theory to all of topology and algebra, replacing traditional topological spaces with a more flexible foundation. The Fargues-Fontaine curve, built from perfectoid spaces, is now central to the p-adic Langlands program.
+Perfectoid spaces and tilting provide a powerful comparison framework in p-adic geometry. The Fargues--Fontaine curve and the Fargues--Scholze program use related geometric ideas in local Langlands. Prismatic cohomology gives a later integral framework relating several p-adic cohomology theories.
 
-Major open questions remain. The geometric Langlands program for $p$-adic fields---the Fargues-Fontaine conjecture---is still wide open and would represent the culmination of $p$-adic Hodge theory in a geometric form. Understanding $p$-adic Hodge theory in mixed characteristic for singular or non-proper families continues to push the boundaries of the theory. The computational aspects of perfectoid spaces---explicit algorithms for computing with perfectoid rings and their cohomology---are in their infancy and could have significant applications to number-theoretic computations.
+Major open questions remain. The Fargues--Scholze geometric local Langlands program gives a geometric framework with major established results and further conjectural properties. Comparison questions for singular and non-proper rigid-analytic spaces also remain active, with each result requiring precise hypotheses.
 
 \section{Impact}
 \begin{itemize}
-\item \textbf{p-adic Langlands}: Perfectoid spaces provided the geometric framework for the p-adic local Langlands correspondence beyond $\text{GL}_2(\mathbb{Q}_p)$.
+\item \textbf{Local Langlands}: Perfectoid towers provide geometric realizations of local Langlands correspondences in important settings, including $\mathrm{GL}_n$ over $p$-adic fields.
 \item \textbf{Arithmetic geometry}: Prismatic cohomology unifies crystalline, de Rham, and \'etale cohomology.
-\item \textbf{Arithmetic topology}: Condensed mathematics (Scholze, 2020) extends perfectoid ideas to all of homotopy theory.
-\item \textbf{Computational}: Perfectoid methods give explicit algorithms for computing Galois representations.
+
+
 \end{itemize}
 
 \section{Exercises}
 
 \begin{exercise}[Intermediate]
-Explain the tilt equivalence: how does $K^\flat = \varprojlim_{x \mapsto x^p} K$ produce a field of characteristic $p$ from a field of characteristic $0$?
+Explain the tilt equivalence: how does $\mathcal O_{K^\flat}=\varprojlim_{x \mapsto x^p}\mathcal O_K/p$ define the tilt, and why is its fraction field of characteristic $p$?
 \end{exercise}
 
 \begin{exercise}[Challenge]
@@ -175,30 +175,28 @@ Explain how the pro-\'etale topology solves the problem of doing p-adic Hodge th
 \toprule
 \textbf{Year} & \textbf{Event} \\ \midrule
 2011 & Scholze's PhD thesis introduces perfectoid spaces \\ 
-2012 & Scholze proves local Langlands for $\text{GL}_n$ using Lubin-Tate perfectoid spaces \\
+2013 & Scholze publishes a new proof of local Langlands for $\mathrm{GL}_n$ using Lubin--Tate spaces \\
 
 2013 & Scholze extends Fontaine's p-adic Hodge theory to rigid spaces \\
 2016 & Bhatt-Morrow-Scholze develop $A_{\text{inf}}$-cohomology \\
 
 2016 & Scholze-Weinstein: moduli of p-divisible groups as perfectoid spaces \\
 
-2018 & Fargues-Fontaine curve; Fargues-Fontaine conjecture \\
+2018 & Fargues--Fontaine curve and related developments in p-adic geometry \\
 
 2019 & Bhatt-Scholze: Prismatic cohomology \\
 
 2018 & Scholze awarded Fields Medal \\
 
-2020+ & Condensed mathematics extends perfectoid ideas to topology \\
-2021 & Pila, Shankar, and Tsimerman prove the Andr\'e--Oort conjecture for Shimura varieties \\
-2023 & Bakker, Brunebarbe, and Tsimerman prove the Griffiths conjecture on hypersurface cycles \\
-2026 & Jacob Tsimerman awarded the Fields Medal for work on Shimura varieties and Hodge theory \\
+
 \bottomrule
 \end{tabularx}
 
 \section{Citations}
 
 \begin{enumerate}
-\item Scholze, P. (2012). ``Perfectoid spaces.'' Publications Mathématiques de l'IHÉS, 116(1), 245--313.
+\item Scholze, P. (2012). ``Perfectoid spaces.'' Publications Mathématiques de l'IHÉS, 116, 245--313.
+\item Scholze, P. (2013). ``The local Langlands correspondence for $\mathrm{GL}_n$ over $p$-adic fields.'' Inventiones Mathematicae, 192(3), 663--715.
 \item Scholze, P. (2013). ``p-adic Hodge theory for rigid-analytic varieties.'' Forum of Mathematics, Pi, 1, e1.
 \item Bhatt, B., Morrow, M., \& Scholze, P. (2016). ``Integral p-adic Hodge theory.'' Publications Mathématiques de l'IHÉS, 128(1), 219--397.
 \item Scholze, P., \& Weinstein, J. (2016). ``Moduli of p-divisible groups.'' Cambridge Journal of Mathematics, 4(2), 145--211.

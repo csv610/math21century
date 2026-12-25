@@ -13,32 +13,32 @@
 
 \textbf{Goal.} Does every such 3-manifold have a finite cover that is Haken---that is, contains a surface that cuts it into simpler pieces?
 
-\textbf{Constraints.} The manifold must be compact, orientable, and irreducible. Its fundamental group must be infinite. The cover must be finite (a bounded number of sheets). The result must hold for all such manifolds, with no exceptions.
+\textbf{Constraints.} The manifold must be compact, orientable, and irreducible, with infinite fundamental group. The cover must have finitely many sheets.
 
 \textbf{Example.} A hyperbolic 3-manifold---one shaped by negative curvature in all three directions---is irreducible and has infinite fundamental group. The question is whether you can always find a finite cover of such a manifold that contains an embedded surface that cuts it into simpler pieces.
 
 \subsection{Formal}
-\begin{conjecture}[Virtual Haken Conjecture, Waldhausen \cite{thurston1982}]
+\begin{conjecture}[Virtual Haken Conjecture]
 Every compact, orientable, irreducible 3-manifold with infinite fundamental group has a finite cover that is Haken.
 \end{conjecture}
 
-A stronger version is the \emph{Surface Subgroup Conjecture}:
+A related statement is the \emph{Surface Subgroup Conjecture}; for closed hyperbolic 3-manifolds it follows from virtual Haken:
 
-\begin{conjecture}[Surface Subgroup Conjecture]
+\begin{theorem}[Surface Subgroup Theorem, Kahn--Markovic]
 If $M$ is a closed hyperbolic 3-manifold, then $\pi_1(M)$ contains a subgroup isomorphic to the fundamental group of a closed surface of genus $g \ge 2$.
-\end{conjecture}
+\end{theorem}
 
 \subsection{Historical Context}
-Waldhausen asked these questions in the 1960s. They became central to 3-manifold topology: the Virtual Haken Conjecture would reduce the study of general 3-manifolds to Haken manifolds (which are well-understood via normal surface theory). Thurston's geometrization program made them central to the classification of 3-manifolds.
+Waldhausen asked these questions in the 1960s. These questions became central to 3-manifold topology because finite Haken and fibered covers provide access to surface-based methods. Thurston's geometrization program supplied the geometric setting for the hyperbolic cases.
 
 \subsection{What Was Known}
-In the 1960s, Wolfgang Haken developed a theory of surfaces inside 3D manifolds, but his methods only worked for shapes that were already known to contain such surfaces. The Virtual Haken Conjecture---that every compact 3-manifold has a finite cover that is Haken---was proposed by Thurston in the 1980s. Before Kahn--Markovic and Agol, progress had been limited to special cases.
+In 1968, Waldhausen asked whether every aspherical 3-manifold has a finite-sheeted Haken cover. Thurston later posed the virtual fibering question for hyperbolic 3-manifolds. Before Kahn--Markovic and Agol, progress had been limited to special cases.
 
 \subsection{Why It Matters}
 Understanding the internal structure of 3D shapes is fundamental to topology, the study of space itself. If every complicated 3D shape contains a helpful surface, it means that no matter how tangled a shape appears, there is always a simple structure hidden inside that can help us understand it. This has implications for physics, where the shape of extra dimensions may determine the laws of nature.
 
 \subsection{Simplified Version}
-For \emph{Haken manifolds}---3-manifolds that already contain an incompressible surface---the theory was well-developed by Waldhausen in the 1960s: such manifolds have a rich structure that can be systematically decomposed. The question was whether \emph{every} compact 3-manifold eventually reduces to a Haken manifold after passing to a finite cover. Agol's 2012 proof showed this is always the case, using the powerful theory of cube complexes.
+For Haken manifolds---irreducible manifolds containing an essential incompressible surface---Waldhausen developed powerful decomposition and classification methods. Waldhausen and Thurston asked whether suitable finite covers always exist; Agol's work, building on cubulation, resolved the hyperbolic case and the virtual fibering question.
 
 \section{Mathematical Theory}
 
@@ -55,7 +55,7 @@ This chapter assumes familiarity with:
 \subsection{Haken Manifolds and Normal Surfaces}
 A manifold is \emph{irreducible} if every embedded 2-sphere bounds a 3-ball. A surface $S \subset M$ is \emph{incompressible} if the map $\pi_1(S) \to \pi_1(M)$ is injective.
 
-Haken's algorithm for the homeomorphism problem uses \emph{normal surfaces}: surfaces that intersect each tetrahedron of a triangulation in a standard way. The space of normal surfaces forms a cone in $\mathbb{R}^{7t}$ (where $t$ is the number of tetrahedra), and fundamental solutions correspond to incompressible surfaces.
+Haken's algorithm for the homeomorphism problem uses \emph{normal surfaces}: surfaces that intersect each tetrahedron of a triangulation in a standard way. The matching equations for normal coordinates define a cone in $\mathbb{R}^{7t}$ (where $t$ is the number of tetrahedra). A fundamental normal surface need not be incompressible.
 
 \subsection{The Virtually Fibered Conjecture}
 Thurston conjectured an even stronger statement:
@@ -64,33 +64,33 @@ Thurston conjectured an even stronger statement:
 Every closed hyperbolic 3-manifold has a finite cover that fibers over the circle.
 \end{conjecture}
 
-If a manifold fibers over the circle, it is Haken (the fiber is an incompressible surface). Virtual fibering implies virtual Haken; the surface-subgroup theorem is related but does not follow from this implication.
+If a closed 3-manifold fibers over the circle with a closed surface fiber of genus at least 1, the fiber is incompressible, so virtual fibering implies virtual Haken. For closed hyperbolic 3-manifolds this also yields a surface subgroup.
 
 \section{The Solution}
 
 \subsection{The Big Idea}
-Imagine you have a hopelessly tangled knot of yarn---a complicated three-dimensional shape. A Haken manifold is one that already contains a useful ``seam'': an incompressible surface that cuts it into simpler, manageable pieces. The Virtual Haken Conjecture says: no matter how tangled your 3-manifold is, you can always find a finite cover---a many-sheeted version of it---that has such a seam. The proof came in two acts. First, Kahn and Markovic showed that useful surfaces (quasi-Fuchsian surfaces) always exist inside hyperbolic 3-manifolds, built from nearly-matching ``pairs of pants.'' Then Agol showed that the right framework for passing to a finite cover is \emph{cubulation}: representing the manifold as a quotient of a higher-dimensional cube complex, where the combinatorial structure automatically forces the existence of the desired surface.
+The Virtual Haken Conjecture asks whether a finite cover of a 3-manifold can contain an incompressible surface. Kahn and Markovic constructed immersed quasi-Fuchsian surfaces in closed hyperbolic 3-manifolds. Wise’s cubulation work and Agol’s virtual-specialness theorem then supplied the finite-cover machinery that proves virtual Haken and virtual fibering.
 
 \subsection{What Was Stopping Progress}
-Haken's theory from the 1960s gave a powerful toolkit for manifolds that \emph{already} contain an incompressible surface---you can decompose them systematically, solve the homeomorphism problem, and understand their structure completely. But for a general 3-manifold, nobody knew how to guarantee that such a surface exists, even after passing to a finite cover. Standard topological tools---normal surface theory, Thurston's Dehn surgery, even Perelman's proof of geometrization---could give you the geometric structure of the manifold but not the virtual Haken property. It was like having a complete map of a city but no way to find a specific building that you know must be there somewhere.
+Normal-surface theory and geometrization provided powerful tools, but neither by itself produced an incompressible surface in a finite cover of every closed hyperbolic 3-manifold.
 
 \subsection{The Breakthrough}
-Kahn and Markovic used the \emph{exponential mixing} of the geodesic flow---a deep property of hyperbolic dynamics that says nearby trajectories diverge at a controlled rate---to glue together ``good pants'' (pairs of pants with nearly matching boundary curves) into quasi-Fuchsian surfaces. This proved the Surface Subgroup Conjecture: every closed hyperbolic 3-manifold contains a surface subgroup. Agol then provided the crucial final step: building on Wise's cubulation program, he showed that hyperbolic 3-manifold groups act on CAT(0) cube complexes, which forces them to be \emph{virtually special}---having a finite-index subgroup that embeds into a right-angled Artin group. Virtual specialness automatically implies both virtual fibering and the Virtual Haken Conjecture.
+Kahn and Markovic used effective mixing of the frame flow to find many nearly matching ``good pants'' and glue them into immersed quasi-Fuchsian surfaces. This proved that every closed hyperbolic 3-manifold has a surface subgroup. Building on Wise’s cubulation work, Agol proved the virtual-specialness results needed to obtain finite Haken covers and, with the 3-manifold fibering criterion, finite covers that fiber over the circle.
 
 \subsection{How It Works}
-The proof has two pillars. Kahn and Markovic used the \textbf{exponential mixing} of the geodesic flow---a quantitative statement that two nearby geodesics diverge at a controlled exponential rate---to match up pairs of pants (pairs of pants are spheres with three boundary circles) with nearly identical boundary lengths. Because the geodesic flow is ergodic and mixing, there are billions of nearly-matching pants available. Gluing matching pants along their boundaries produces a closed surface inside the 3-manifold that is \emph{quasi-Fuchsian} (quasi-Fuchsian), which gives the Surface Subgroup Conjecture. Agol's argument is different: he showed that hyperbolic 3-manifold groups act on \textbf{CAT(0) cube complexes}---combinatorial objects made of cubes glued along faces, with non-positive curvature. Such an action is called \emph{geometric} (cocompact and properly discontinuous). The combinatorial rigidity of cube complexes forces the group to be \emph{virtually special}: a finite-index subgroup embeds into a right-angled Artin group (a group defined by a graph where generators commute precisely when the graph has an edge). Virtual specialness automatically implies that the group acts on a circle with finite fibers (virtual fibering), which in turn implies the manifold is virtually Haken.
+Kahn and Markovic used effective mixing of the frame flow to produce many good pairs of pants with nearly equal cuff lengths and carefully matched feet. Gluing these pants gives an immersed quasi-Fuchsian surface and hence a surface subgroup. Separately, cubulating the 3-manifold group and applying Agol’s virtual-specialness theorem produces a finite-index subgroup with strong algebraic structure. The 3-manifold fibering criterion then gives virtual fibering; a fiber is an incompressible surface, so virtual fibering implies virtual Haken.
 
 \subsection{What Was Missing}
 Waldhausen's theory of Haken manifolds gave a complete structural decomposition for 3-manifolds that already contain an incompressible surface---but there was no way to guarantee that an arbitrary 3-manifold contains one, even after passing to a finite cover. The Virtual Haken Conjecture asserts that every compact, orientable, irreducible 3-manifold with infinite fundamental group has a finite cover that is Haken. What was missing was a way to produce incompressible surfaces or essential subgroups (surface subgroups) inside manifolds where no surface was previously known to exist.
 
 \subsection{Why Existing Methods Failed}
-Before Kahn--Markovic and Agol, the standard approaches relied on normal surface theory (which only works once a surface is already known to exist), Thurston's hyperbolic Dehn surgery techniques (which handle special cases but not general manifolds), and geometrization (Perelman's proof gave the geometries but not the virtual Haken property directly). None of these tools could produce a surface subgroup from scratch inside an arbitrary hyperbolic 3-manifold, nor could they pass to a finite cover to ``find'' a Haken structure.
+Before these results, normal-surface algorithms did not give a uniform existence proof for a Haken finite cover of every closed hyperbolic 3-manifold. Geometrization identifies the geometry but does not alone supply the needed finite cover.
 
 \subsection{What Was Novel}
-Two interlocking innovations solved the problem: Kahn and Markovic used the exponential mixing of the geodesic flow to glue together ``good pants'' (pairs of pants with nearly matching cuffs) into quasi-Fuchsian surfaces, producing surface subgroups in every closed hyperbolic 3-manifold. Then Agol, building on Wise's cubulation program, showed that hyperbolic 3-manifold groups act geometrically on CAT(0) cube complexes, which forces them to be \emph{virtually special}---that is, to have a finite-index subgroup embedding into a right-angled Artin group. Virtual specialness implies both virtual fibering and the Virtual Haken Conjecture.
+Kahn--Markovic used effective frame-flow mixing to glue good pants into immersed quasi-Fuchsian surfaces. Wise’s cubulation work and Agol’s virtual-specialness theorem then established finite Haken covers; Agol’s RFRS criterion gives virtual fibering for closed hyperbolic 3-manifolds.
 
 \subsection{Student-Friendly Explanation}
-A Haken manifold is one that already has a useful ``seam''---an incompressible surface that cuts it into simpler pieces. The Virtual Haken Conjecture says: no matter how knotted and complicated your 3-manifold is, you can always find a finite cover (a many-sheeted version of it) that has such a seam. Kahn and Markovic showed that surface subgroups always exist by building surfaces out of nearly-matching pairs of pants, using the mixing properties of hyperbolic geometry. Agol then showed that the right framework for passing to a finite cover is \emph{cubulation}: representing the manifold as a quotient of a higher-dimensional cube complex, where the combinatorial structure automatically forces the existence of the desired surface.
+A Haken manifold contains an incompressible surface. Kahn and Markovic constructed such immersed surfaces in closed hyperbolic 3-manifolds, while cubulation and virtual specialness provide finite covers with embedded surfaces and, in fact, fibers.
 
 \subsection{Kahn and Markovic \cite{kahnmarkovic2012}: Surface Subgroups}
 Jeremy Kahn and Vladimir Markovic (2012) proved the Surface Subgroup Conjecture using:
@@ -101,13 +101,13 @@ Every closed hyperbolic 3-manifold contains an immersed, quasi-Fuchsian surface 
 
 Their method:
 \begin{enumerate}
-\item \textbf{Good pants}: Build pairs of pants with cuff lengths $\approx L$ and twists $\approx 0$ in the hyperbolic manifold.
-\item \textbf{Exponential mixing}: Use the exponential mixing of the geodesic flow to glue pants together with nearly matching cuff lengths.
-\item \textbf{Almost isometry}: The glued surface is $\epsilon$-close to a totally geodesic surface, giving a quasi-Fuchsian embedding.
+\item \textbf{Good pants}: Use immersed pairs of pants whose cuff lengths are close to a large common value and whose feet can be matched across cuffs.
+\item \textbf{Effective mixing}: Use mixing of the frame flow to obtain many pants and matching feet.
+\item \textbf{Surface subgroup}: Glue the matched pants to obtain a closed immersed quasi-Fuchsian surface.
 \end{enumerate}
 
 \begin{highlightbox}
-Kahn and Markovic's proof was a masterpiece of ergodic theory applied to 3-manifolds. They used the exponential mixing of the geodesic flow (which they proved) to find almost-perfectly-matching pants. The proof is constructive but non-algorithmic.
+Their proof used effective mixing to find and match good pants; the key mixing input was not itself proved in their paper.
 \end{highlightbox}
 
 \subsection{Agol \cite{agol2013}: Virtual Haken and Virtual Fibering}
@@ -119,9 +119,9 @@ Every closed hyperbolic 3-manifold is virtually fibered (and hence virtually Hak
 
 Agol's proof combined:
 \begin{enumerate}
-\item \textbf{Wise's work on cubulation}: Daniel Wise \cite{wise2012} showed that the fundamental group of a hyperbolic 3-manifold acts geometrically on a CAT(0) cube complex.
-\item \textbf{Agol's criterion}: Agol proved that if a hyperbolic group acts geometrically on a CAT(0) cube complex, then it is virtually special (has a finite-index subgroup embedding into a right-angled Artin group).
-\item \textbf{Virtual fibering}: Virtual specialness implies virtual fibering (by work of Agol and Wise).
+\item \textbf{Cubulation and hierarchy}: Wise’s work, using quasiconvex surface subgroups, gives the relevant hyperbolic 3-manifold groups proper cocompact actions on CAT(0) cube complexes and a quasiconvex hierarchy.
+\item \textbf{Virtual specialness}: Agol’s theorem, building on Wise’s work, gives a finite-index subgroup that embeds in a right-angled Artin group.
+\item \textbf{Virtual fibering}: Agol’s RFRS criterion and 3-manifold topology turn this structure into a finite cover that fibers over the circle.
 \end{enumerate}
 
 \begin{theorem}[Virtual Haken Conjecture, Agol \cite{agol2013}]
@@ -134,24 +134,23 @@ Agol's proof was a synthesis of 3-manifold topology, geometric group theory, and
 
 \subsection{After the Proof}
 
-The Virtual Haken Conjecture and the stronger Virtually Fibered Conjecture are completely settled. Agol proved virtual fibering for closed hyperbolic 3-manifolds; the broader virtual Haken theorem follows using geometrization and related cases. Combined with Kahn--Markovic's proof of the Surface Subgroup Conjecture, this completed Thurston's geometrization program for 3-manifolds.
+The Virtual Haken and Virtually Fibered conjectures are settled for closed hyperbolic 3-manifolds. Agol’s theorem gives finite Haken covers and finite fibered covers. Kahn--Markovic’s surface-subgroup result is related and also follows from the existence of a Haken cover in this setting. These results completed important parts of Thurston’s program; they did not prove geometrization, which Perelman had already established.
 
 The cubulation methods developed by Wise and applied by Agol have been extended far beyond 3-manifolds. They have been used to study right-angled Artin groups, hyperbolic groups, and one-relator groups, becoming a central tool in geometric group theory. The framework of CAT(0) cube complexes and virtual specialness has become a standard technique for analyzing the structure of infinite groups.
 
-Important open questions remain. The proofs are non-constructive in several places: while Agol showed that a finite cover with the desired property exists, finding it explicitly (effective virtual fibering) is an algorithmic question that is far from resolved. In higher dimensions, analogues of the Virtual Haken Conjecture for 4-manifolds and beyond are wide open---the cubulation toolkit is fundamentally three-dimensional, and new ideas would be needed to extend these results.
+Important questions remain about effective bounds and algorithms for finding covers with specified properties. Higher-dimensional analogues are separate problems and are not settled by the three-dimensional cubulation results.
 
 \section{Impact}
 \begin{itemize}
-\item \textbf{3-manifold classification}: Reduced the study of general 3-manifolds to Haken manifolds (solvable by normal surface theory).
+\item \textbf{3-manifold topology}: Finite Haken and fibered covers let researchers apply surface-based tools to closed hyperbolic 3-manifolds.
 \item \textbf{Geometric group theory}: Proved that hyperbolic 3-manifold groups are linear, virtually special, and have many surface subgroups.
 \item \textbf{Cubical geometry}: Established CAT(0) cube complexes as a central tool in 3-manifold topology.
-\item \textbf{Quantum topology}: Implications for the volume conjecture and TQFT.
 \end{itemize}
 
 \section{Exercises}
 
 \begin{exercise}[Basic]
-Define incompressible surface. Why is a sphere incompressible in $S^3$ but compressible in $S^2 \times S^1$?
+Explain why the standard definition of a Haken manifold excludes surfaces that are inessential, even when the induced map on fundamental groups is injective.
 \end{exercise}
 
 \begin{exercise}[Intermediate]
@@ -159,7 +158,7 @@ Explain why a manifold that fibers over the circle is Haken.
 \end{exercise}
 
 \begin{exercise}[Advanced]
-Sketch how the exponential mixing of the geodesic flow is used to glue good pants into a quasi-Fuchsian surface.
+Sketch how effective mixing of the frame flow helps match good pants into a quasi-Fuchsian surface.
 \end{exercise}
 
 \section{Timeline}
@@ -167,14 +166,14 @@ Sketch how the exponential mixing of the geodesic flow is used to glue good pant
 \begin{tabularx}{\linewidth}{lX}
 \toprule
 \textbf{Year} & \textbf{Event} \\ \midrule
-1968 & Waldhausen poses Virtual Haken and Virtual Fibered conjectures \\ 
-1982 & Thurston's geometrization program includes these as central questions \\ 
-2002 & Perelman proves geometrization \\ 
-2009 & Wise begins cubulation program for hyperbolic 3-manifolds \\ 
+1968 & Waldhausen asks whether aspherical 3-manifolds have finite Haken covers \\
+1982 & Thurston poses the virtual fibering question for hyperbolic 3-manifolds \\
+2002--2003 & Perelman proves geometrization \\
+2012 & Wise publishes a synthesis of the cubulation and hierarchy program \\
 2012 & Kahn-Markovic prove Surface Subgroup Conjecture \\ 
-2012 & Agol proves Virtual Haken and Virtual Fibering conjectures \\ 
-2013 & Agol wins Breakthrough Prize; Kahn-Markovic win Clay Research Award \\ 
-2016 & Agol wins Fields Medal \\ \bottomrule
+2012 & Agol announces proofs of virtual Haken and virtual fibering \\
+2013 & Agol publishes the proof of the Virtual Haken Conjecture \\
+2016 & Agol receives the Breakthrough Prize in Mathematics \\
 \end{tabularx}
 
 \section{Citations}

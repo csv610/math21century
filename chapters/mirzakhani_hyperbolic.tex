@@ -15,7 +15,7 @@
 
 \textbf{Constraints.} The surface must be hyperbolic (constant negative curvature). The boundary lengths are prescribed. The genus and number of boundaries are fixed. The volume is measured using the Weil--Petersson metric, which is the natural geometric structure on the moduli space.
 
-\textbf{Example.} For a once-punctured torus (genus 1, one boundary of length $L$), the moduli space volume is a simple polynomial in $L$. The question is whether this polynomial pattern persists for all genera and all boundary configurations, and whether a universal recursive formula exists to compute these volumes.
+\textbf{Example.} For a torus with one geodesic boundary of length $L$, the Weil--Petersson volume is a simple polynomial in $L^2$. The question is whether this polynomial pattern persists for all genera and all boundary configurations, and whether a universal recursive formula exists to compute these volumes.
 
 \subsection{Formal}
 
@@ -31,7 +31,7 @@ Before Mirzakhani, the volumes of moduli spaces were known only for a few small 
 Hyperbolic geometry appears throughout modern mathematics and physics, from the study of the universe's shape to the behavior of random networks. Mirzakhani's formulas for the volumes of moduli spaces give mathematicians a way to measure and compare these infinite landscapes of shapes, connecting geometry to algebra and physics in unexpected ways.
 
 \subsection{Simplified Version}
-The simplest case is a once-punctured torus (a torus with one small hole), which has genus 1 and one boundary component. Its moduli space volume was already computed by Mirzakhani herself, and the polynomial structure of these volumes was verified for small genera. The full conjecture asks whether this polynomial structure persists for all genera and all boundary configurations.
+For a torus with one geodesic boundary, the volume is $V_{1,1}(L)=(L^2+4\pi^2)/48$. Mirzakhani proved polynomiality and a recursion for every stable topological type. The full conjecture asks whether this polynomial structure persists for all genera and all boundary configurations.
 
 \section{Mathematical Theory}
 
@@ -47,7 +47,7 @@ This chapter assumes familiarity with:
 
 \subsection{The Moduli Space and Weil--Petersson Metric}
 
-The moduli space $\mathcal{M}_{g,n}$ of hyperbolic surfaces of genus $g$ with $n$ punctures (or geodesic boundaries of lengths $L_1, \ldots, L_n$) carries a natural Riemannian metric called the Weil--Petersson metric.
+The moduli space $\mathcal{M}_{g,n}(L_1,\ldots,L_n)$ of genus-$g$ hyperbolic surfaces with $n$ geodesic boundaries of the specified lengths carries the Weil--Petersson symplectic form and metric. Punctures are a separate case, obtained as zero-length boundaries in the volume formalism.
 
 \begin{definition}[Weil--Petersson Metric]
 The \emph{Weil--Petersson metric} on Teichm\"uller space $\mathcal{T}_{g,n}$ is the K\"ahler metric defined by
@@ -61,19 +61,13 @@ This metric is incomplete: surfaces can degenerate by pinching geodesics, and th
 
 A simple closed geodesic on a hyperbolic surface is a closed curve that locally minimizes distance and does not intersect itself. The set of all simple closed geodesics up to isotopy is countable.
 
-Mirzakhani showed that the number of simple closed geodesics of length at most $L$ grows polynomially in $L$:
+For a finite-area surface of type $(g,n)$, counts of simple closed geodesics of a fixed topological type grow asymptotically like $L^{6g-6+2n}$. The constant depends on the hyperbolic surface and the curve type.
 
-\begin{equation}
-s_\gamma(L) \sim c_\gamma \cdot L^{6g-6}
-\end{equation}
+\subsection{Tautological Classes and Intersection Theory}
 
-where $c_\gamma$ depends on the topology of the curve $\gamma$ (its position in the space of measured laminations).
+Mirzakhani related Weil--Petersson volume coefficients and geodesic-counting constants to intersection-theoretic data on moduli spaces of curves.
 
-\subsection{Mirror Symmetry and Intersection Theory}
-
-Mirzakhani's breakthrough was a deep connection between counting geodesics and intersection theory on the moduli space. She expressed the growth constants $c_\gamma$ in terms of integrals of tautological classes on $\mathcal{M}_{g,n}$.
-
-The \emph{tautological classes} are cohomology classes $\kappa_i, \psi_i, \lambda_i$ on $\mathcal{M}_{g,n}$ that encode geometric information. For example:
+The \emph{tautological classes} include cohomology classes $\kappa_i$ and $\psi_i$ on compactified moduli spaces of curves that encode geometric information. For example:
 \begin{itemize}
 \item $\psi_i = c_1(\mathbb{L}_i)$ where $\mathbb{L}_i$ is the cotangent line bundle at the $i$-th marked point.
 \item $\kappa_i$ are the Miller--Morita--Mumford classes, pushforwards of $\psi$-classes.
@@ -82,96 +76,79 @@ The \emph{tautological classes} are cohomology classes $\kappa_i, \psi_i, \lambd
 \section{The Solution}
 
 \subsection{The Big Idea}
-Mirzakhani proved that the volume $V_{g,n}(L_1, \ldots, L_n)$ of the moduli space of bordered Riemann surfaces with respect to the Weil--Petersson metric is a \emph{polynomial} in the boundary lengths $L_i$, and gave a recursion that computes it. The mechanism is the \textbf{earthquake flow}: a dynamical system on Teichmüller space that shears surfaces along geodesic laminations. Mirzakhani showed that the WP volume form can be written as an integral over the space of measured laminations. When a geodesic boundary is pinched (length $\to 0$), the surface degenerates into lower-genus components, and the integral decomposes accordingly. This yields a recursion: $V_{g,n}$ is expressed in terms of $V_{g',n'}$ for $(g',n') < (g,n)$. The polynomial nature of $V_{g,n}$ follows from the \textbf{intersection theory} on $\overline{\mathcal{M}}_{g,n}$: the recursion integrals evaluate to polynomial expressions in the $L_i^2$ via the Mumford relations.
+Mirzakhani proved that the Weil--Petersson volume $V_{g,n}(L_1,\ldots,L_n)$ is a polynomial in $L_1^2,\ldots,L_n^2$ and derived a recursion for these volume polynomials. The recursion comes from integrating generalized McShane identities over moduli spaces, together with Weil--Petersson volume integration formulas. The polynomial coefficients are expressed through intersection numbers of tautological classes. Earthquake dynamics and measured laminations also play important roles in her geodesic-counting results, but the volume recursion should not be reduced to a pinching or earthquake-flow argument.
 
 \subsection{What Was Stopping Progress}
 Before Mirzakhani, mathematicians had managed to compute the ``size'' (volume) of the landscape for just a handful of the simplest surfaces---like measuring the area of only the first few rooms in an infinite building. There was no general formula, not even a guess, for what the volume should look like for surfaces of arbitrary complexity. Existing tools from Riemannian geometry could give rough estimates of volume but not exact answers, and tools from algebraic geometry could count specific objects on surfaces but didn't connect to the actual geometric volume. It was as if two teams of surveyors were measuring different properties of the same territory but had no map linking their measurements together.
 
 \subsection{The Breakthrough}
-Mirzakhani connected three worlds that nobody had linked before: hyperbolic geometry (counting curves on surfaces), differential geometry (measuring volumes of shape-spaces), and algebraic geometry (intersection numbers that arise in string theory). She did this by exploiting the earthquake flow---a natural dynamical system on Teichmuller space---to decompose the volume integral into pieces that correspond to ``pinching'' geodesics. Each piece factors into contributions from lower-genus surfaces, yielding a recursion. The deep surprise: the volume is always a \emph{polynomial} in the boundary lengths, and its coefficients encode mirror-symmetry data.
+Mirzakhani connected hyperbolic geometry, Weil--Petersson volumes, and intersection theory. Integrating generalized McShane identities over moduli spaces yielded a recursion; a separate integration formula identifies the volume-polynomial coefficients with tautological intersection numbers.
 
 \subsection{How It Works}
 
 \subsection{What Was Missing}
-Before Mirzakhani, the volumes $V_{g,n}(L_1, \ldots, L_n)$ of moduli spaces of bordered Riemann surfaces with respect to the Weil--Petersson metric were known only for a handful of low-genus cases. There was no general formula---not even a conjectured form---for arbitrary $g$ and $n$. The fundamental question was: do these volumes follow a predictable pattern (such as being polynomials in the $L_i$), and if so, can they be computed systematically? The gap was total: no recursion, no closed-form, and no structural theorem existed.
 
-\subsection{Why Existing Methods Failed}
-Prior approaches relied on topological recursion and matrix models, which gave \emph{recursive structures} for certain enumerative invariants (such as intersection numbers on $\overline{\mathcal{M}}_{g,n}$) but did not directly yield explicit polynomial formulas for Weil--Petersson volumes. The problem was that these methods operated at the level of cohomological invariants without connecting to the \emph{dynamics} of the moduli space. One could count geodesics or compute intersection numbers, but the link between the geometry of Teichm\"uller space and the combinatorics of the volume polynomial was missing. Existing techniques from Riemannian geometry (comparison theorems, heat kernels) gave asymptotic estimates but not exact formulas.
+Before Mirzakhani, there was no general recursive method for computing Weil--Petersson volumes of moduli spaces with prescribed boundary lengths. She found an effective recursion by combining generalized McShane identities with integration over moduli spaces.
 
 \subsection{What Was Novel}
-Mirzakhani's key innovation was the \emph{earthquake flow}: she used the dynamics of earthquakes (continuous left-right shearing along measured geodesic laminations) on Teichm\"uller space to derive a recursion for Weil--Petersson volumes. The earthquake flow preserves the WP symplectic form and acts ergodically, allowing Mirzakhani to express the volume as an integral over the space of measured laminations. By decomposing this integral according to how geodesics are pinched, she obtained a recursion that expresses $V_{g,n}$ in terms of volumes of lower-genus surfaces. This connected three seemingly unrelated worlds: hyperbolic geometry (counting geodesics), differential geometry (WP volumes), and algebraic geometry (intersection numbers and mirror symmetry).
+
+Mirzakhani's integration formula turns sums over simple geodesics into integrals over moduli spaces. Applying it to generalized McShane identities gives recursions for Weil--Petersson volumes in terms of lower-complexity moduli spaces. Her separate intersection-theoretic formula describes the coefficients of the resulting volume polynomials.
 
 \subsection{Student-Friendly Explanation}
-Imagine you have a vast landscape of possible saddle-shaped surfaces, each described by how its curves are arranged. Mirzakhani asked: can we measure the total ``size'' of this landscape? Previous mathematicians had computed this size for a few tiny pieces but had no recipe for the whole thing. Mirzakhani's idea was to use a natural motion on the landscape---imagine gently shifting the surface by sliding it along its curves, like shearing a deck of cards. By studying how this motion redistributes the landscape, she found a master equation (a recursion) that builds the volume for complicated surfaces out of volumes of simpler ones. The result is a beautiful polynomial formula, and the method connects hyperbolic geometry to mirror symmetry in a way nobody had expected.
+Imagine you have a vast landscape of possible saddle-shaped surfaces, each described by how its curves are arranged. Mirzakhani asked: can we measure the total ``size'' of this landscape? Previous mathematicians had computed this size for a few tiny pieces but had no recipe for the whole thing. Mirzakhani's idea was to use a natural motion on the landscape---imagine gently shifting the surface by sliding it along its curves, like shearing a deck of cards. She integrated identities about simple geodesics over moduli space to obtain a recursion that builds volumes for more complicated surfaces from simpler ones. The resulting volume is polynomial in the squares of the boundary lengths.
 
 \subsection{Recursive Formula for Weil--Petersson Volumes (2007--2008)}
 
 \begin{theorem}[Mirzakhani, 2007 \cite{mirzakhani2007}]
-Writing $\mathbf L=(L_1,\ldots,L_n)$, the Weil--Petersson volume
-of $\mathcal{M}_{g,n}(\mathbf L)$ is a polynomial in the boundary
-lengths and satisfies Mirzakhani's recursion:
-\begin{equation}
- V_{g,n}(\mathbf L) = \int_{\mathcal{M}_{g,n}(\mathbf L)}
- \frac{\omega_{WP}^{\,3g-3+n}}{(3g-3+n)!}.
-\end{equation}
-The recursion expresses this volume in terms of volumes with lower
-complexity, and $V_{g,n}$ has degree $6g-6+2n$ in the lengths.
+For $2g-2+n>0$, the Weil--Petersson volume is
+\[
+V_{g,n}(\mathbf L)=\int_{\mathcal M_{g,n}(\mathbf L)}
+\frac{\omega_{WP}^{3g-3+n}}{(3g-3+n)!}.
+\]
+It is a polynomial in $L_1^2,\ldots,L_n^2$ of total degree at most $3g-3+n$ in those variables, and its coefficients are tautological intersection numbers. Mirzakhani's recursion computes it from volumes of lower-complexity moduli spaces.
 \end{theorem}
 
-The recursion is:
-\begin{multline}
-V_{g,n}(L_1, \ldots, L_n) = \frac{1}{2} \sum_{i+j = n-1} \sum_{g_1+g_2 = g} \int_0^\infty \int_0^\infty V_{g_1,i+1}(L_1, \ldots, L_i, x, y) \\
-\times V_{g_2,j+1}(L_{i+1}, \ldots, L_{i+j}, x, y) \, x y \, dx \, dy \\
-+ \frac{1}{2} \int_0^\infty \int_0^\infty V_{g-1,n+1}(L_1, \ldots, L_n, x, y) \, x y \, dx \, dy
-\end{multline}
+The recursion is obtained by integrating generalized McShane identities over moduli spaces. Its terms include kernels and volume factors for surfaces obtained by cutting along simple geodesics; it is more elaborate than a product of two volume polynomials with a bare $xy$ integration weight.
 
-This was revolutionary because it connected:
+This work connected:
 \begin{itemize}
-\item Counting simple closed geodesics (combinatorial geometry)
-\item Weil--Petersson volumes (differential geometry)
-\item Mirror symmetry (algebraic geometry)
+\item Counting simple closed geodesics and generalized McShane identities
+\item Weil--Petersson volumes of moduli spaces
+\item Intersection numbers of tautological classes
 \end{itemize}
 
 \begin{highlightbox}
-Mirzakhani's recursive formula was unexpected because it connected the Weil--Petersson volumes to mirror symmetry in a way that had never been anticipated. Her methods combined techniques from hyperbolic geometry, Teichm\"uller theory, and algebraic geometry in a novel and powerful way.
+Mirzakhani's recursion made Weil--Petersson volumes computable from lower-complexity cases and connected their coefficients to intersection theory.
 \end{highlightbox}
 
-\textbf{Why This Matters Beyond Surfaces.} The recursive formula has enabled explicit volume computations up to genus 50+, and the polynomial structure is now a testing ground for mirror symmetry predictions in string theory. Open questions include extending the recursion to higher Teichm\"uller theory for non-compact groups and understanding the deeper link between earthquake dynamics and quantum gravity path integrals.
+\textbf{Why This Matters Beyond Surfaces.} The recursion enables explicit volume computations for many genera and numbers of boundary components. Generalizations to higher Teichm\"uller theory and other geometric settings remain active research directions.
 
 \subsection{After the Proof}
 
 Mirzakhani's results are completely settled. She proved the recursive formula for Weil--Petersson volumes, the polynomial structure of those volumes, the growth rate of simple closed geodesics, and a new proof of the Witten--Kontsevich theorem. Each of these results has been verified and extended by the mathematical community.
 
-Her methods opened deep connections between hyperbolic geometry, mirror symmetry, and integrable systems. The recursive formula revealed that Weil--Petersson volumes encode data about mirror symmetry for curves, linking Teichm\"uller theory to string-theoretic physics in unexpected ways. Her counting results for geodesics have been extended to flat surfaces, translation surfaces, and higher-dimensional Teichm\"uller spaces, spawning active research programs.
+Her methods connected hyperbolic geometry, Weil--Petersson volumes, and intersection theory. The recursion also provided a new proof of Witten's conjecture (Kontsevich's theorem) on intersection numbers. Her counting results for geodesics have been extended to flat surfaces, translation surfaces, and higher-dimensional Teichm\"uller spaces, spawning active research programs.
 
-Several important questions remain open. Explicit closed-form formulas for Weil--Petersson volumes in specific genera (beyond what the recursion produces) are still unknown. The deeper connections between Mirzakhani's work and quantum gravity---where moduli spaces of surfaces arise in path integrals---are still being explored. Generalizations to higher Teichm\"uller theory (for non-compact or higher-rank groups) and to surfaces with more complicated boundary conditions are active areas of ongoing research.
+Several questions remain open, including sharper asymptotic formulas for Weil--Petersson volumes and generalizations of the recursion to other geometric settings. The use of moduli-space volumes in mathematical physics continues to be explored. Generalizations to higher Teichm\"uller theory (for non-compact or higher-rank groups) and to surfaces with more complicated boundary conditions are active areas of ongoing research.
 
 \subsection{Counting Simple Closed Geodesics (2008)}
 
-Mirzakhani proved that the number of simple closed geodesics of length at most $L$ on a hyperbolic surface grows like $L^{6g-6}$, with the leading coefficient expressible as an intersection number on the moduli space \cite{mirzakhani2008}.
+For a finite-area hyperbolic surface of type $(g,n)$ and a fixed topological type of simple closed curve, Mirzakhani proved an asymptotic count of the form
+\[
+N_X(L)\sim c(X,\gamma)L^{6g-6+2n},
+\]
+where $N_X(L)$ counts curves of that type and length at most $L$, and $c(X,\gamma)>0$ depends on the hyperbolic surface and the curve type. For a closed genus-$g$ surface, the exponent is $6g-6$.
 
-For a fixed simple closed curve $\gamma$ on a surface $\Sigma_{g,n}$:
-\begin{equation}
-\lim_{L \to \infty} \frac{s_\gamma(L)}{L^{6g-6}} = \frac{2^{|\gamma|} (6g-6)!}{\dim \mathcal{ML}_{g,n}} \int_{\mathcal{ML}_{g,n}} \cdots
-\end{equation}
+\subsection{The Witten--Kontsevich Theorem}
 
-where $\mathcal{ML}_{g,n}$ is the space of measured laminations, and the integral involves Thurston's symplectic measure.
-
-\subsection{The Witten--Kontsevich Theorem (2013)}
-
-Mirzakhani gave a new proof of the Witten--Kontsevich theorem, which relates intersection numbers on $\mathcal{M}_{g,n}$ to the KdV hierarchy of integrable systems \cite{mirzakhani2013}. This established a bridge between hyperbolic geometry and integrable systems.
-
-\subsection{Moments of Closed Geodesics (2014)}
-
-In her Fields Medal lecture, Mirzakhani presented results on the moments of closed geodesics and their relationship to the Weil--Petersson volume polynomial. She showed that the $k$-th moment of the length of a random simple closed geodesic is a rational multiple of the Weil--Petersson volume.
+Mirzakhani gave a new proof of Witten's conjecture (Kontsevich's theorem), which relates intersection numbers on moduli spaces of curves to the KdV hierarchy of integrable systems \cite{mirzakhani2007int}. This established a bridge between hyperbolic geometry and integrable systems.
 
 \section{Impact}
 
 \begin{itemize}
 \item \textbf{Teichm\"uller theory}: Mirzakhani's recursive formulas for Weil--Petersson volumes have become fundamental tools. They allow computation of volumes to arbitrarily high genus.
 \item \textbf{Counting geodesics}: Her methods for counting simple closed geodesics have been extended to many other settings, including counting curves on flat surfaces and on higher-dimensional varieties.
-\item \textbf{Mirror symmetry}: The connection she discovered between counting geodesics and mirror symmetry opened new research directions linking Teichm\"uller theory, algebraic geometry, and mathematical physics.
-\item \textbf{Ergodic theory}: Her work on the earthquake flow on moduli space has connections to Ratner's theorems and dynamics on homogeneous spaces.
+\item \textbf{Intersection theory}: The volume polynomials and their coefficients connect hyperbolic geometry with tautological intersection numbers on moduli spaces of curves.
 \end{itemize}
 
 \section{Exercises}
@@ -201,7 +178,7 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 2004 & Mirzakhani's PhD thesis at Harvard (supervised by Curtis McMullen) \\ 
 2007 & Mirzakhani proves the recursive formula for Weil--Petersson volumes \cite{mirzakhani2007} \\ 
 2008 & Mirzakhani publishes counting geodesics results \cite{mirzakhani2008} \\ 
-2013 & Mirzakhani proves the Witten conjecture/Kontsevich theorem \cite{mirzakhani2013} \\ 
+2007 & Mirzakhani proves Witten's conjecture (Kontsevich's theorem) using her volume recursion \cite{mirzakhani2007int} \\
 2014 & Fields Medal awarded to Mirzakhani \\ 
 2017 & Mirzakhani passes away at age 40 \\ \bottomrule
 \end{tabularx}
@@ -210,8 +187,9 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 
 \begin{enumerate}
 \item Mirzakhani, M. (2007). ``Simple geodesics and Weil--Petersson volumes of moduli spaces of bordered Riemann surfaces.'' Inventiones Mathematicae, 167(1), 179--222.
-\item Mirzakhani, M. (2008). ``Simple geodesics and Weil--Petersson volumes of moduli spaces of bordered Riemann surfaces.'' Inventiones Mathematicae, 171(1), 179--222.
-\item Mirzakhani, M. (2013). ``A simple proof of the Witten--Kontsevich theorem.'' Geometry \& Topology, 17(2), 681--706.
+\item Mirzakhani, M. (2008). ``Growth of the number of simple closed geodesics on hyperbolic surfaces.'' Annals of Mathematics, 168(1), 97--125.
+\item Mirzakhani, M. (2007). ``Weil--Petersson volumes and intersection theory on the moduli space of curves.'' Journal of the American Mathematical Society, 20(1), 1--23.
+\item Mirzakhani, M. (2007). ``Weil--Petersson volumes and intersection theory on the moduli space of curves.'' Journal of the American Mathematical Society, 20(1), 1--23.
 \item Mirzakhani, M. (2014). ``Hyperbolic geometry on moduli space.'' Annals of Mathematics Studies, 183, Princeton University Press.
 \item Wolpert, S. (2008). ``On the Weil--Petersson geometry of the moduli space of curves.'' American Journal of Mathematics, 130(4), 1045--1069.
 \end{enumerate}

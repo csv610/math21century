@@ -15,7 +15,7 @@
 
 \textbf{Constraints.} The curve must be smooth and projective. The group must be reductive. The correspondence must be an equivalence of derived categories, not just a rough similarity. The theorem discussed here concerns connected reductive groups and smooth projective curves over an algebraically closed field of characteristic zero.
 
-\textbf{Example.} For the simplest group $GL_1$ (the multiplicative group), the correspondence was already understood classically---it relates line bundles on $X$ to connections on $X$. The deep content of the geometric Langlands program is what happens for larger groups like $GL_2$ and beyond, where the correspondence becomes far more intricate.
+\textbf{Example.} For $GL_1$ (the multiplicative group), geometric class field theory gives an explicit rank-one case: a Fourier--Mukai-type equivalence relates D-modules on the Picard stack of line bundles on $X$ to quasi-coherent sheaves on the moduli stack of rank-one de Rham local systems. For larger groups such as $GL_2$, the non-abelian correspondence is much more intricate.
 
 \subsection{Formal}
 One unramified formulation of geometric Langlands posits a correspondence between:
@@ -35,7 +35,7 @@ The classical Langlands program, proposed in the 1960s, conjectured a correspond
 The correspondence allows specific questions about automorphic objects and local systems to be studied using tools from either side. The geometric Langlands program has already led to important mathematical connections with gauge theory and mirror symmetry.
 
 \subsection{Simplified Version}
-The classical (arithmetic) Langlands program, proposed in the 1960s, seeks a correspondence between automorphic forms on $GL_n$ over $\mathbb{Q}$ and $n$-dimensional Galois representations. The geometric version replaces number fields with function fields and replaces individual forms with sheaves (geometric objects spread over a space). The simplest case---the correspondence for $GL_1$ over a curve---was already understood classically; the deep results of the geometric program concern $GL_n$ for $n \ge 2$.
+The classical Langlands program seeks correspondences between automorphic representations of reductive groups over number fields and suitable Langlands parameters. For important classes of algebraic automorphic representations, these parameters are realized by Galois representations. The geometric version replaces number fields by function fields of curves and studies categorical analogues. Its rank-one case is geometric class field theory; the non-abelian cases involve groups such as $GL_n$ for $n \ge 2$.
 
 \section{Mathematical Theory}
 
@@ -97,10 +97,10 @@ In plain language: the conjecture says that the space of ``differential equation
 The unramified geometric Langlands theorem is a precise categorical comparison between a specified category of D-modules on $\mathrm{Bun}_G$ and a specified category of sheaves on $\mathrm{LocSys}_{^LG}$. The recent proof uses a large categorical framework and spectral gluing. Geometric Satake is an important local input: an appropriate category of perverse sheaves on the affine Grassmannian is equivalent to representations of the dual group. It is not itself an equivalence between D-modules and representations.
 
 \subsection{What Was Stopping Progress}
-The classical Langlands program had established a dictionary between number-theoretic and geometric objects for the simplest case ($GL_1$) and some special groups, but the full conjecture---a categorical equivalence for \emph{all} reductive groups---required mathematical machinery that simply did not exist. The right language was not ordinary categories but \emph{derived categories of ind-coherent sheaves on stacks}, a vastly more sophisticated framework capable of handling singularities, non-properness, and infinite-dimensional objects. Previous approaches by Beilinson, Drinfeld, Laumon, and Rothstein built important pieces of the dictionary but could not assemble them into a complete translation. It was as if linguists had decoded individual words and grammar rules in two languages but had never produced a complete grammar that could translate any sentence.
+The rank-one correspondence and several special cases were understood, but the unramified categorical equivalence for general connected reductive groups required substantially more machinery. The right language was not ordinary categories but \emph{derived categories of ind-coherent sheaves on stacks}, a vastly more sophisticated framework capable of handling singularities, non-properness, and infinite-dimensional objects. Previous approaches by Beilinson, Drinfeld, Laumon, and Rothstein built important pieces of the dictionary but could not assemble them into a complete translation. It was as if linguists had decoded individual words and grammar rules in two languages but had never produced a complete grammar that could translate any sentence.
 
 \subsection{The Breakthrough}
-The five-paper project of Arinkin, Beraldo, Campbell, Chen, Faergeman, Gaitsgory, Lin, Raskin and Rozenblyum established the categorical unramified correspondence in characteristic zero in 2024 \cite{arinkin2024}. The spectral category had previously been formulated using ind-coherent sheaves with nilpotent singular support by Arinkin and Gaitsgory.
+The five-paper project of Arinkin, Beraldo, Campbell, Chen, Faergeman, Gaitsgory, Lin, Raskin and Rozenblyum established the unramified categorical correspondence in characteristic zero in 2024 \cite{arinkin2024}. The spectral category had previously been formulated using ind-coherent sheaves with nilpotent singular support by Arinkin and Gaitsgory.
 
 \subsection{How It Works}
 The five papers construct the global functor using Whittaker coefficients, establish the fundamental local equivalence at critical level, prove compatibility with parabolic induction, establish ambidexterity on the cuspidal category, and conclude with a multiplicity-one theorem for irreducible local systems. The last step uses the geometry of the stack of local systems. Geometric Satake is a foundational input, but local Satake equivalences alone do not imply the global theorem.
@@ -115,11 +115,11 @@ Earlier results established important special cases and structural properties, b
 The proof combines local representation theory, Whittaker and Eisenstein compatibilities, derived algebraic geometry, and categorical duality. The nilpotent singular-support condition captures spectral information not retained by ordinary coherent sheaves.
 
 \subsection{Student-Friendly Explanation}
-The Langlands program says there is a dictionary between two apparently unrelated mathematical worlds: the world of symmetries (automorphic forms) and the world of algebraic equations (Galois representations). In the geometric version, both sides become geometric objects spread over a space. The conjecture says these two collections of geometric objects are ``the same''---you can translate back and forth without losing information. The proof required building a vast categorical machine: think of it as constructing a bilingual library where every book on one side has an exact counterpart on the other, with the cataloging system itself (the category theory) ensuring nothing is lost in translation.
+The Langlands program proposes dictionaries between automorphic representations and suitable arithmetic parameters, including Galois representations in cases where those are available. In the geometric version, both sides become geometric objects spread over a curve. The conjecture says these two collections of geometric objects are ``the same''---you can translate back and forth without losing information. The proof required building a vast categorical machine: think of it as constructing a bilingual library where every book on one side has an exact counterpart on the other, with the cataloging system itself (the category theory) ensuring nothing is lost in translation.
 
 \subsection{Beilinson--Drinfeld (1990s)}
 
-Beilinson and Drinfeld laid the foundations of the geometric Langlands program, establishing :
+Beilinson and Drinfeld laid foundations for the geometric Langlands program by developing its categorical framework:
 
 \begin{itemize}
 \item The correct categorical framework (D-modules on stacks)
@@ -127,7 +127,7 @@ Beilinson and Drinfeld laid the foundations of the geometric Langlands program, 
 \item The connection to integrable systems (the Hitchin fibration)
 \end{itemize}
 
-They proved the correspondence for $GL_1$ and established the framework for $GL_n$.
+Their work developed the Hecke-eigensheaf framework for higher-rank groups; the rank-one case is geometric class field theory.
 
 \subsection{Higher Categories and Mathematical Physics}
 Ben-Zvi, Francis and Nadler developed results on integral transforms and categorical centers in derived algebraic geometry. These provide relevant categorical tools, not a proof of geometric Langlands through three-dimensional Chern--Simons duality. Kapustin and Witten related geometric Langlands to electric-magnetic duality in four-dimensional supersymmetric gauge theory (arXiv:hep-th/0604151). This physical perspective is distinct from the mathematical proof.
@@ -138,12 +138,12 @@ Dennis Gaitsgory has been leading a comprehensive program to prove the geometric
 
 \subsection{The 2024 Proof (Arinkin, Gaitsgory, Raskin et al.)}
 
-In 2024, a major breakthrough was achieved by a collaborative team of nine mathematicians: D. Arinkin, D. Beraldo, J. Campbell, L. Chen, J. Faergeman, D. Gaitsgory, K. Lin, S. Raskin, and N. Rozenblyum. In a monumental series of five preprints totaling hundreds of pages, they proved the unramified geometric Langlands conjecture for any connected reductive group $G$ over a smooth projective curve $X$ over an algebraically closed field of characteristic 0 \cite{arinkin2024}.
+In 2024, a major breakthrough was achieved by a collaborative team of nine mathematicians: D. Arinkin, D. Beraldo, J. Campbell, L. Chen, J. Faergeman, D. Gaitsgory, K. Lin, S. Raskin, and N. Rozenblyum. In a monumental series of five preprints totaling hundreds of pages, they proved the unramified global geometric Langlands conjecture for any connected reductive group $G$ over a smooth projective curve $X$ over an algebraically closed field of characteristic 0 \cite{arinkin2024}.
 
 Their proof established the equivalence of the half-twisted D-module category and the ind-coherent category with nilpotent singular support, settling the conjecture after nearly four decades of effort.
 
 \begin{highlightbox}
-The unramified geometric Langlands conjecture was proved in 2024 by Dennis Gaitsgory and a collaborative team of nine mathematicians, marking a historic milestone in 21st-century geometry and representation theory.
+The unramified global geometric Langlands conjecture was proved in 2024 by Dennis Gaitsgory and a collaborative team of nine mathematicians, marking a historic milestone in 21st-century geometry and representation theory.
 \end{highlightbox}
 
 \textbf{Why This Matters Beyond Geometry.} The categorical framework built for this proof---ind-coherent sheaves, spectral gluing, and higher category theory---is now being applied to problems in derived algebraic geometry and topological field theory that have no obvious connection to Langlands. General ramified variants, involving additional local data at marked points, and aspects of the relationship to conformal field theory remain research topics, and resolving them would deepen the bridge between pure mathematics and physics.
@@ -205,7 +205,7 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 \section{Citations}
 
 \begin{enumerate}
-\item Arinkin, D., Beraldo, D., Campbell, J., Chen, L., Faergeman, J., Gaitsgory, D., Lin, K., Raskin, S., \& Rozenblyum, N. (2024). Five-paper proof of the geometric Langlands conjecture. Project page: \url{https://people.mpim-bonn.mpg.de/gaitsgde/GLC/}. Parts I and V: arXiv:2405.03599 and arXiv:2409.09856.
+\item Arinkin, D., Beraldo, D., Campbell, J., Chen, L., Faergeman, J., Gaitsgory, D., Lin, K., Raskin, S., \& Rozenblyum, N. (2024). Five-paper proof of the unramified global geometric Langlands conjecture. Project page: \url{https://people.mpim-bonn.mpg.de/gaitsgde/GLC/}. Parts I and V: arXiv:2405.03599 and arXiv:2409.09856.
 \item Ben-Zvi, D., Francis, J., \& Nadler, D. (2010). ``Integral transforms and Drinfeld centers in derived algebraic geometry.'' Journal of the American Mathematical Society, 23, 909--966.
 \item Arinkin, D., \& Gaitsgory, D. (2015). ``Singular support of coherent sheaves and the geometric Langlands conjecture.'' Selecta Mathematica, 21, 1--199.
 \item Mirkovic, I., \& Vilonen, K. (2007). ``Geometric Langlands duality and representations of algebraic groups over commutative rings.'' Annals of Mathematics, 166(1), 95--143.

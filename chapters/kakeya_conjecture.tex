@@ -13,7 +13,7 @@
 
 \textbf{Goal.} What is the smallest possible dimension of a region that contains a line segment pointing in every direction?
 
-\textbf{Constraints.} The region must contain a line segment---not just a point---pointing in every direction from 0 to 180 degrees. The region can be disconnected and can have zero area. The question is about the intrinsic ``thickness'' of the set, measured by its dimension.
+\textbf{Constraints.} The region must contain a unit line segment in every unoriented direction (directions are identified modulo $180^\circ$). The set can be disconnected and can have zero volume. The question is about its Hausdorff and Minkowski dimensions.
 
 \textbf{Example.} Take a small disk in the plane. It contains line segments pointing in many directions, but not all---segments near the boundary point in limited directions. A Kakeya set is a shape that contains a segment in every direction, yet (surprisingly) can have zero area. The conjecture says that even though the area can be zero, the set must still be ``thick'' in the sense of having the full dimension of the plane.
 
@@ -25,7 +25,7 @@ Any Kakeya set in $\mathbb{R}^n$ must have Hausdorff dimension and Minkowski dim
 Despite its geometric statement, the Kakeya conjecture is deeply connected to harmonic analysis, specifically to wave equations, Fourier multipliers, and the restriction conjecture.
 
 \subsection{Historical Context}
-The Kakeya conjecture is one of the most famous unsolved problems in analysis. While it is settled for $n=2$, it remains open in higher dimensions ($n \geq 3$), representing a key barrier to understanding multi-directional wave propagation. Nets Katz of Rice University called the 3D progress the solution of the ``holy grail'' problem in harmonic analysis.
+The Kakeya conjecture is settled for $n=2$ and, by Wang and Zahl's 2025 preprint, for $n=3$. It remains open in dimensions $n\geq4$ and is closely connected to central questions in harmonic analysis.
 
 \subsection{What Was Known}
 Besicovitch proved in 1919 that Kakeya sets can have zero area, which was already shocking. The question then became: how small can their dimension be? In two dimensions, Davies proved in 1971 that Kakeya sets must have dimension 2. In higher dimensions, the conjecture remained wide open. Finite field analogues were proved by Dvir in 2008, but the real case resisted all attacks.
@@ -62,15 +62,15 @@ Wolff conjectured that any Kakeya set in $\mathbb{F}_q^n$ satisfies $|K| \geq C_
 \section{The Solution}
 
 \subsection{The Big Idea}
-A Kakeya set in $\mathbb{R}^n$ contains a line segment in every direction. Besicovitch showed in 1919 that it can have zero volume. Davies proved the two-dimensional case in 1971, and Wang and Zahl established the full Hausdorff and Minkowski dimension bound in $\mathbb{R}^3$ in 2025. Their proof uses multiscale geometric estimates and incidence theory rather than merely the earlier $2.5+\epsilon$ lower bound.
+A Kakeya set in $\mathbb{R}^n$ contains a unit line segment in every direction. Besicovitch showed in 1919 that such sets can have zero volume. Davies proved the two-dimensional full-dimension result in 1971. Wang and Zahl's 2025 work proves that every Kakeya set in $\mathbb{R}^3$ has Hausdorff and Minkowski dimension $3$.
 
 \subsection{What Was Stopping Progress}
-In two dimensions, Davies proved in 1971 that Kakeya sets must have full dimension 2. In three dimensions, Fourier-analytic methods---restriction theory, decoupling, endpoint estimates---had long hit a ceiling around 2.5 before the Wang--Zahl work.
+In two dimensions, Davies proved in 1971 that Kakeya sets must have full dimension 2. In three dimensions, previous methods gave lower bounds below the conjectured dimension 3; Wang and Zahl's work resolves the dimension question there.
 
 The polynomial method that Dvir used so brilliantly for the finite field case (2008) had no direct translation to the real setting. Over a finite field $\mathbb{F}_q$, a polynomial of degree less than $q$ that vanishes on a line must vanish everywhere---this is a finiteness fact: a nonzero univariate polynomial of degree $d$ has at most $d$ roots, so if $d < q$ and the polynomial vanishes on all $q$ points of a line, it must be the zero polynomial. But over $\mathbb{R}$, lines have infinitely many points and there is no degree bound---a nonzero polynomial can vanish on an entire line without being zero. This means Dvir's argument, which directly constructed a low-degree polynomial vanishing on a Kakeya set, cannot work over $\mathbb{R}$. The challenge was to find a way to use polynomials without requiring them to vanish on entire lines.
 
 \subsection{The Breakthrough}
-Wang and Zahl combined multiscale estimates for tube configurations with incidence geometry to prove that Kakeya sets in $\mathbb{R}^3$ have Hausdorff and Minkowski dimension 3. The full conjecture in dimensions $n\geq4$ remains open.
+Wang and Zahl proved that Kakeya sets in $\mathbb{R}^3$ have Hausdorff and Minkowski dimension 3. Their paper develops multiscale geometric estimates for tube configurations. The full conjecture in dimensions $n\geq4$ remains open.
 
 \subsection{How It Works}
 
@@ -88,23 +88,13 @@ The proof is elegant: if $|K| < \binom{n+q-1}{n}$, there exists a non-zero polyn
 
 \subsection{The 3D Real Breakthrough: Wang--Zahl (2025)}
 
-The polynomial method had been spectacularly successful for the finite field Kakeya problem, but extending it to the real setting $\mathbb{R}^n$ had resisted all attempts for decades. The breakthrough came from Hong Wang (NYU) and Joshua Zahl (UBC).
-
-\begin{historicalbox}
-Hong Wang (born 1992, China) brought deep expertise in polynomial partitioning and geometric measure theory. Joshua Zahl (UBC) contributed experience in incidence geometry and harmonic analysis. Their collaboration spanned several years and required new ideas at each stage.
-\end{historicalbox}
+The polynomial method solved the finite-field problem, but its direct argument does not transfer to $\mathbb{R}^n$. Wang and Zahl's real three-dimensional result uses a different multiscale geometric approach.
 
 \begin{theorem}[Wang--Zahl, 2025 \cite{wangzahl2025}]
 Any Kakeya set $K \subset \mathbb{R}^3$ has Hausdorff and Minkowski dimension $3$.
 \end{theorem}
 
-Their proof combined three major innovations:
-
-\begin{enumerate}
-\item \textbf{Polynomial partitioning}: A technique from algebraic geometry (introduced by Guth and Katz in 2010) that decomposes space using the zero sets of polynomials. Given a Kakeya set $K \subset \mathbb{R}^3$, construct a polynomial $P$ that vanishes on a carefully chosen subset of the lines in $K$. The zero set of $P$ decomposes space into cells, each containing relatively few lines.
-\item \textbf{Linear programming bounds}: Optimizing over families of line configurations to extract dimensional lower bounds. This technique converts geometric statements about Kakeya sets into optimization problems that can be solved systematically.
-\item \textbf{New incidence geometry}: Novel bounds on the number of incidences between points and lines in three dimensions, extending the work of Guth and Katz.
-\end{enumerate}
+The paper's main ingredients are multiscale estimates for geometric configurations of tubes and related convex sets. The chapter does not attempt to summarize the technical proof in detail; in particular, its argument should not be conflated with a direct application of polynomial partitioning or the finite-field polynomial method.
 
 \begin{highlightbox}
 The Wang--Zahl result settles the Kakeya dimension conjecture in three dimensions. The corresponding Euclidean conjecture in dimensions $n\geq4$ remains open.
@@ -112,7 +102,7 @@ The Wang--Zahl result settles the Kakeya dimension conjecture in three dimension
 
 \subsection{Hong Wang and the Fields Medal}
 
-In 2026, Hong Wang was awarded the Fields Medal at the International Congress of Mathematicians in Philadelphia, becoming the third woman to receive the prize (after Maryam Mirzakhani in 2014 and Maryna Viazovska in 2022). Her work demonstrated that geometric and combinatorial techniques can attack real-variable problems that had resisted Fourier-analytic methods for decades. Kakeya-type configurations remain central to the restriction conjecture and to estimates for wave propagation.
+In 2026, Hong Wang received the Fields Medal at the International Congress of Mathematicians in Philadelphia. The official citation recognized her contributions across harmonic analysis and geometric measure theory, including work on the three-dimensional Kakeya problem. Kakeya-type questions remain closely connected to Fourier restriction and wave estimates.
 
 \subsection{After the Proof}
 
@@ -124,7 +114,7 @@ The full conjecture---that Kakeya sets in $\mathbb{R}^n$ have Hausdorff dimensio
 
 \section{Impact}
 \begin{itemize}
-\item \textbf{Harmonic Analysis}: Directly bounds the restriction operator for the Fourier transform, influencing local smoothing estimates for wave equations. The Wang--Zahl bound limits how concentrated energy can become during wave propagation.
+\item \textbf{Harmonic Analysis}: Kakeya estimates are closely connected to Fourier restriction and local smoothing questions for wave equations; the dimension theorem is a geometric result relevant to this wider program.
 \item \textbf{Additive Combinatorics}: The finite field polynomial method has been adapted to prove the joints conjecture and other incidence geometry problems. The incidence geometry techniques have applications to sum-product estimates.
 \item \textbf{Partial Differential Equations}: Provides bounds on the size of singularity sets for dispersive wave propagation.
 \item \textbf{Geometric Measure Theory}: The polynomial method developed for Kakeya has been applied to Falconer's distance set problem and other classical questions.
@@ -155,7 +145,7 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 \textbf{Year} & \textbf{Event} \\ \midrule
 1917 & Kakeya poses the needle turning problem \cite{kakeya1917} \\
 1919 & Besicovitch constructs a Kakeya set of measure zero \cite{besicovitch1919} \\
-1971 & C\'ordoba proves the Kakeya maximal function conjecture for $n=2$ \\
+1971 & Davies proves every planar Kakeya set has Hausdorff dimension $2$ \\
 1999 & Wolff formulates the finite field Kakeya conjecture \cite{wolff1999} \\
 2003 & Wolff improves the lower bound on Kakeya dimension in $\mathbb{R}^3$ \\
 2008 & Dvir proves the finite field Kakeya conjecture using the polynomial method \cite{dvir2009} \\

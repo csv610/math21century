@@ -24,7 +24,7 @@ Formally, let $\Delta$ be the density of a packing of equal spheres in $\mathbb{
 \Delta \leq \frac{\pi}{\sqrt{18}} \approx 0.74048
 \end{equation}
 
-This is the density achieved by the FCC packing (also known as the hexagonal close packing).
+This is the density achieved by the face-centered cubic (FCC) packing. The hexagonal close packing (HCP) has a different layer-stacking pattern but the same density.
 
 \subsection{Historical Context}
 Kepler's conjecture remained unproven for nearly 400 years. It is one of the oldest unsolved problems in discrete geometry and was one of the original Hilbert's problems (the 18th problem, in part).
@@ -67,7 +67,7 @@ The FCC packing has ABCABC layer stacking; ABAB stacking describes hexagonal clo
 
 \begin{itemize}
 \item Gauss (1831): Proved the conjecture for \emph{lattice} packings (where centers form a lattice) \cite{gauss1831}.
-\item Thue (1910): Proved it for \emph{locally optimal} packings in 2D \cite{thue1910}.
+\item Thue (1910): Proved the optimal density for circle packings in the plane \cite{thue1910}.
 \item Rogers (1947): Proved $\Delta \leq 0.7797$, the best rigorous bound for decades \cite{rogers1947}.
 \end{itemize}
 
@@ -76,10 +76,10 @@ The FCC packing has ABCABC layer stacking; ABAB stacking describes hexagonal clo
 Thomas Hales, at the University of Michigan, approached the problem by reducing it to a finite but enormous number of inequalities. His strategy:
 
 \begin{enumerate}
-\item \textbf{Decomposition}: Any packing can be decomposed into simplices (tetrahedra) whose vertices are sphere centers.
-\item \textbf{Scoring}: Each simplex is assigned a ``score'' based on its geometry. The average score relates to the density.
-\item \textbf{Linear programming}: Show that no simplex can have a score exceeding a certain threshold.
-\item \textbf{Verification}: Use exhaustive computation to check thousands of cases.
+\item \textbf{Decomposition}: Use Voronoi and Delaunay geometry to reduce the global density problem to local configurations around sphere centers.
+\item \textbf{Scoring}: Assign local scores whose aggregate bounds the packing density.
+\item \textbf{Geometric inequalities}: Bound scores for the admissible combinatorial configurations.
+\item \textbf{Verification}: Check the resulting inequalities with rigorous computer calculations.
 \end{enumerate}
 
 \section{The Solution}
@@ -109,25 +109,25 @@ Hales's proof combined two ingredients that no one had previously brought togeth
 \end{enumerate}
 
 \subsection{Student-Friendly Explanation}
-Imagine you want to prove that no arrangement of oranges in a grocery store can be denser than the usual neat stacking. Gauss already showed that no neat \emph{grid-like} stacking beats it. The hard part is the messy, chaotic arrangements---what if someone jiggles the oranges into a weird pattern that somehow packs tighter? Hales's idea was to chop space into small ``wedges'' (tetrahedra) around each orange and compute a ``score'' for each wedge. If the average score is low enough, the overall density cannot exceed $\pi/\sqrt{18}$. The catch: there are infinitely many possible wedge shapes, so you need a computer to check every one. Hales's computer crunched through 100,000 cases and confirmed that no wedge ever exceeds the critical score. The proof is thus a marriage of clever geometry and brute-force computing---geometry to set up the right inequality, and computers to verify it exhaustively.
+Imagine you want to prove that no arrangement of oranges can be denser than the usual neat stacking. Gauss already showed this for lattice packings. Hales's proof reduces arbitrary packings to local geometric configurations and proves inequalities that bound their scores. Computer calculations verify a large collection of these bounds; the geometric reduction explains why they suffice for all packings.
 
 \bigskip
 
 Hales announced his proof in 1998, spanning approximately 250 pages of mathematics and 3 gigabytes of computer files. The proof was published in \emph{Annals of Mathematics} in 2005, but the refereeing process took four years.
 
-The referees reported: ``We are 99\% certain the proof is correct.'' This level of uncertainty was unprecedented for a journal of the Annals' stature.
+The referees could not fully check the computer-assisted parts by hand, and the journal's publication included an editorial note explaining that limitation. Hales then initiated Flyspeck to formalize the proof.
 
 In 2003, Hales launched the \emph{Flyspeck Project} to formally verify the proof using computer proof assistants (HOL Light and Isabelle). 
 
 \begin{theorem}[Kepler Conjecture, Hales 2005 \cite{hales2005}]
-No packing of equally sized spheres in three-dimensional Euclidean space has density greater than $\pi/\sqrt{18}$.
+No packing of congruent spheres in three-dimensional Euclidean space has upper density greater than $\pi/\sqrt{18}$.
 \end{theorem}
 
 \begin{proof}[Sketch]
 The proof consists of two parts:
 \begin{enumerate}
 \item \textbf{Geometric reduction}: Show that if a packing exceeds density $\pi/\sqrt{18}$, then there exists a configuration of spheres violating a finite set of local constraints. This involves decomposing space into Voronoi cells and analyzing the resulting optimization problem.
-\item \textbf{Computational verification}: Verify that no configuration violates these constraints. This requires checking approximately 100,000 linear programming problems, each with thousands of variables.
+\item \textbf{Computational verification}: Verify that no configuration violates these constraints. This stage involved solving a very large collection of linear programs and rigorously checking the resulting bounds.
 \end{enumerate}
 The key insight is that the density of a global packing can be bounded by analyzing local configurations through a dissection into weighted simplices.
 \end{proof}
@@ -135,7 +135,7 @@ The key insight is that the density of a global packing can be bounded by analyz
 In 2014, the Flyspeck project announced that the formal verification was complete \cite{hales2017}:
 
 \begin{theorem}[Formal Verification, Flyspeck 2014 \cite{hales2017}]
-Hales's proof of the Kepler conjecture has been verified by computer proof assistants HOL Light and Isabelle.
+The Flyspeck project completed a formal proof of the Kepler conjecture, using HOL Light and Isabelle/HOL to check the formalized argument and supporting computations.
 \end{theorem}
 
 \begin{highlightbox}
@@ -144,7 +144,7 @@ The Kepler Conjecture was the first major mathematical theorem whose proof requi
 
 \subsection{After the Proof}
 
-The Kepler conjecture is now completely settled. Hales's original proof was published in 2005, and the Flyspeck project formally verified it using the computer proof assistants HOL Light and Isabelle in 2014. There is no remaining doubt about the result.
+The Kepler conjecture is settled. Hales and Ferguson's proof was published in 2005, and the Flyspeck project completed a formalization in 2014 using HOL Light and Isabelle/HOL.
 
 The proof had an outsized impact on the philosophy and practice of mathematics. Before Hales, computer-assisted proofs were viewed with suspicion by many mathematicians---if no human can check every step, is it really a proof? The Flyspeck project demonstrated that formal verification can provide certainty even when the underlying argument is too large for any individual to review, helping to legitimize computer-verified mathematics as a rigorous enterprise.
 
@@ -273,11 +273,10 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 
 \begin{enumerate}
 \item Hales, T. C. (2005). ``A proof of the Kepler conjecture.'' Annals of Mathematics, 162(3), 1065--1185.
-\item Hales, T. C. (2005). ``The Kepler conjecture: the Hull--Deza property.'' Discrete \& Computational Geometry, 34(2), 179--208.
 \item Hales, T. C., \& Ferguson, S. P. (2005). ``A proof of the Kepler conjecture.'' Annals of Mathematics, 162(3), 1065--1185.
 \item Hales, T. C. (2017). ``The Flyspeck project: an overview.'' In Formal Systems Verification.
 \item Viazovska, M. (2017). ``The shortest vector problem in $E_8$ is solved.'' C. R. Acad. Sci. Paris, 355(1), 6--11.
-\item Cohn, H., Kumar, A., Miller, S. D., Viazovska, M., \& Zaugg, M. (2017). ``Optimal packings of congruent spheres in dimension 12.'' Discrete \& Computational Geometry, 58(4), 725--752.
+\item Cohn, H., Kumar, A., Miller, S. D., Radchenko, D., \& Viazovska, M. (2017). ``The sphere packing problem in dimension 24.'' Annals of Mathematics, 185(3), 1017--1033.
 \item Gauss, C. F. (1831). ``Besprechung des Buches von L. A. Seeber: Untersuchungen über die Eigenschaften der positiven ternären quadratischen Formen.'' Göttingische Gelehrte Anzeigen.
 \item Thue, A. (1910). ``Über die dichteste Zusammenstellung von kongruenten Kreisen in einer Ebene.'' Norske Vid. Selsk. Skr.
 \item Rogers, C. A. (1947). ``The packing of equal spheres.'' Proceedings of the London Mathematical Society, 8(4), 609--620.
