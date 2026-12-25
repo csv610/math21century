@@ -22,30 +22,33 @@ John Pardon answered the torus-knot form of the question in work published in 20
 
 \subsection{The Basic Example}
 
-For a round circle, the maximum ratio is $\pi/2$, since intrinsic distance is half the circumference while the corresponding chord has length twice the radius. Thus the unknot has distortion at most $\pi/2$ (and this is the value for a round representative), not 1.
+For a round circle, the maximum ratio is $\pi/2$, since intrinsic distance is half the circumference while the corresponding chord has length twice the radius. More explicitly, if the smaller central angle is $\theta\in(0,\pi]$, the ratio is $\theta/(2\sin(\theta/2))$, which increases to $\pi/2$. Thus the unknot has distortion at most $\pi/2$, not 1.
 
 \section{Mathematical Theory}
 
 \subsection{Curves on Embedded Surfaces}
 
-Let $F\subset\mathbb{R}^3$ be a PL embedded closed surface of genus at least one. If $\beta$ is an essential simple loop on $F$, let $K_\beta$ denote the corresponding knot and let $I(F,\beta)$ be its minimum geometric intersection number with a loop on $F$ bounding a disk whose interior misses $F$.
+Let $F\subset\mathbb{R}^3$ be a PL embedded closed surface of genus at least one. If $\beta$ is an essential simple loop on $F$, let $K_\beta$ denote the corresponding knot and let $I(F,\beta)$ be the minimum of the geometric intersection numbers $i(\alpha,\beta)$ over essential simple closed curves $\alpha$ on $F$ that bound embedded disks in $\mathbb R^3$ whose interiors are disjoint from $F$. Such curves are called compressing curves. Geometric intersection number counts the fewest transverse intersections after isotopy on the surface.
 
 The key point is that intersection number is topological, while distortion is metric. Pardon proves that sufficiently complicated intersection data forces every representative of the knot type to have large distortion.
 
 \section{The Solution}
 
 \begin{theorem}[Pardon, 2011 \cite{pardon2011}]
-For a knot $K_\beta$ represented by an essential loop $\beta$ on an embedded surface $F$,
+Let $F\subset\mathbb R^3$ be a PL embedded closed orientable surface of positive genus, and let $\beta$ be an essential simple closed curve on $F$. For the knot type $K_\beta$,
 \[
 \delta(K_\beta)\geq \frac{1}{160}I(F,\beta).
 \]
-In particular, for the $(p,q)$ torus knot,
+In particular, for the $(p,q)$ torus knot with coprime positive integers $p,q>1$,
 \[
 \delta(T_{p,q})\geq \frac{1}{160}\min(p,q).
 \]
 \end{theorem}
 
-Taking $p=q\to\infty$ shows that knot distortion is unbounded across knot types. The proof converts intersections on the surface into pairs of points that must be far apart in the knot metric but close in the ambient geometry, and then controls how this obstruction survives under arbitrary re-embedding.
+Taking the coprime parameters $p=n$ and $q=n+1$ for $n\ge2$ gives $\delta(T_{n,n+1})\ge n/160$. Hence knot distortion is unbounded across knot types. Equal parameters greater than one would instead describe a torus link.
+
+\subsection{Proof Idea}
+The argument relates metric distortion to the topology of compressing disks. A knot with small distortion cannot have arbitrarily long intrinsic distances between points that are close in Euclidean space. Pardon uses geometric estimates and the topology of the embedded surface to bound the minimum intersection number of the knot with a compressing curve in terms of distortion. Applying this bound to arbitrary representatives yields the stated inequality. On the standard torus, the meridians of its two complementary solid tori give the intersection numbers $p$ and $q$, so the minimum is $\min(p,q)$. This is a conceptual outline; the constant 160 comes from the detailed estimates in the original proof.
 
 \subsection{What the Theorem Does Not Say}
 
@@ -78,4 +81,4 @@ Explain why a lower bound growing with $\min(p,q)$ proves that distortion is unb
 
 \section{Citations}
 
-The primary reference is Pardon’s paper listed as \cite{pardon2011} in the bibliography.
+Pardon, J. (2011). ``On the distortion of knots on embedded surfaces.'' \emph{Annals of Mathematics}, 174(1), 637--646. See also \cite{pardon2011} in the bibliography.
