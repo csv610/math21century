@@ -24,25 +24,19 @@ x^n + y^n = z^n
 \end{equation}
 has no solutions for $n > 2$.
 
-More deeply, the Taniyama--Shimura--Weil conjecture (now the Modularity Theorem) asserts:
-
-\begin{conjecture}[Modularity Conjecture]
-Every elliptic curve over $\mathbb{Q}$ is modular, meaning its $L$-function arises from a modular form.
-\end{conjecture}
-
-If this conjecture holds, then Fermat's Last Theorem follows, because a hypothetical counterexample $a^n + b^n = c^n$ would yield an elliptic curve (the Frey curve $y^2 = x(x - a^n)(x + b^n)$) that could not be modular, contradicting the conjecture.
+More deeply, the Taniyama--Shimura--Weil conjecture, now the Modularity Theorem, says that every elliptic curve over $\mathbb{Q}$ is modular: its $L$-function is associated with a modular form. Ribet's theorem shows that modularity for semistable elliptic curves already implies Fermat's Last Theorem, because a Fermat counterexample would give a semistable Frey curve that cannot be modular.
 
 \subsection{Historical Context}
-Fermat's note in the margin of Diophantus's \emph{Arithmetica} around 1637 became the most famous claim in the history of mathematics. For over 350 years, the theorem resisted all attempts at proof, attracting efforts from Euler, Gauss, Kummer, and countless others. The eventual resolution required an entirely new branch of mathematics connecting elliptic curves and modular forms.
+Fermat's note in the margin of Diophantus's \emph{Arithmetica} around 1637 became one of mathematics' most famous claims. Special exponents were proved over the next two centuries, but the general theorem resisted proof until Wiles connected elliptic curves and modular forms.
 
 \subsection{What Was Known}
-For over 350 years, mathematicians chipped away at special cases. By the 1990s, the theorem had been verified by computer for all exponents up to about four million. The critical breakthrough occurred in the 1980s when Gerhard Frey and Ken Ribet proved a surprising link: if Fermat's Last Theorem were false, it would imply the existence of an elliptic curve so strange that it could not be modular. This meant that proving the Taniyama--Shimura--Weil conjecture (the Modularity Theorem) would automatically prove Fermat's Last Theorem.
+For over 350 years, mathematicians chipped away at special cases. Computations had checked many prime exponents, but a finite search could not prove the theorem for every exponent. The decisive route came in the 1980s: Frey associated a special elliptic curve to a hypothetical counterexample, and Ribet proved that this curve could not be modular. Thus modularity for semistable elliptic curves would imply Fermat's Last Theorem.
 
 \subsection{Why It Matters}
 Fermat's Last Theorem is not just a curiosity about whole numbers. Proving it required building an entirely new bridge between two distant areas of mathematics---elliptic curves and modular forms---that has since become one of the most powerful tools in number theory. The techniques developed along the way have been applied to problems in cryptography, coding theory, and beyond.
 
 \subsection{Simplified Version}
-The theorem is easiest to understand through examples: Fermat himself proved the case for $n=4$ using a technique called infinite descent. Leonhard Euler settled $n=3$ in 1770, and others handled $n=5$ shortly after. These special cases suggested the theorem was true, but proving it for \emph{all} possible exponents at once required a mathematical leap that would take centuries to achieve.
+The theorem is easiest to understand through examples: Fermat proved the case $n=4$ using infinite descent. Euler proved the case $n=3$ in the eighteenth century; the case $n=5$ was proved in 1825, and the case $n=7$ in 1839. These special cases suggested the theorem was true, but proving it for \emph{all} exponents required a mathematical leap that took centuries.
 
 \section{Mathematical Theory}
 
@@ -67,21 +61,21 @@ where $4a^3 + 27b^2 \neq 0$. Elliptic curves form an abelian group under a geome
 
 \subsection{Modular Forms}
 
-A modular form of weight $k$ and level $N$ is a holomorphic function on the upper half-plane satisfying a transformation law under a congruence subgroup (with a specified character):
+A modular form of weight $k$, level $N$, and character $\chi$ is a holomorphic function on the upper half-plane satisfying
 
 \begin{equation}
-f\left(\frac{az+b}{cz+d}\right) = (cz+d)^k f(z)
+f\left(\frac{az+b}{cz+d}\right) = \chi(\gamma)(cz+d)^k f(z), \qquad \gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma_0(N).
 \end{equation}
 
-for matrices in that subgroup; level one is only the special case of the full group $SL_2(\mathbb{Z})$. The Fourier expansion encodes arithmetic information.
+It must also satisfy a holomorphy condition at the cusps. Level one is the special case of the full group $SL_2(\mathbb{Z})$ with trivial character. Its Fourier expansion encodes arithmetic information.
 
-\subsection{The Taniyama--Shimura--Weil Conjecture}
+\subsection{The Modularity Theorem}
 
-\begin{conjecture}[Modularity Conjecture]
-Every elliptic curve over $\mathbb{Q}$ is modular, meaning its L-function arises from a modular form.
-\end{conjecture}
+\begin{theorem}[Modularity Theorem]
+Every elliptic curve over $\mathbb{Q}$ is modular, meaning its $L$-function is associated with a modular form.
+\end{theorem}
 
-This conjecture connected two seemingly unrelated areas: elliptic curves (geometry) and modular forms (analysis).
+Historically conjectured by Taniyama, Shimura, and Weil, this theorem connects elliptic curves (geometry) and modular forms (analysis).
 
 \subsection{The Frey Curve and Ribet's Theorem}
 
@@ -91,38 +85,42 @@ In 1984, Gerhard Frey observed that if Fermat's Last Theorem were false, one cou
 y^2 = x(x - a^n)(x + b^n)
 \end{equation}
 
-where $a^n + b^n = c^n$. This curve would be so unusual that it could not possibly be modular.
+where $a^n + b^n = c^n$. Ribet's level-lowering theorem shows that a curve arising this way cannot be modular.
 
 \begin{theorem}[Ribet, 1986 \cite{ribet1990}]
-If the Modularity Conjecture is true, then Fermat's Last Theorem is true.
+If every semistable elliptic curve over $\mathbb{Q}$ is modular, then Fermat's Last Theorem is true.
 \end{theorem}
 
-This was the crucial link: proving modularity for all elliptic curves would settle Fermat's Last Theorem.
+This was the crucial link: modularity for the semistable Frey curve would contradict Ribet's theorem, so Wiles's semistable modularity result settles Fermat's Last Theorem.
 
 \section{The Solution}
 
 \subsection{The Big Idea}
-Frey and Ribet showed that a counterexample to Fermat's Last Theorem would produce the Frey curve $y^2 = x(x-a^n)(x+b^n)$, an elliptic curve so pathological it could not be modular. So proving the Modularity Conjecture---every elliptic curve over $\mathbb{Q}$ is modular---would settle FLT. Wiles proved this for semistable elliptic curves using two innovations. First, \textbf{deformation theory}: instead of studying a single elliptic curve, study the \emph{family} of all Galois representations that ``look like'' it. Concretely, given an elliptic curve $E/\mathbb{Q}$ and a prime $\lambda$, there is a Galois representation $\rho_{E,\lambda}: \text{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \to \text{GL}_2(\mathbb{Z}_\lambda)$. The \textbf{deformation ring} $R$ parameterizes all Galois representations that are ``deformations'' of $\rho_{E,\lambda}$---representations that reduce to $\rho_{E,\lambda}$ mod $\lambda$ but can vary freely over $\mathbb{Z}_\lambda$. The \textbf{Hecke algebra} $T$ is the subring of $\text{End}(J_0(N))$ generated by Hecke operators---it parameterizes the Galois representations that come from modular forms. The modularity question becomes: is $R = T$? If so, every deformation (every representation that ``looks like'' $\rho_{E,\lambda}$) comes from a modular form. Second, the \textbf{Taylor--Wiles patching argument}: to prove $R \to T$ is surjective, add auxiliary primes to kill obstructions, pass to an inverse limit (the ``patched module'' $M_\infty$) that becomes free over a power series ring, and read off surjectivity. The patched module is constructed so that its structure is transparent---freeness over the power series ring forces $R \to T$ to be surjective, hence every Galois representation in the deformation family is modular. Breuil--Conrad--Diamond--Taylor (2001) extended this to all elliptic curves.
+Frey and Ribet showed that a Fermat counterexample would produce a semistable Frey curve that cannot be modular. Wiles proved that every semistable elliptic curve over $\mathbb{Q}$ is modular, which rules out that counterexample.
+
+Wiles studied Galois representations attached to elliptic curves. For a fixed prime $p$, the representation on the $p$-adic Tate module takes values in $\mathrm{GL}_2(\mathbb{Z}_p)$. He considered lifts of its residual representation subject to specified determinant and ramification conditions. A deformation ring $R$ parameterizes such lifts, while a localized Hecke algebra $T$ captures those arising from modular forms. In the relevant setting, modularity lifting is established by proving an $R=T$ theorem: the natural map from $R$ to $T$ is an isomorphism. Taylor--Wiles patching uses carefully chosen auxiliary primes to control Selmer groups and compare the structures of these rings. This does not assert that arbitrary Galois representations are modular.
+
+Breuil, Conrad, Diamond, and Taylor later extended the modularity result to all elliptic curves over $\mathbb{Q}$.
 
 \subsection{What Was Stopping Progress}
-Before Wiles, modularity was known only for special elliptic curves---those with unusual symmetry (complex multiplication) or other rare algebraic properties. Ordinary elliptic curves, the vast majority, were completely out of reach. It was like having a machine that could identify a few exotic species of fish but had no theory covering the ocean as a whole. The general problem---proving that \emph{every} elliptic curve over the rationals is modular---required a tool that worked uniformly, without assuming any special structure. No such tool existed.
+Before Wiles, modularity had been proved in important special cases, including elliptic curves with complex multiplication and cases arising from certain mod-$3$ Galois representations. Wiles's breakthrough was to prove modularity for every semistable elliptic curve over $\mathbb{Q}$, without requiring complex multiplication.
 
 \subsection{The Breakthrough}
-Wiles's key idea was \emph{deformation theory}: instead of studying a single elliptic curve in isolation, study the \emph{family} of all Galois representations that ``look like'' it, and prove that this entire family comes from modular forms. He turned modularity into a question about whether one algebraic ring maps onto another. The Taylor--Wiles patching argument then showed this map is surjective by a clever bookkeeping trick: add auxiliary data to kill off obstructions, pass to an inverse limit, and watch the obstruction vanish. It was like proving a bridge is strong enough by showing every possible load it could face is supported.
+Wiles's key idea was to study carefully specified lifts of residual Galois representations attached to elliptic curves. He compared the deformation ring parameterizing those lifts with a Hecke algebra parameterizing the modular ones. Taylor--Wiles patching controlled the Selmer groups and supplied the structural comparison needed for an $R=T$ theorem. This proved modularity for the elliptic curves covered by the chosen local conditions; it did not make arbitrary Galois representations modular.
 
 \subsection{How It Works}
 
-Before Wiles, the Modularity Conjecture---the statement that every elliptic curve over $\mathbb{Q}$ is modular---was wide open in full generality. Frey (1984) and Ribet (1986) had shown that Fermat's Last Theorem follows from modularity: a counterexample to FLT would produce the Frey curve, an elliptic curve so ``pathological'' that it could not be modular, contradicting the conjecture. But this merely \emph{reduced} FLT to the Modularity Conjecture. The conjecture itself---connecting Galois representations attached to arbitrary elliptic curves with modular forms---had no proof for even the semistable case, let alone all elliptic curves.
+Before Wiles, the Modularity Theorem remained open in full generality. Frey and Ribet had shown that modularity of semistable elliptic curves implies Fermat's Last Theorem. Wiles proved precisely this semistable case; the full theorem for all elliptic curves over $\mathbb{Q}$ followed from later work by Breuil, Conrad, Diamond, and Taylor.
 
-Before Wiles, modularity was known only for special classes of elliptic curves: those with complex multiplication (CM), or curves whose Galois representations happened to factor through known Hecke characters. These methods exploited special algebraic structure that generic elliptic curves do not possess. The general problem required a tool that could handle \emph{all} elliptic curves uniformly---proving that a Galois representation ``comes from'' a modular form, without assuming any special properties of the curve. Classical approaches (explicit construction of modular forms, direct comparison of $L$-functions) did not scale to this level of generality.
+The earlier special-case results did not cover all elliptic curves. Wiles's modularity-lifting method used deformation theory to transfer modularity from a residual Galois representation to suitable $p$-adic lifts, under explicit local conditions.
 
 Wiles's breakthrough rested on a fundamentally new strategy:
 \begin{enumerate}
-\item \textbf{Deformation theory of Galois representations:} Rather than studying a single elliptic curve in isolation, Wiles considered the \emph{family} of all Galois representations that ``look like'' the one attached to a given elliptic curve. He formulated modularity as a question about whether a certain deformation ring maps surjectively onto a Hecke algebra.
-\item \textbf{The Taylor--Wiles patching argument:} To prove this surjectivity, Wiles and Taylor introduced a clever patching construction: they chose auxiliary primes to kill unwanted Selmer groups, then passed to an inverse limit (the ``patched module'') that became free over a power series ring, from which the surjectivity followed. This patching method has since become a standard technique in number theory.
+\item \textbf{Deformation theory of Galois representations:} Rather than studying a single elliptic curve in isolation, Wiles considered specified lifts of the residual Galois representation attached to an elliptic curve. He formulated modularity as an $R=T$ comparison between a deformation ring and a Hecke algebra.
+\item \textbf{The Taylor--Wiles patching argument:} To establish the $R=T$ comparison, Wiles and Taylor introduced a patching construction: they chose auxiliary primes to control Selmer groups, then assembled the resulting modules into a patched module whose structure supports the required ring comparison. This patching method has since become a standard technique in number theory.
 \end{enumerate}
 
-Imagine you want to prove that every lock in a city can be opened by a key from a single key-ring. Frey and Ribet showed that if there were a lock with no matching key, it would produce an ``impossible'' lock---so proving every lock is on the ring suffices. Previous mathematicians had shown this for special locks (those with unusual ward patterns), but ordinary locks remained. Wiles's idea was revolutionary: instead of checking each lock one by one, he studied the \emph{space of all possible locks} and showed that the key-ring ``reaches'' all of them. He did this by studying how locks deform when you make small changes (deformation theory) and then showing, via a clever bookkeeping trick (patching), that the key-ring covers every deformation. Once every lock is accounted for, Fermat's Last Theorem falls as a corollary.
+The key implication is concise: a Fermat counterexample would produce a semistable Frey curve; Ribet showed that such a curve would not be modular; Wiles proved every semistable elliptic curve over $\mathbb{Q}$ is modular. These statements contradict one another, so no counterexample exists.
 
 \bigskip
 
@@ -154,13 +152,13 @@ After peer review, a gap was found in the proof. Wiles and his former student Ri
 
 \subsection{The Complete Proof}
 
-Breuil, Conrad, Diamond, and Taylor (2001) extended Wiles's methods to prove the full Modularity Conjecture for all elliptic curves over $\mathbb{Q}$ \cite{bcdt2001}, completing the proof of Fermat's Last Theorem.
+Breuil, Conrad, Diamond, and Taylor (2001) extended Wiles's methods to prove the full Modularity Theorem for all elliptic curves over $\mathbb{Q}$ \cite{bcdt2001}, completing the proof of Fermat's Last Theorem.
 
 \subsection{After the Proof}
 
-The Fermat--Euler theorem and the full Modularity Theorem are both completely settled. Wiles proved modularity for semistable elliptic curves, implying Fermat's Last Theorem, and Breuil--Conrad--Diamond--Taylor (2001) extended this to all elliptic curves over $\mathbb{Q}$. There is nothing left to prove: Fermat's Last Theorem is a theorem, and the Taniyama--Shimura--Weil conjecture is a theorem. The proof is unconditional and has been thoroughly verified.
+Fermat's Last Theorem and the full Modularity Theorem are both completely settled. Wiles proved modularity for semistable elliptic curves, implying Fermat's Last Theorem, and Breuil--Conrad--Diamond--Taylor (2001) extended this to all elliptic curves over $\mathbb{Q}$. There is nothing left to prove: Fermat's Last Theorem is a theorem, and the Modularity Theorem is a theorem. The proof is unconditional and has been thoroughly verified.
 
-The techniques that Wiles developed---deformation theory of Galois representations, the Taylor--Wiles patching argument, and the analysis of Hecke algebras---have become central tools in modern number theory. They are the foundation for major advances in the Langlands program, which predicts deep connections between automorphic forms, Galois representations, and algebraic geometry. The patching method in particular has been generalized and applied to an extraordinary range of problems: from level-lowering results to the study of Selmer groups, from the Fontaine--Mazur conjecture to the construction of Galois representations with prescribed local behavior.
+The techniques used by Wiles and Taylor---deformation theory of Galois representations, patching, and the analysis of Hecke algebras---have become central tools in modern number theory. They are the foundation for major advances in the Langlands program, which predicts deep connections between automorphic forms, Galois representations, and algebraic geometry. The patching method in particular has been generalized and applied to an extraordinary range of problems: from level-lowering results to the study of Selmer groups, from the Fontaine--Mazur conjecture to the construction of Galois representations with prescribed local behavior.
 
 Several major questions remain open. The Langlands program itself is far from complete: while the modularity theorem handles elliptic curves over $\mathbb{Q}$, the corresponding questions for abelian varieties of higher dimension, for curves of higher genus, and for number fields other than $\mathbb{Q}$ are largely open. The modularity of higher-dimensional abelian varieties---are they all ``automorphic'' in some sense?---is one of the central open problems in the field. Beyond the Langlands program, the deformation-theoretic methods Wiles introduced have not yet led to a proof of major open conjectures like the Birch and Swinnerton-Dyer conjecture, though they provide essential partial results.
 
@@ -175,7 +173,7 @@ Several major questions remain open. The Langlands program itself is far from co
 \section{Exercises}
 
 \begin{exercise}[Basic]
-Prove that $x^4 + y^4 = z^4$ has no nonzero integer solutions using Fermat's method of infinite descent. \emph{Hint: If $x^4 + y^4 = z^4$, then $(x^2)^2 + (y^2)^2 = (z^2)^2$, giving a Pythagorean triple.}
+Deduce that $x^4+y^4=z^4$ has no nonzero integer solutions from Fermat's stronger descent result that no two positive fourth powers sum to a square. Explain why producing a Pythagorean triple from a hypothetical solution is not, by itself, a contradiction.
 \end{exercise}
 
 \begin{exercise}[Intermediate]
