@@ -7,37 +7,37 @@
 
 \subsection{Informal}
 
-\textbf{Background.} A completely multiplicative function assigns $+1$ or $-1$ to every positive whole number in a way that respects multiplication: if you multiply two inputs, the output is the product of their individual outputs. For such a function, you can look at the sum of outputs along any evenly spaced subsequence---for example, just the even numbers, or just the multiples of 3.
+\textbf{Background.} Start with any infinite sequence of $+1$ and $-1$ signs. For a positive integer $d$, look at the signs at positions $d,2d,3d,\ldots$ and add an initial segment of them. The discrepancy measures how large these sums can become as both $d$ and the segment length vary.
 
-\textbf{Given.} You are given a completely multiplicative function that assigns $+1$ or $-1$ to every positive integer.
+\textbf{Given.} You are given any sequence that assigns $+1$ or $-1$ to every positive integer.
 
 \textbf{Goal.} Is there any way to assign these signs so that all partial sums along every arithmetic progression stay bounded?
 
-\textbf{Constraints.} The function must be completely multiplicative (the sign of a product equals the product of the signs). The bound must hold for every arithmetic progression simultaneously, and for all lengths of partial sums. The question is whether any assignment of signs can keep all these sums small.
+\textbf{Constraints.} The bound must hold for every positive common difference and every length of the initial segment. No multiplicative rule is imposed on the signs.
 
 \textbf{Example.} Consider the function that assigns $+1$ to every number. The partial sums along the multiples of 1 are $1, 2, 3, 4, \ldots$, which grow without bound. So this assignment fails. The question is whether \emph{every} assignment of $+1$ and $-1$ must eventually produce a large sum along some arithmetic progression.
 
 \subsection{Formal}
 The Erd\H{o}s discrepancy problem asks:
-\begin{conjecture}[Erd\H{o}s, 1957]
-For every completely multiplicative function $f: \mathbb{Z} \to \{-1, +1\}$, there exist integers $x$ and $d$ such that
+\begin{theorem}[Erd\H{o}s discrepancy theorem (posed around 1932)]
+For every sequence $f: \mathbb{N} \to \{-1, +1\}$ and every constant $C>0$, there exist positive integers $n$ and $d$ such that
 \[
-\left| \sum_{k=1}^{x} f(kd) \right| > C
+\left| \sum_{k=1}^{n} f(kd) \right| > C.
 \]
-for any fixed constant $C$. In other words, the partial sums along arithmetic progressions cannot be uniformly bounded.
-\end{conjecture}
+In other words, the sums along homogeneous arithmetic progressions cannot be uniformly bounded.
+\end{theorem}
 
 \subsection{Historical Context}
-Paul Erdős posed this question in 1957 and offered \$500 for a solution. The problem resisted for 58 years---it is one of the simplest-to-state, hardest-to-solve puzzles in all of mathematics. Erdős called it one of his favorites.
+Erdős posed the problem around 1932; he recorded it in his 1957 list of unsolved problems and offered a $500 prize. Tao's proof came in 2015, more than 80 years later.
 
 \subsection{What Was Known}
-For decades, mathematicians proved results for special cases---bounded discrepancy for specific sequences, or discrepancy bounds for restricted sets of progressions. The full conjecture, that no assignment of plus and minus can keep all partial sums bounded, remained completely open for 58 years.
+For decades, mathematicians proved results for special cases and restricted families of progressions. The full conjecture, that no assignment of signs can keep all homogeneous-progression sums bounded, remained open until Tao's proof.
 
 \subsection{Why It Matters}
 The discrepancy problem reveals deep truths about the structure of the integers and the limits of balance. It connects to the theory of random sequences, the distribution of primes, and the foundations of probability theory. Tao's proof introduced new techniques in additive combinatorics that have been applied to many other problems.
 
 \subsection{Simplified Version}
-For \emph{periodic} completely multiplicative sequences, the discrepancy is obviously infinite: the sequence repeats, so the sums over arithmetic progressions grow without bound. The hard part was proving that \emph{every} completely multiplicative sequence (including non-periodic ones) has unbounded discrepancy. This was proved by Terence Tao in 2015 using a combination of Fourier analysis and the probabilistic method.
+Every periodic sign sequence has infinite discrepancy: if its period is $q$, then the subsequence at positions $q,2q,3q,\ldots$ is constant. The hard part was proving this for arbitrary, possibly nonperiodic sign sequences. Terence Tao proved the conjecture in 2015 using Fourier analysis, probability, and ideas from analytic number theory.
 
 \section{Mathematical Theory}
 
@@ -52,25 +52,27 @@ This chapter assumes familiarity with:
 \end{itemize}
 
 \subsection{Discrepancy and Multiplicative Functions}
-A sequence $x: \mathbb{N} \to \{-1, +1\}$ is \emph{completely multiplicative} if $x(mn) = x(m)x(n)$. For such sequences, the discrepancy simplifies:
+A sequence $x: \mathbb{N} \to \{-1, +1\}$ has discrepancy
+\[
+D(x)=\sup_{d,N\geq1}\left|\sum_{k=1}^N x(kd)\right|.
+\]
+Complete multiplicativity is an additional property, defined by $x(mn)=x(m)x(n)$. For sequences with this property, the discrepancy simplifies:
 \[
 \sum_{k=1}^N x_{kd} = x_d \sum_{k=1}^N x_k
 \]
 so the discrepancy is controlled by the partial sums of the original sequence.
 
-\begin{conjecture}[Erdős Discrepancy Conjecture]
-For every completely multiplicative sequence $x_n\in\{-1,+1\}$, its discrepancy $D=\sup_{d,N}\left|\sum_{k=1}^N x_{kd}\right|$ is infinite.
-\end{conjecture}
+Thus, for a completely multiplicative sequence, $D(x)=\sup_{N\geq1}|\sum_{k=1}^N x(k)|$. The full Erdős discrepancy theorem applies to all sign sequences, whether or not they are completely multiplicative.
 
 \subsection{Connection to the Liouville Function}
-The Liouville function $\lambda(n) = (-1)^{\Omega(n)}$ (where $\Omega(n)$ counts prime factors with multiplicity) is completely multiplicative. The Erdős discrepancy conjecture for $\lambda$ is closely related to Chowla's conjecture on correlations of multiplicative functions, but the general conjecture is much stronger and applies to all completely multiplicative sequences, not just the Liouville function.
+The Liouville function $\lambda(n)=(-1)^{\Omega(n)}$, where $\Omega(n)$ counts prime factors with multiplicity, is completely multiplicative. Tao's theorem therefore implies that its discrepancy is infinite. Chowla's conjecture concerns averages of correlations such as $\lambda(n)\lambda(n+h)$; that is a distinct question, though logarithmically averaged correlation results appear in Tao's proof.
 
 \subsection{Previous Approaches}
 \begin{itemize}
-\item \textbf{Beck-Fiala theorem \cite{beckfiala1981}}: For set systems with bounded degree, discrepancy $O(\sqrt{d} \log n)$.
-\item \textbf{Spencer's theorem \cite{spencer1985}}: Six standard deviations suffice ($O(\sqrt{n})$).
-\item \textbf{Banaszczyk's theorem (1998)}: Discrepancy $O(\sqrt{\log n})$ for arbitrary vectors.
-\item \textbf{Computer searches}: Long sequences with low discrepancy were found (length 1124 with discrepancy 2), suggesting the conjecture might be false.
+\item \textbf{Beck--Fiala theorem \cite{beckfiala1981}}: If each element belongs to at most $t$ sets, the discrepancy is at most $2t-1$.
+\item \textbf{Spencer's theorem \cite{spencer1985}}: For a set system with $n$ elements and $n$ sets, signs can be chosen with discrepancy $O(\sqrt n)$.
+\item \textbf{Banaszczyk's theorem \cite{banaszczyk1998}}: A strong vector-signing result under norm and convex-body hypotheses; it does not assert an $O(\sqrt{\log n})$ bound for arbitrary vectors without conditions.
+\item \textbf{Computer searches}: A SAT search found a sequence of length 1160 with discrepancy 2 and proved that no sequence of length 1161 has discrepancy at most 2.
 \end{itemize}
 
 \section{The Solution}
@@ -79,16 +81,16 @@ The Liouville function $\lambda(n) = (-1)^{\Omega(n)}$ (where $\Omega(n)$ counts
 Suppose a sequence of $+1$ and $-1$ had bounded sums along every homogeneous arithmetic progression. Tao's proof first reduces this general problem, by a Fourier-analytic argument, to a randomized completely multiplicative setting. An entropy-decrement argument and a logarithmically averaged form of Elliott's conjecture then rule out bounded discrepancy in that setting. This reduction is subtler than saying an arbitrary sequence becomes a periodic Dirichlet character.
 
 \subsection{What Was Stopping Progress}
-The problem was open for 58 years because the tools of combinatorics---Beck--Fiala, Spencer's ``six standard deviations,'' Banaszczyk's bounds---work for \emph{set systems} with bounded degree. The Erd\H{o}s problem has \emph{all arithmetic progressions} as its set system, which has unbounded degree. These methods were fundamentally the wrong shape for the problem. Fourier analysis could detect periodicity but could not handle non-periodic sequences. Purely combinatorial arguments lacked the leverage to force \emph{global} unboundedness from \emph{local} constraints. It was like trying to prove a rope is infinitely long by only examining small sections of it.
+The challenge was to prove an unbounded statement simultaneously over every common difference and every initial length. Classical discrepancy theorems for finite set systems do not directly address this structured infinite family of progressions. The proof needed to connect the additive structure of those progressions with multiplicative correlations among integers.
 
 \subsection{The Breakthrough}
 Tao's proof combines a Fourier-analytic reduction to stochastic completely multiplicative functions with an \emph{entropy decrement argument}. The entropy argument identifies scales at which multiplicative correlations can be controlled; a logarithmically averaged form of Elliott's conjecture then supplies the correlation estimates needed to rule out bounded discrepancy. It does not conclude that a deterministic sequence becomes a Dirichlet character.
 
 \subsection{How It Works}
 
-Before Tao, the Erd\H{o}s discrepancy problem had been open for 58 years. Its hypothesis is complete multiplicativity; the theorem does not assert unbounded discrepancy for arbitrary sign sequences.
+The problem allows arbitrary sign sequences; complete multiplicativity appears only in a reduction used in the proof.
 
-Classical tools in combinatorics---the Beck--Fiala theorem, Spencer's ``six standard deviations suffice'' result, and Banaszczyk's bounds---address discrepancy for \emph{set systems} (bounded-degree hypergraphs) and produce bounds of the form $O(\sqrt{n})$ or $O(\sqrt{\log n})$. These methods are fundamentally ill-suited to the Erd\H{o}s problem because the ``set system'' here consists of \emph{all} arithmetic progressions, which have unbounded degree. Fourier analysis on the integers, while useful for detecting periodicity, cannot directly handle non-periodic completely multiplicative sequences. Purely combinatorial arguments lacked the leverage to force global unboundedness from local constraints.
+Classical discrepancy theorems address finite set systems under assumptions such as bounded incidence or specified vector norms. They do not directly settle the Erd\H{o}s problem, which asks for a uniform bound over all homogeneous progressions and all lengths.
 
 Tao's 2015 proof introduced a new probabilistic--analytic technique:
 \begin{enumerate}
@@ -110,7 +112,7 @@ Terence Tao announced a proof on September 18, 2015, using a combination of:
 \end{enumerate}
 
 \begin{theorem}[Tao \cite{tao2016discrepancy}]
-For any sequence $x_n \in \{-1, +1\}$, the discrepancy is infinite.
+For every sequence $x: \mathbb{N}\to\{-1,+1\}$, the discrepancy $\sup_{d,N\geq1}|\sum_{k=1}^N x(kd)|$ is infinite.
 \end{theorem}
 
 \begin{proof}[Proof outline]
@@ -123,24 +125,23 @@ Tao's proof was remarkable because it combined entropy methods, analytic number 
 
 \subsection{Subsequent Developments}
 \begin{itemize}
-\item \textbf{Polymath project}: Verified and streamlined the proof.
+\item \textbf{Polymath5 project}: Developed a Fourier-analytic reduction used in Tao's proof.
 \item \textbf{Quantitative bounds}: Tao's theorem is qualitative and gives no explicit growth rate for the discrepancy.
-\item \textbf{Variants}: Erdős discrepancy for complex units, for sequences in $\{-1,0,1\}$, etc.
+\item \textbf{Extensions}: Tao's theorem also applies to unit vectors in real or complex Hilbert spaces.
 \end{itemize}
 
 \subsection{After the Proof}
 
-The Erd\H{o}s discrepancy problem is completely settled: every completely multiplicative $\pm 1$ sequence has unbounded discrepancy. The conjecture is a theorem, and there is nothing left to prove about the qualitative question. The Polymath project verified and streamlined Tao's proof, making it accessible to a broader community.
+The Erd\H{o}s discrepancy problem is completely settled: every $\pm1$ sequence has unbounded discrepancy. The Polymath5 project developed a Fourier-analytic reduction used in Tao's proof; it did not verify the completed proof.
 
 One important limitation is that the proof is qualitative. It shows discrepancy must be infinite, but does not give an explicit rate of growth. Finite searches can find long initial segments with small discrepancy, but they do not determine the asymptotic growth rate.
 
-Several natural extensions remain open. What happens if you allow the sequence values to be complex numbers on the unit circle instead of just $\pm 1$? What about sequences valued in $\{-1, 0, 1\}$? These variants have partial results but are not fully resolved. The entropy decrement technique that Tao introduced has also been applied to other problems in additive combinatorics---particularly to variants of Chowla's conjecture on correlations of the Liouville function---but the full range of consequences is still being explored.
+Tao's theorem also covers sequences taking values on the unit sphere of a real or complex Hilbert space, so the unit-circle-valued scalar case is included. Other variants, such as allowing zero values, require separate hypotheses and should not be conflated with the original theorem. The entropy-decrement method has also influenced work on correlations of multiplicative functions.
 
 \section{Impact}
 \begin{itemize}
-\item \textbf{Combinatorics}: First major application of entropy methods to discrepancy theory.
-\item \textbf{Number theory}: Elliott's conjecture (proved en route) is a major result on correlations of multiplicative functions.
-\item \textbf{Computer science}: Implications for online algorithms and streaming algorithms.
+\item \textbf{Combinatorics}: The proof connects discrepancy theory with entropy methods and analytic number theory.
+\item \textbf{Number theory}: The proof establishes logarithmically averaged two-point correlation results of Chowla/Elliott type, not the full Elliott conjecture.
 \item \textbf{Erdős legacy}: Erdős's \$500 prize was finally claimed (Tao donated it to charity).
 \end{itemize}
 
@@ -153,7 +154,7 @@ The Erd\H{o}s discrepancy problem can be explored computationally by searching f
 \begin{verbatim}
 def discrepancy(sequence, max_d=None):
     """
-    Compute the discrepancy of a completely multiplicative sequence.
+Compute the discrepancy of a finite sign sequence, truncated to positions at most $N$.
     D = max over d, x of |sum_{k=1}^{x} f(k*d)|
     """
     N = len(sequence)
@@ -170,18 +171,31 @@ def discrepancy(sequence, max_d=None):
 # Example: constant sequence f(n) = 1
 seq = [1] * 1000
 print(f"Constant sequence, N=1000: discrepancy = {discrepancy(seq, 50)}")
-# Should be large (unbounded)
+# A finite truncation can be large; unboundedness is an infinite-sequence claim.
 \end{verbatim}
 
 \subsection{Searching for Low-Discrepancy Sequences}
 
-Computer searches found sequences of length 1124 with discrepancy 2, suggesting the growth rate might be slow.
+SAT-based computation found a sign sequence of length 1160 with discrepancy 2 and ruled out length 1161 at that discrepancy. This illustrates how slowly finite thresholds can grow; it does not contradict the theorem that every infinite sign sequence has unbounded discrepancy.
 
 \begin{verbatim}
 import random
 
-def find_low_discrepancy(N, target_D=2, attempts=100000):
-    """Random search for low-discrepancy multiplicative sequences."""
+def sieve_of_eratosthenes(limit):
+    """Return all primes at most limit."""
+    is_prime = [True] * (limit + 1)
+    if limit >= 0:
+        is_prime[0] = False
+    if limit >= 1:
+        is_prime[1] = False
+    for p in range(2, int(limit**0.5) + 1):
+        if is_prime[p]:
+            for multiple in range(p * p, limit + 1, p):
+                is_prime[multiple] = False
+    return [p for p in range(2, limit + 1) if is_prime[p]]
+
+def find_low_discrepancy(N, attempts=100000):
+    """Randomly sample completely multiplicative sequences; check d <= 50."""
     best_seq = None
     best_D = float('inf')
 
@@ -244,7 +258,7 @@ Students can compare finite truncations of these sequences. Such experiments can
 \section{Exercises}
 
 \begin{exercise}[Basic]
-Show that the sequence $x_n = 1$ for all $n$ has discrepancy $D = \infty$.
+Show that the sequence $x_n=1$ for all $n$ has infinite discrepancy.
 \end{exercise}
 
 \begin{exercise}[Basic]
@@ -252,7 +266,7 @@ Show that any periodic sequence $x_n \in \{-1, +1\}$ has infinite discrepancy.
 \end{exercise}
 
 \begin{exercise}[Intermediate]
-Let $x_n$ be completely multiplicative with $x_p = 1$ for all primes $p \equiv 1 \pmod{4}$ and $x_p = -1$ for $p \equiv 3 \pmod{4}$. Show that $x_n$ has infinite discrepancy.
+Let $x_n$ be completely multiplicative, choose either sign for $x_2$, and set $x_p=1$ for primes $p\equiv1\pmod4$ and $x_p=-1$ for primes $p\equiv3\pmod4$. Explain why Tao's theorem implies that this sequence has infinite discrepancy.
 \end{exercise}
 
 \begin{exercise}[Challenge]
@@ -264,12 +278,13 @@ Explain the entropy decrement argument in your own words: how does averaging ove
 \begin{tabularx}{\linewidth}{lX}
 \toprule
 \textbf{Year} & \textbf{Event} \\ \midrule
-1957 & Erdős poses the discrepancy problem \\ 
+1932 & Erdős poses the discrepancy problem \\
+1957 & Erdős records it in ``Some unsolved problems'' \\
 1950s & Erdős offers \$500 prize \\ 
 1981 & Beck-Fiala theorem \\ 
 1985 & Spencer's "six standard deviations" theorem \\ 
-2015 & Tao proves the Erdős discrepancy conjecture \\ 
-2016 & Polymath project streamlines the proof \\ \bottomrule
+2009--2010 & Polymath5 develops a Fourier-analytic reduction \\
+2015 & Tao proves the Erdős discrepancy theorem \\ \bottomrule
 \end{tabularx}
 
 \section{Citations}
@@ -280,4 +295,6 @@ Explain the entropy decrement argument in your own words: how does averaging ove
 \item Erdős, P. (1957). ``Some unsolved problems.'' Michigan Mathematical Journal, 4(3), 291--300.
 \item Beck, J., \& Fiala, T. (1981). ``Integer-making theorems.'' Discrete Applied Mathematics, 3(1), 1--8.
 \item Spencer, J. (1985). ``Six standard deviations suffice.'' Transactions of the AMS, 289(2), 679--706.
+\item Banaszczyk, W. (1998). ``Balancing vectors and Gaussian measures of $n$-dimensional convex bodies.'' Random Structures \& Algorithms, 12(4), 351--360.
+\item Konev, B., \& Lisitsa, A. (2015). ``Computer-aided proof of Erdős discrepancy properties.'' Artificial Intelligence, 224, 103--118.
 \end{enumerate}

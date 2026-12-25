@@ -15,7 +15,7 @@
 
 \textbf{Constraints.} Both exponents must be at least 2. The bases must be positive integers. The two perfect powers must differ by exactly 1. The result must hold for all positive integers, with no exceptions.
 
-\textbf{Example.} The pair $8 = 2^3$ and $9 = 3^2$ are consecutive perfect powers: $9 - 8 = 1$. The pair $26 = 2^5$ and $27 = 3^3$ are also consecutive, but they differ by 1---wait, they do differ by 1. So 26 and 27 are another pair. Let me recheck: the question is whether $x^a - y^b = 1$ has only the solution $3^2 - 2^3 = 1$. In fact, 26 and 27 are consecutive but 26 is not a perfect power ($2^5 = 32$, not 26). So 8 and 9 is indeed the only known pair, and the conjecture says it is the only one.
+\textbf{Example.} The pair $8 = 2^3$ and $9 = 3^2$ are consecutive perfect powers because $9-8=1$. Although 26 and 27 are consecutive, 26 is not a perfect power, so this pair is not another example.
 
 \subsection{Formal}
 \begin{equation}
@@ -35,13 +35,13 @@ This is a Diophantine equation --- an equation seeking integer solutions. Despit
 Catalan was a Belgian mathematician who worked in differential geometry and number theory. His conjecture seemed almost trivially simple but required tools far beyond what was available in the 19th century. The problem became a benchmark for progress in algebraic number theory.
 
 \subsection{What Was Known}
-The conjecture was proposed in 1844 and verified by computer for all exponents up to very large bounds. Euler proved in 1770 that $x^2 - y^3 = \pm 1$ has only the solution $3^2 - 2^3 = 1$. Lebesgue proved in 1850 that $x^2 - y^n = 1$ has no solutions for $n \ge 3$. This reduced the problem to checking finitely many cases, but the actual proof required sophisticated new ideas.
+The conjecture was proposed in 1844. Euler proved the special case $x^2-y^3=1$. Lebesgue proved that $x^m-y^2=1$ has no positive integer solutions for $m\geq2$. Ko Chao later proved that the only positive integer solution of $x^2-y^n=1$ for $n>1$ is $3^2-2^3=1$. Tijdeman proved in 1976 that all solutions are bounded by an effective constant, but this bound was far too large for a direct computer search. The full proof required new ideas beyond finite computation.
 
 \subsection{Why It Matters}
 Catalan's conjecture is about the simplest possible relationship between powers: can two consecutive whole numbers both be perfect powers? The answer---that 8 and 9 are the only such pair---reveals a deep rigidity in the structure of whole numbers. The problem connects to many areas of number theory, including the theory of exponential equations.
 
 \subsection{Simplified Version}
-When only one exponent is fixed, the problem is much easier. Euler proved in 1770 that $x^2 - y^3 = \pm 1$ has only the solution $3^2 - 2^3 = 1$ (and $2^3 - 3^2 = -1$). Lebesgue proved in 1850 that $x^2 - y^n = 1$ has no solutions for $n \ge 3$. The hard part was allowing \emph{both} exponents to vary simultaneously, which required bounding the exponents and then checking finitely many cases---a strategy that Mihăilescu accomplished in 2002 using sophisticated tools from cyclotomic fields.
+Several important special cases were known before the full theorem. Euler proved the case $x^2-y^3=1$, Lebesgue ruled out $x^m-y^2=1$, and Ko Chao proved that $x^2-y^n=1$ has only the Catalan solution. Tijdeman established an effective bound on all variables, but Mihăilescu's proof did not consist of checking the resulting finite range; it ruled out the remaining prime-exponent cases using cyclotomic arithmetic.
 
 \section{Mathematical Theory}
 
@@ -65,7 +65,7 @@ The \emph{Catalan equation} is $x^a - y^b = 1$ for integers $x, y, a, b > 1$.
 If $x^a - y^b = 1$, then $\gcd(x, y) = 1$.
 \end{lemma}
 \begin{proof}
-Any common divisor of $x$ and $y$ divides their difference $x^a - y^b = 1$, so $\gcd(x, y) = 1$.
+If a prime $r$ divided both $x$ and $y$, then it would divide both $x^a$ and $y^b$, and hence their difference $1$. This is impossible, so $\gcd(x,y)=1$.
 \end{proof}
 
 \begin{lemma}
@@ -78,10 +78,10 @@ If both were odd, $x^a - y^b$ would be even, but it equals 1. If both were even,
 \subsection{Previous Partial Results}
 
 \begin{itemize}
-\item \textbf{Euler \cite{euler1783}}: Proved $x^2 - y^3 = 1$ has only the solution $3^2 - 2^3 = 1$ (using infinite descent in $\mathbb{Z}[\sqrt{-3}]$).
-\item \textbf{Lebesgue \cite{lebesgue1850}}: Proved $x^2 - y^n = 1$ has no solutions for $n \geq 3$.
-\item \textbf{Cassels \cite{cassels1960}}: Proved that if $x^a - y^b = 1$ with $a, b$ odd primes, then $a \mid y$ and $b \mid x$.
-\item \textbf{Ko Chao \cite{kochao1965}}: Proved the case $a = 2$.
+\item \textbf{Euler \cite{euler1783}}: Proved that $x^2-y^3=1$ has only the positive integer solution $(x,y)=(3,2)$.
+\item \textbf{Lebesgue \cite{lebesgue1850}}: Proved that $x^m-y^2=1$ has no positive integer solutions for $m\geq2$.
+\item \textbf{Cassels \cite{cassels1960}}: For distinct odd primes $a,b$, proved that a solution of $x^a-y^b=1$ must satisfy $a\mid y$ and $b\mid x$.
+\item \textbf{Ko Chao \cite{kochao1965}}: Proved that the only positive integer solution of $x^2-y^n=1$ for $n>1$ is $(x,y,n)=(3,2,3)$.
 \item \textbf{Mihăilescu \cite{mihailescu2004}}: Proved Catalan's conjecture by analyzing primary cyclotomic units.
 \end{itemize}
 
@@ -94,7 +94,7 @@ x^a = y^b+1 = \prod_{i=0}^{b-1}(y+\zeta_{2b}^{2i+1})
 These factors need not be pairwise coprime without additional hypotheses, and extracting perfect powers requires substantial ideal-class and unit arguments. The displayed factorization alone does not imply each factor is a power times a unit.
 
 \begin{definition}[Cyclotomic Units]
-The \emph{cyclotomic units} in $\mathbb{Q}(\zeta_p)$ are the units of the form $1 - \zeta_p^k$ and their products.
+The \emph{cyclotomic units} in $\mathbb{Q}(\zeta_p)$ are units generated by roots of unity and ratios such as $(1-\zeta_p^k)/(1-\zeta_p)$ for $1\leq k<p$. The elements $1-\zeta_p^k$ themselves are generally not units: their norm has absolute value $p$.
 \end{definition}
 
 \subsection{Double Wieferich Primes}
@@ -113,19 +113,19 @@ q^{p-1} &\equiv 1 \pmod{p^2}
 \end{align}
 \end{definition}
 
-Congruences of Wieferich type arise in some auxiliary arguments under additional hypotheses. They are not a classification of all exponent pairs and do not by themselves prove Catalan's theorem.
+In Mihăilescu's argument, a hypothetical solution with distinct odd prime exponents forces a pair of congruences of this type (after ordering the exponents). These necessary conditions are intermediate steps; by themselves they do not prove the theorem.
 
 \section{The Solution}
 
 \subsection{The Big Idea}
 
-Catalan's equation $x^a - y^b = 1$ asks: can two consecutive whole numbers both be perfect powers? The only example is $9 - 8 = 1$. The equation has four unknowns, but the real difficulty is the two \emph{exponents} $a$ and $b$. For 150 years, mathematicians could fix one exponent at a time---Euler solved $x^2 - y^3 = 1$, Lebesgue handled $x^2 - y^n = 1$, Tijdeman (1976) showed both exponents must be bounded---but nobody could constrain both simultaneously.
+Catalan's equation $x^a-y^b=1$ asks whether two consecutive positive integers can both be perfect powers. The known example is $9-8=1$. The difficult part is allowing both exponents to vary. Euler, Lebesgue, and Ko Chao settled key cases with an exponent equal to 2, and Tijdeman later proved an effective bound on all possible solutions. Mihăilescu ruled out the remaining cases with distinct odd prime exponents.
 
 Mihăilescu's proof used deep properties of cyclotomic units and class groups to compare the prime-power factorizations forced by a hypothetical solution. The proof is not a deduction from a double-Wieferich condition; such congruences alone would not exclude all other solutions.
 
 \subsection{What Was Stopping Progress}
 
-Over 150 years, mathematicians chipped away at special cases: Euler solved $x^2 - y^3 = 1$ in 1770, Lebesgue handled $x^2 - y^n = 1$ in 1850, and Ko Chao did $x^a - y^2 = 1$ in 1965. Each result fixed one exponent and solved completely. Tijdeman (1976) proved both exponents must be \emph{bounded}, reducing the problem to finitely many cases---but the bounds were astronomically large, far beyond any computer. For each candidate pair $(a, b)$, one must study the arithmetic of cyclotomic fields, whose complexity explodes as the exponents grow. The missing ingredient was a \emph{simultaneous} constraint on both exponents---something that would collapse the search space rather than just bounding each dial separately.
+Over many decades, mathematicians settled special cases: Euler treated $x^2-y^3=1$, Lebesgue ruled out $x^m-y^2=1$, and Ko Chao treated $x^2-y^n=1$. Tijdeman (1976) proved that all variables in any solution are effectively bounded, giving finitely many possibilities but bounds too large for direct checking. Mihăilescu's contribution was to rule out solutions when the reduced exponents are distinct odd primes, using cyclotomic arithmetic rather than an exhaustive search.
 
 \subsection{The Breakthrough}
 
@@ -141,7 +141,7 @@ The main result is:
 For integers $x,y,a,b>1$, the only solution to $x^a-y^b=1$ is $(x,y,a,b)=(3,2,2,3)$.
 \end{theorem}
 
-The proof uses several layers of algebraic number theory, including:
+The proof uses several layers of algebraic number theory. At a high level:
 
 \begin{enumerate}
 \item \textbf{Cassels' divisibility conditions}: If $a, b$ are odd primes and $x^a - y^b = 1$, then $a \mid y$ and $b \mid x$.
@@ -149,14 +149,13 @@ The proof uses several layers of algebraic number theory, including:
 \item \textbf{Cyclotomic unit and class-group arguments}: These establish the strong constraints needed for the final contradiction.
 \end{enumerate}
 
-The proof proceeds in five steps:
+The reduction and proof can be summarized as follows:
 
 \begin{enumerate}
-\item \textbf{Reduction to prime exponents}: It suffices to consider $a$ and $b$ prime (if $a = rs$, then $x^a = (x^r)^s$).
-\item \textbf{The Cassels conditions}: If $a, b$ are odd primes and $x^a - y^b = 1$, then $a \mid y$ and $b \mid x$.
-\item \textbf{Cyclotomic unit relations}: Analyze the units and ideal classes arising from the factorization.
-\item \textbf{Cyclotomic unit relations}: Use unit and class-group constraints to rule out hypothetical solutions; auxiliary congruences alone are not sufficient.
-\item \textbf{Final contradiction}: The cyclotomic constraints exclude every solution other than $9-8=1$.
+\item \textbf{Reduce the exponents}: Choose prime divisors $p\mid a$ and $q\mid b$, and set $X=x^{a/p}$ and $Y=y^{b/q}$. Then $X^p-Y^q=1$. Equal prime exponents are impossible because $X^p-Y^p$ is divisible by $X-Y$ and is larger than 1.
+\item \textbf{Handle exponent 2}: Lebesgue and Ko Chao settle the cases where $p=2$ or $q=2$, including the known solution.
+\item \textbf{Treat distinct odd primes}: Mihăilescu proves that $X^p-Y^q=1$ has no solutions for distinct odd primes $p,q$.
+\item \textbf{Use cyclotomic arithmetic}: The proof of this last result uses primary cyclotomic units, ideal and class-group arguments, and congruence constraints.
 \end{enumerate}
 
 \begin{theorem}[Mihailescu \cite{mihailescu2004}]
@@ -167,26 +166,10 @@ The only solution to $x^a - y^b = 1$ in integers $x, y, a, b > 1$ is $(3, 2, 2, 
 Mihăilescu's proof, published in 2004, used deep algebraic number theory, especially primary cyclotomic units. The proof should not be summarized as a consequence of a double-Wieferich condition.
 \end{highlightbox}
 
-\subsection{Mihailescu's Proof in Detail}
-
-\begin{theorem}[Mihailescu \cite{mihailescu2004}]
-The only solution to $x^a - y^b = 1$ in integers $x, y, a, b > 1$ is $(3, 2, 2, 3)$.
-\end{theorem}
-
-Mihailescu's proof combined several deep ideas:
-
-\begin{enumerate}
-\item \textbf{Reduction to prime exponents}: It suffices to consider $a$ and $b$ prime (if $a = rs$, then $x^a = (x^r)^s$).
-\item \textbf{The Cassels conditions}: If $a, b$ are odd primes and $x^a - y^b = 1$, then $a \mid y$ and $b \mid x$.
-\item \textbf{Cyclotomic unit constraints}: Unit relations and class-group information constrain the prime exponents and ultimately exclude any new solution.
-\item \textbf{Final contradiction}: The resulting cyclotomic constraints rule out every hypothetical solution beyond $9-8=1$.
-\item \textbf{Final contradiction}: For any hypothetical solution beyond $(3, 2, 2, 3)$, the arithmetic constraints force a contradiction via size estimates on the cyclotomic units.
-\end{enumerate}
-
 \subsection{Subsequent Developments}
 
 \begin{itemize}
-\item \textbf{Simplified proofs}: Several authors (Bilu, Hanrot, Voutier, etc.) have given alternative proofs or simplifications.
+\item \textbf{Expositions and related tools}: Later expositions clarified the proof, and results such as the primitive divisor theorem of Bilu, Hanrot, and Voutier provide tools for related exponential Diophantine equations.
 \item \textbf{Generalizations}: The methods extend to equations of the form $x^a - y^b = c$ for small fixed $c$.
 \item \textbf{Computational verification}: Finite searches can check small ranges but are not part of the proof of the theorem.
 \end{itemize}
@@ -264,7 +247,7 @@ def sieve(limit):
 primes = sieve(1000000)
 wieferich = [p for p in primes if is_wieferich(p)]
 print(f"Wieferich primes up to 10^6: {wieferich}")
-print(f"(Only two known: 1093 and 3511)")
+print("This search only reports primes up to 10^6; it cannot establish the complete list.")
 \end{verbatim}
 
 \subsection{Double Wieferich Pair Search}
@@ -295,7 +278,7 @@ Verify that $3^2 - 2^3 = 1$. Show that there are no other solutions with $a = b 
 \end{exercise}
 
 \begin{exercise}[Intermediate]
-Explain what a Wieferich prime is. Verify that 1093 is a Wieferich prime by computing $2^{1092} \bmod 1093^2$ (you may use a computer). Why are there only two known Wieferich primes?
+Explain what a Wieferich prime is. Verify that 1093 is a Wieferich prime by computing $2^{1092} \bmod 1093^2$ (you may use a computer). Search up to a chosen bound and explain why a finite search cannot prove that no others exist.
 \end{exercise}
 
 \begin{exercise}[Challenge]
@@ -320,9 +303,9 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 \begin{tabularx}{\linewidth}{lX}
 \toprule
 \textbf{Year} & \textbf{Event} \\ \midrule
+1738 & Euler proves the case $x^2-y^3=1$ \\
 1844 & Catalan poses the conjecture \\ 
-1770 & Euler proves the exponent-3 case (published in 1783) \\
-1850 & Lebesgue solves $x^2 - y^n = 1$ \\ 
+1850 & Lebesgue proves there are no positive solutions to $x^m-y^2=1$ \\
 1960 & Cassels proves $a \mid y$, $b \mid x$ for prime exponents \\ 
 1965 & Ko Chao solves the case $a = 2$ \\ 
 2002 & Mihailescu completes the proof \\ 
@@ -333,6 +316,9 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 
 \begin{enumerate}
 \item Mihailescu, P. (2004). ``Primary cyclotomic units and a proof of Catalan's conjecture.'' Journal f\"ur die Reine und Angewandte Mathematik, 572, 167--195.
+\item Lebesgue, V. A. (1850). ``Sur l'impossibilit\'e, en nombres entiers, de l'\'equation $x^m=y^2+1$.''
+\item Cassels, J. W. S. (1960). ``On the equation $a^x-b^y=1$.'' Journal of the London Mathematical Society.
+\item Ko, C. (1965). ``On the Diophantine equation $x^2=y^n+1$.'' Scientia Sinica, 14, 457--460.
 \item Catalan, E. (1844). ``Note sur une \'equation diophantienne.'' Journal de Math\'ematiques Pures et Appliqu\'ees.
 \item Bilu, Y., Hanrot, G., \& Voutier, P. M. (2001). ``Existence of primitive divisors of Lucas and Lehmer numbers.'' Journal f\"ur die Reine und Angewandte Mathematik.
 \end{enumerate}

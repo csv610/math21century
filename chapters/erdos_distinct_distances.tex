@@ -18,19 +18,19 @@
 \textbf{Example.} Place 4 points at the corners of a square. The distances are: the side length (4 pairs) and the diagonal length (2 pairs). So you see exactly 2 distinct distances. With 4 points on a line at positions 0, 1, 3, 6, the pairwise distances are 1, 2, 3, 3, 5, and 6---giving 5 distinct distances. The question asks: as $n$ grows, what is the minimum number of distinct distances you are forced to see?
 
 \subsection{Formal}
-Erd\H{o}s proved in 1946 that $n$ points in the plane determine at least $cn/\sqrt{\log n}$ distinct distances for some constant $c > 0$, and he conjectured this was essentially tight. Guth and Katz proved in 2010 that the answer is at least $cn/\log n$---nearly matching the upper bound.
+In 1946, Erd\H{o}s proved that every set of $n$ planar points determines at least order $\sqrt n$ distinct distances. He also showed that an integer square grid determines at most order $n/\sqrt{\log n}$ distances, and conjectured a matching lower bound. Guth and Katz proved the lower bound $cn/\log n$ in work announced in 2010 and published in 2015.
 
 \subsection{Historical Context}
 Erd\H{o}s was one of the most prolific mathematicians in history, publishing over 1,500 papers. He offered prizes for open problems and could pose beautiful questions on any topic. The distinct distances problem was one of his favorites.
 
 \subsection{What Was Known}
-Erd\H{o}s proved in 1946 that a square grid of $n$ points produces about $n/\sqrt{\log n}$ distinct distances, and he conjectured this was essentially optimal. For decades, the best known upper bound was roughly $n/\log^{1/4} n$, which was far from the conjectured answer. Guth and Katz's 2010 breakthrough used the polynomial method---a tool from algebraic geometry---to close the gap almost completely.
+The square-grid construction gives an upper bound of order $n/\sqrt{\log n}$. Before Guth and Katz, successive lower bounds improved from Erd\H{o}s's $\Omega(\sqrt n)$ to $\Omega(n^{4/5}/(\log n)^c)$ for a positive constant $c$. Guth and Katz's near-linear lower bound $\Omega(n/\log n)$ left only a factor of $\sqrt{\log n}$ between the established lower and upper bounds.
 
 \subsection{Why It Matters}
 The distinct distances problem reveals fundamental truths about how points can be arranged in space. It connects to sensor networks (how to place sensors to avoid redundant measurements), coding theory (how to pack information efficiently), and the study of geometric patterns in nature.
 
 \subsection{Simplified Version}
-If all $n$ points lie on a straight line, there are only $n-1$ distinct distances (the gaps between consecutive points). The question is how much the two-dimensional plane forces more. Erdős showed that $n$ points in the plane must produce at least $c \cdot n/\sqrt{\log n}$ distinct distances, and Guth and Katz proved in 2010 that the answer is at least $c \cdot n/\log n$---nearly matching the upper bound from the square grid.
+If $n$ points are equally spaced on a straight line, they determine exactly $n-1$ distances. Arbitrary collinear points can determine more; for example, the points at $0,1,3,6$ determine five distances. Erd\H{o}s's 1946 lower bound for arbitrary planar sets was order $\sqrt n$. Guth and Katz later proved a lower bound of order $n/\log n$, compared with the square grid's upper bound of order $n/\sqrt{\log n}$.
 
 \section{Mathematical Theory}
 
@@ -54,10 +54,11 @@ This construction shows $f(n) \leq O(n/\sqrt{\log n})$. The lower bound was the 
 \subsection{Previous Bounds}
 
 \begin{itemize}
-\item Erd\H{o}s (1946): the square-grid construction gives $f(n) \leq Cn/\sqrt{\log n}$, while his counting argument proves the matching-order lower bound $f(n) \geq cn/\sqrt{\log n}$ \cite{erdos1946}
-\item Chung (1984): $f(n) \geq cn^{2/5}$ \cite{chung1984}
-\item Clarkson, Edelsbrunner, Guibas, Stolfi, and Welzl (1990): $f(n) \geq cn^{2/3}/\log n$ \cite{clarkson1990}
-\item Solymosi and T\'oth (2003): $f(n) \geq cn^{2/3}/(\log n)^{c}$ \cite{solymosi2003}
+\item Erd\H{o}s (1946): $f(n)=\Omega(\sqrt n)$, and the square grid gives $f(n)=O(n/\sqrt{\log n})$ \cite{erdos1946}
+\item Moser (1952): $f(n)=\Omega(n^{2/3})$.
+\item Chung (1984): $f(n)=\Omega(n^{5/7})$ \cite{chung1984}
+\item Chung, Szemer\'edi, and Trotter (1992): $f(n)=\Omega(n^{4/5}/(\log n)^c)$ for a positive constant $c$ \cite{cst1992}.
+\item Guth and Katz (announced 2010; published 2015): $f(n)=\Omega(n/\log n)$ \cite{guth2015}
 \end{itemize}
 
 Progress was incremental and frustratingly slow.
@@ -81,7 +82,7 @@ Guth and Katz used polynomial partitioning as part of their incidence argument, 
 
 \subsection{How It Works}
 
-Erd\H{o}s proved in 1946 that any $n$ points determine at least $cn/\sqrt{\log n}$ distinct distances; a square grid gives an upper bound of order $n/\sqrt{\log n}$. Later lower bounds improved the exponent, but remained below 1 until Guth and Katz proved the lower bound $cn/\log n$.
+Erd\H{o}s proved in 1946 that any $n$ points determine at least order $\sqrt n$ distinct distances; a square grid gives an upper bound of order $n/\sqrt{\log n}$. Later lower bounds improved incrementally, culminating in Guth and Katz's lower bound of order $n/\log n$.
 
 The problem had resisted methods that counted repeated distances directly. Guth and Katz made progress by encoding equal-distance quadruples as incidences among curves in the rigid-motion group, where polynomial partitioning and algebraic structure could control the count.
 
@@ -95,7 +96,7 @@ The underlying strategy is to assume there are too few distances, which forces m
 
 In particular, the proof does not count circles intersecting a partition curve or derive a bound from the number of such intersections. The relevant incidences are among curves representing point-pairs in the rigid-motion parameter space.
 
-The result is $f(n) \ge cn/\log n$, which almost matches the grid construction's upper bound of $O(n/\sqrt{\log n})$. The $\log n$ gap remains, but the polynomial method closed a gap that had been open for 64 years.
+The result is $f(n) \ge cn/\log n$, which is within a factor of $\sqrt{\log n}$ of the grid construction's upper bound of $O(n/\sqrt{\log n})$.
 
 Larry Guth and Nets Katz proved in 2010 \cite{guth2015}:
 
@@ -120,14 +121,14 @@ The Guth--Katz proof combined a rigid-motion reformulation, polynomial partition
 \subsection{Subsequent Developments}
 
 \begin{itemize}
-\item \textbf{Improved bounds}: Later work by Dong, Guth, and others improved the bound slightly.
+\item \textbf{Planar bound}: Guth--Katz's $\Omega(n/\log n)$ remains the established general lower bound cited here. A December 2026 preprint by Liam Price claims the conjectured $\Omega(n/\sqrt{\log n})$ lower bound; this recent claim is not yet independently established in the refereed literature \cite{price2026}.
 \item \textbf{Higher dimensions}: The polynomial method has been extended to distinct distances in $\mathbb{R}^d$ for $d \geq 3$.
 \item \textbf{Other metric spaces}: The polynomial method has been applied to distinct distances in various settings.
 \end{itemize}
 
 \subsection{After the Proof}
 
-The problem is nearly settled but not completely. Guth and Katz proved the lower bound $cn / \log n$, while the square grid construction gives an upper bound of $Cn / \sqrt{\log n}$. These differ by only a factor of $\sqrt{\log n}$, which is remarkably close after 64 years of near-stagnation. The main open question is whether this $\sqrt{\log n}$ gap can be closed. Most experts believe the true answer is $\Theta(n / \sqrt{\log n})$ (matching the grid), but proving the lower bound with that extra $\sqrt{\log n}$ factor has resisted all attempts so far.
+The established Guth--Katz lower bound is $cn / \log n$, while the square-grid construction gives an upper bound of $Cn / \sqrt{\log n}$. A December 2026 preprint by Liam Price claims to close this gap by proving the conjectured lower bound. Since this is a very recent, unrefereed claim, it should be distinguished from the established Guth--Katz theorem until it has been independently checked and published.
 
 The polynomial method that Guth and Katz introduced has become a standard tool in combinatorial geometry. It has been extended to distinct distances in higher dimensions $\mathbb{R}^d$, to distinct distances in other metric spaces, and to a wide range of incidence geometry problems. The joints argument---counting points where multiple curves meet---has found applications far beyond the distinct distances problem. These techniques have influenced work on the Kakeya conjecture, the Bochner--Riesz conjecture, and problems in harmonic analysis.
 
@@ -196,51 +197,53 @@ for n in [5, 10, 20, 50]:
 \subsection{Comparing with Erdos's Bound}
 
 \begin{verbatim}
-def erdos_lower_bound(n):
-    """Erdos's lower bound: c * n / sqrt(log n)"""
+def erdos_scale(n):
+    """Scale of Erdős’s 1946 lower bound; theorem constant omitted."""
     if n <= 1:
         return 0
-    return n / math.sqrt(math.log(n))
+    return math.sqrt(n)
 
-def guth_katz_lower_bound(n):
-    """Guth-Katz lower bound: c * n / log n"""
+def guth_katz_scale(n):
+    """Scale of the Guth-Katz lower bound; theorem constant omitted."""
     if n <= 1:
         return 0
     return n / math.log(n)
 
-print("Grid: n vs actual, Erdos bound, Guth-Katz bound")
+print("Grid: n vs actual and lower-bound scales (constants omitted)")
 for m in range(2, 11):
     pts = grid_points(m)
     n = len(pts)
     dd = distinct_distances(pts)
-    eb = erdos_lower_bound(n)
-    gk = guth_katz_lower_bound(n)
-    print(f"  n={n:3d}: actual={dd:3d}, Erdos>={eb:.1f}, GK>={gk:.1f}")
+    eb = erdos_scale(n)
+    gk = guth_katz_scale(n)
+    print(f"  n={n:3d}: actual={dd:3d}, Erdos scale={eb:.1f}, GK scale={gk:.1f}")
 \end{verbatim}
 
 \subsection{Optimal Configurations}
 
 \begin{verbatim}
-# Hexagonal lattice subset
+# Hexagonal lattice subset in integer oblique coordinates; squared distances
+# are proportional to du^2 + 3*dv^2.
 def hex_points(m):
-    pts = []
-    for i in range(m):
-        for j in range(m):
-            x = i + 0.5 * (j % 2)
-            y = j * math.sqrt(3) / 2
-            pts.append((x, y))
-    return pts
+    return [(2*i + (j % 2), j) for i in range(m) for j in range(m)]
+
+def hex_distances(points):
+    distances = set()
+    for (u1, v1), (u2, v2) in combinations(points, 2):
+        du, dv = u1-u2, v1-v2
+        distances.add(du*du + 3*dv*dv)
+    return len(distances)
 
 print("\nHexagonal lattice configurations:")
 for m in [3, 4, 5, 6]:
     pts = hex_points(m)
     n = len(pts)
-    dd = distinct_distances(pts)
+    dd = hex_distances(pts)
     print(f"  {m}x{m} hex lattice: n={n}, distinct distances={dd}")
 \end{verbatim}
 
 \begin{highlightbox}
-These examples compare selected configurations only. Equally spaced collinear points determine $n-1$ distances; arbitrary collinear placements can determine many more. The unspecified constant $c$ means the code is not a numerical verification of the theorem.
+These examples compare selected configurations only. Equally spaced collinear points determine $n-1$ distances; arbitrary collinear placements can determine many more. The displayed lower-bound scales omit unspecified theorem constants, so they are not numerical lower-bound checks. Integer and oblique-lattice squared distances are counted exactly; floating-point circle coordinates should not be passed to the exact-set counting function.
 \end{highlightbox}
 
 \section{Exercises}
@@ -268,10 +271,12 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 \toprule
 \textbf{Year} & \textbf{Event} \\ \midrule
 1946 & Erd\H{o}s poses the distinct distances problem \cite{erdos1946} \\ 
-1984 & Chung improves the lower bound to $n^{2/5}$ \cite{chung1984} \\ 
-2008 & Dvir proves the finite field Kakeya conjecture using polynomials \cite{dvir2009} \\ 
+1984 & Chung improves the lower bound to $n^{5/7}$ \cite{chung1984} \\
+1992 & Chung, Szemer\'edi, and Trotter prove an $n^{4/5}/(\log n)^c$ lower bound \cite{cst1992} \\
+2009 & Dvir publishes the finite-field Kakeya result \cite{dvir2009} \\
 2010 & Guth and Katz prove $f(n) \geq cn/\log n$ \cite{guth2015} \\ 
-2015+ & Further improvements and extensions \\ \bottomrule
+2015 & Guth--Katz paper published \\
+2026 & Price posts a preprint claiming the conjectured lower bound \cite{price2026} \\ \bottomrule
 \end{tabularx}
 
 \section{Citations}
@@ -283,4 +288,6 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 \item Chung, F. (1984). ``The number of different distances determined by $n$ points in the plane.'' Journal of Combinatorial Theory, Series A, 36(3), 342--354.
 \item Clarkson, K. L., Edelsbrunner, H., Guibas, L. J., Stolfi, M., \& Welzl, E. (1990). ``Combinatorial complexity bounds for arrangements of curves and spheres.'' Discrete \& Computational Geometry, 5(2), 99--160.
 \item Solymosi, J., \& T\'oth, C. D. (2003). ``Distinct distances in the plane.'' Discrete \& Computational Geometry, 30(3), 433--448.
+\item Chung, F., Szemer\'edi, E., and Trotter, W. T. (1992). ``The number of different distances determined by a set of points in the plane. Discrete \& Computational Geometry, 7, 1--11.
+\item Price, L. (2026). ``A proof of the planar Erd\H{o}s distinct distances conjecture.'' Preprint, posted December 17, 2026; unrefereed claim. \url{https://hexagonmath.org/2612.03581v1}.
 \end{enumerate}
