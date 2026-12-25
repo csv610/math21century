@@ -21,7 +21,7 @@
 
 The Green--Tao theorem answers the following question:
 \begin{theorem}[Green and Tao, 2004]
-The prime numbers contain arbitrarily long arithmetic progressions. That is, for every $k \geq 1$, there exist primes $p_1, p_2, \ldots, p_k$ and a common difference $d$ such that
+The prime numbers contain arbitrarily long arithmetic progressions. That is, for every $k \geq 1$, there exist primes $p_1, p_2, \ldots, p_k$ and a positive integer common difference $d$ such that
 \[
 p_i = p_1 + (i-1)d \quad \text{for } i = 1, \ldots, k.
 \]
@@ -31,13 +31,13 @@ p_i = p_1 + (i-1)d \quad \text{for } i = 1, \ldots, k.
 Van der Waerden's theorem (1927) states that any partition of $\mathbb{N}$ into finitely many parts contains arbitrarily long monochromatic arithmetic progressions. Szemer\'edi's theorem (1975) strengthened this: any subset of $\mathbb{N}$ with positive density contains arbitrarily long APs. But the primes have density zero, so Szemer\'edi's theorem does not apply \cite{vdW1927, szemeredi1975}.
 
 \subsection{What Was Known}
-Van der Waerden proved in 1927 that any coloring of the integers must contain long monochromatic arithmetic progressions. Szemer\'edi proved in 1975 that any set of integers with positive density contains arbitrarily long progressions. But the primes have density zero---they become increasingly sparse---so Szemer\'edi's theorem does not apply. The question of whether the primes contain long progressions was completely open before Green and Tao.
+Van der Waerden proved in 1927 that any finite coloring of the integers must contain long monochromatic arithmetic progressions. Szemer\'edi proved in 1975 that any set of integers with positive density contains arbitrarily long progressions. But the primes have density zero---they become increasingly sparse---so Szemer\'edi's theorem does not apply. Infinitely many three-term prime progressions were known from work of van der Corput in 1939; the result for arbitrary length remained open.
 
 \subsection{Why It Matters}
-The Green--Tao theorem is one of the most surprising results in modern mathematics: despite being spread thinner and thinner among the integers, the primes still contain every possible arithmetic progression. This shows that the primes, which appear random, actually have deep hidden structure. The techniques developed for this proof have been applied to many other problems in number theory.
+The Green--Tao theorem is one of the most surprising results in modern mathematics: despite being spread thinner and thinner among the integers, the primes still contain arithmetic progressions of every finite length. This shows that the primes, which appear random, actually have deep hidden structure. The techniques developed for this proof have been applied to many other problems in number theory.
 
 \subsection{Simplified Version}
-The key difficulty is that the primes have density zero---they thin out among the integers---so classical results like Szemer\'edi's theorem (which requires positive density) do not apply directly. Green and Tao's idea was to embed the primes inside a larger, pseudorandom set that \emph{does} have positive density, prove Szemer\'edi's theorem for that larger set, and then transfer the result back to the primes. The technical challenge was constructing a pseudorandom set that mimics the primes closely enough for the transfer to work.
+The primes have density zero, so Szemer\'edi's theorem cannot be applied directly. Green and Tao instead use a weighted model: after removing small-prime congruence obstructions, a nonnegative pseudorandom majorant dominates a suitably normalized prime weight. That weight has positive average relative to the majorant. A relative version of Szemer\'edi's theorem then guarantees progressions in the support of the prime weight.
 
 \section{Mathematical Theory}
 
@@ -60,58 +60,35 @@ Any subset $A \subset \{1, 2, \ldots, N\}$ with $|A| \geq \delta N$ (for fixed $
 The original proof used combinatorial methods. Gowers (2001) gave a quantitative proof using Fourier analysis, introducing the concept of \emph{uniformity norms} \cite{gowers2001}.
 
 \subsection{Transferring Szemer\'edi's Theorem}
+In a simplified formulation, let $\nu$ be a nonnegative weight on a large cyclic group with average $1+o(1)$, satisfying suitable linear-forms and correlation conditions. If $0\le f\le\nu$ and the average of $f$ is bounded below by a fixed positive constant, the relative Szemer\'edi theorem gives a positive lower bound for the weighted count of $k$-term progressions. For sufficiently large groups, nontrivial progressions occur in the support of $f$ \cite{greentao2008}.
 
-The key insight of Green and Tao was to develop a \emph{transference principle}: if the primes (or a set that behaves like the primes) can be dominated by a \emph{sparse pseudorandom set} that has positive density, then Szemer\'edi's theorem transfers \cite{greentao2008}.
-
-\begin{definition}[Pseudorandom Dominating Measure]
-A measure $\nu: \{1, \ldots, N\} \to [0, \infty)$ \emph{dominates} a set $R \subset \{1, \ldots, N\}$ if $\nu(x) \geq 1_R(x)$ for all $x$, and $\nu$ satisfies certain pseudorandomness conditions (its Fourier transform is close to that of a constant).
-\end{definition}
-
-\subsection{The Hardy--Littlewood Circle Method}
-
-Green and Tao adapted the Hardy--Littlewood circle method to show that the primes are dominated by a pseudorandom measure. The key was using the \emph{Bombieri--Vinogradov theorem} to control the distribution of primes in arithmetic progressions \cite{bombieri1965}.
+\subsection{The Sieve Majorant}
+The proof uses the $W$-trick: take $W$ to be a product of small primes and study numbers $Wn+b$ with $\gcd(b,W)=1$. A majorant built from truncated divisor sums, using estimates of Goldston and Yildirim, satisfies the required pseudorandomness conditions. This is not a direct application of the circle method or the Bombieri--Vinogradov theorem.
 
 \section{The Solution}
 
 \subsection{The Big Idea}
-The primes get rarer as numbers grow larger---they have ``density zero,'' so the theorem that guarantees arithmetic progressions in dense sets (Szemer\'edi's theorem) does not apply. Green and Tao's idea was like this: imagine the primes are scattered dots on a line. You cannot apply the density theorem directly because the dots are too sparse. But you can draw a larger, cloud-like region around the dots---a ``pseudorandom set''---that covers the primes and \emph{does} have positive density. You prove the theorem for the cloud, and then show that the primes inherit the property because they sit inside the cloud in the right way. The deep insight is a \emph{transference principle}: you do not need the primes themselves to be dense, you just need them to sit inside something dense, and then you can \emph{transfer} the result.
+Imagine a sparse collection of dots with large weights attached to them. Although the dots occupy a vanishing fraction of the integers, their normalized weight has a positive average. A pseudorandom envelope controls this weight, allowing a density theorem to operate in a weighted setting. Merely placing the primes inside a dense set would not suffice.
 
 \subsection{What Was Stopping Progress}
-The fundamental obstruction was that every known proof of Szemer\'edi's theorem---whether combinatorial, Fourier-analytic, or ergodic---required the set to have positive density somewhere. The primes thin out like $1/\log N$, so no interval of reasonable length contains a positive fraction of primes. Sieve methods could show the primes are ``almost random'' but could not produce structured configurations like arithmetic progressions. The circle method handled short progressions but lost control for length $k \to \infty$. None of these approaches could bridge the density gap.
+The primes have asymptotic density zero. Classical Szemer\'edi theory therefore does not directly guarantee any progression in the primes. Moreover, the primes have strong local congruence restrictions, which must be handled before a pseudorandom model can be used.
 
 \subsection{The Breakthrough}
-Green and Tao introduced the \textbf{transference principle}: embed the primes inside a larger, pseudorandom set that \emph{does} have positive density, prove a relative version of Szemer\'edi's theorem for that set, and then transfer the result back. The key technical ingredients were: (1)~a sparse Szemer\'edi theorem extending Gowers's uniformity norms to pseudorandom settings; (2)~a pseudorandom dominating measure constructed via the Hardy--Littlewood circle method and controlled by the Bombieri--Vinogradov theorem; and (3)~a relative Szemer\'edi theorem showing that any subset of the dominating measure with positive relative density contains long progressions. The proof spans approximately 120 pages and synthesizes additive combinatorics, analytic number theory, and ergodic theory.
+Green and Tao combined a relative Szemer\'edi theorem with a sieve-based pseudorandom majorant. Their published paper spans 67 pages (481--547).
 
 \subsection{How It Works}
-
-The proof has three main ingredients:
-
 \begin{enumerate}
-\item \textbf{Sparse Szemer\'edi theorem}: They proved a version of Szemer\'edi's theorem that applies to subsets of pseudorandom sets of positive density. This required extending Gowers's uniformity norms to the sparse setting \cite{gowers2001}.
-\item \textbf{Pseudorandom domination}: They constructed a pseudorandom measure $\nu$ that dominates the primes (more precisely, the weighted primes $\Lambda(n)$) and satisfies the necessary pseudorandomness conditions \cite{greentao2008}.
-\item \textbf{Relative Szemer\'edi theorem}: They proved that any subset of the primes with positive relative density contains arbitrarily long arithmetic progressions.
+\item Remove small-prime congruence obstructions using the $W$-trick.
+\item Construct a nonnegative sieve majorant for a normalized prime weight and verify its pseudorandomness.
+\item Apply the relative Szemer\'edi theorem to the prime weight, whose mean is bounded away from zero. The resulting nontrivial progression maps back to a progression of primes under $n\mapsto Wn+b$.
 \end{enumerate}
-
-\begin{highlightbox}
-The Green--Tao theorem was a landmark achievement because it combined tools from additive combinatorics, analytic number theory, and ergodic theory in a novel way. The proof spans approximately 120 pages.
-\end{highlightbox}
+The argument also applies to subsets of the primes of positive relative upper density.
 
 \subsection{Subsequent Developments}
-
-\begin{itemize}
-\item \textbf{Quantitative bounds}: Tao and Ziegler (2016) proved that the constants in the Green--Tao theorem can be made explicit, though they are extremely large \cite{tao2016}.
-\item \textbf{Consecutive primes}: Green and Tao (2017) proved that the gaps between consecutive primes can be arbitrarily large relative to the average gap \cite{greentao2017}.
-\item \textbf{Nilsequences}: Host and Kra (2005) and Green and Tao (2012) developed the theory of nilsequences, which plays a central role in understanding correlations of the Mobius function and primes \cite{host2005, greentao2012}.
-\item \textbf{Polynomial progressions}: Tao and Ziegler (2016) extended the result to polynomial progressions \cite{tao2016}.
-\end{itemize}
+Tao and Ziegler extended the result to polynomial progressions in 2008 (Acta Mathematica 201, 213--305). Green and Tao's work on nilsequences and higher-order Fourier analysis also helped develop tools for studying arithmetic patterns.
 
 \subsection{After the Proof}
-
-The Green--Tao theorem is completely settled: the primes contain arithmetic progressions of every length. There is no remaining conditional step or missing case. The proof, spanning roughly 120 pages, synthesizes additive combinatorics, analytic number theory, and ergodic theory into a single coherent argument.
-
-The transference principle that Green and Tao introduced has become a standard tool in additive combinatorics. It has been extended to many other sparse sets beyond the primes---smooth numbers, almost-primes, and values of polynomial sequences---whenever one wants to transfer density-based combinatorial results to settings where the ambient set is sparse. The proof also advanced the theory of nilsequences (structured functions that capture the essential behavior of ergodic averages), which has become a central object in higher-order Fourier analysis.
-
-Several quantitative and structural questions remain open. The explicit bounds in the Green--Tao theorem are enormous---the least prime in a $k$-term arithmetic progression is far larger than what is computationally accessible. Finding reasonable explicit bounds is an active area of work. On the structural side, Green and Tao (2017) proved that consecutive prime gaps can be arbitrarily large relative to the average gap, but the precise distribution of prime gaps is still poorly understood. The question of whether primes contain polynomial progressions of all shapes (partially addressed by Tao and Ziegler) continues to drive research at the boundary of additive combinatorics and number theory.
+The existence theorem is unconditional. Quantitative bounds for the least possible location of a progression of a given length remain a separate question. The theorem does not establish the twin prime conjecture or prescribe the common difference. Its transference methods have become important tools in additive combinatorics.
 
 \section{Impact}
 
@@ -131,6 +108,8 @@ The Green--Tao theorem guarantees arbitrarily long arithmetic progressions of pr
 \begin{verbatim}
 def sieve_of_eratosthenes(limit):
     """Return all primes up to limit."""
+    if limit < 2:
+        return []
     is_prime = [True] * (limit + 1)
     is_prime[0] = is_prime[1] = False
     for i in range(2, int(limit**0.5) + 1):
@@ -139,7 +118,7 @@ def sieve_of_eratosthenes(limit):
                 is_prime[j] = False
     return [i for i in range(2, limit + 1) if is_prime[i]]
 
-def longest_ap_of_primes(primes, max_len=None):
+def longest_ap_of_primes(primes):
     """Find the longest arithmetic progression of primes."""
     prime_set = set(primes)
     best = []
@@ -148,8 +127,6 @@ def longest_ap_of_primes(primes, max_len=None):
             if j <= i:
                 continue
             d = q - p
-            if max_len and len(best) >= max_len:
-                break
             # Extend the AP
             ap = [p, q]
             while ap[-1] + d in prime_set:
@@ -158,52 +135,49 @@ def longest_ap_of_primes(primes, max_len=None):
                 best = ap
     return best
 
-primes = sieve_of_eratosthenes(100000)
+primes = sieve_of_eratosthenes(10000)
 ap = longest_ap_of_primes(primes)
-print(f"Longest AP of primes up to 100000:")
+print(f"Longest AP of primes up to 10000:")
 print(f"  Length: {len(ap)}")
 print(f"  Common difference: {ap[1] - ap[0]}")
 print(f"  First few terms: {ap[:6]}")
 \end{verbatim}
 
-\subsection{Known Long APs of Primes}
-
+\subsection{Verifying Examples of Prime Progressions}
 \begin{verbatim}
-# Known records (from OEIS A005115)
-known_records = {
-    3: (3, 2),           # 3, 5, 7
-    4: (5, 6),           # 5, 11, 17, 23
-    5: (5, 6),           # 5, 11, 17, 23, 29
-    6: (7, 30),          # 7, 37, 67, 97, 127, 157
-    7: (7, 150),         # 7, 157, 307, ...
-    8: (199, 210),       # 199, 409, ...
-    9: (199, 210),
-    10: (199, 210),
-}
+from math import isqrt
 
-for k, (first, d) in known_records.items():
-    terms = [first + i * d for i in range(k)]
-    all_prime = all(is_prime(n) for n in terms)
-    print(f"k={k}: {terms[:4]}... (d={d}, all prime: {all_prime})")
+def is_prime(n):
+    return n >= 2 and all(n % d != 0
+                          for d in range(2, isqrt(n) + 1))
+
+examples = {3: (3, 2), 4: (5, 6), 5: (5, 6),
+            6: (7, 30), 10: (199, 210)}
+for k, (first, d) in examples.items():
+    terms = [first + i*d for i in range(k)]
+    assert all(is_prime(n) for n in terms)
+    print(k, terms)
 \end{verbatim}
+These are examples, not claims of record length or minimality.
 
 \subsection{Prime Gap Statistics}
 
 \begin{verbatim}
-primes = sieve_of_eratosthenes(1000000)
+primes = sieve_of_eratosthenes(100000)
 gaps = [primes[i+1] - primes[i] for i in range(len(primes)-1)]
 
 print(f"Prime gap statistics (primes up to 10^6):")
 print(f"  Number of gaps: {len(gaps)}")
 print(f"  Mean gap: {sum(gaps)/len(gaps):.2f}")
-print(f"  Min gap: {min(gaps)} (twin primes)")
+print(f"  Min gap: {min(gaps)}")
+print(f"  Twin-prime gaps: {gaps.count(2)}")
 print(f"  Max gap: {max(gaps)}")
 print(f"  Gaps <= 6: {sum(1 for g in gaps if g <= 6)}")
 print(f"  Gaps <= 246: {sum(1 for g in gaps if g <= 246)}")
 \end{verbatim}
 
 \begin{highlightbox}
-Students should run these scripts to observe: (1)~long APs of primes exist but are rare, (2)~the known records grow slowly, and (3)~prime gap statistics provide empirical evidence for the twin prime conjecture.
+Students should run these scripts to observe: (1)~long APs of primes exist but are rare, (2)~longer progressions can require a larger search range, and (3)~finite prime-gap statistics illustrate patterns but cannot prove infinitude.
 \end{highlightbox}
 
 \section{Exercises}
@@ -217,11 +191,11 @@ Explain why the primes having density zero makes Szemer\'edi's theorem inapplica
 \end{exercise}
 
 \begin{exercise}[Challenge]
-The Bombieri--Vinogradov theorem states that the primes are well-distributed in arithmetic progressions on average \cite{bombieri1965}. Explain why this is essential for the Green--Tao proof.
+Explain why the $W$-trick removes small-prime congruence obstructions and why a pseudorandom majorant is needed.
 \end{exercise}
 
 \begin{exercise}
-What is the shortest arithmetic progression of primes of length 10? (Hint: Look up the OEIS sequence A031626.)
+Verify the ten-term progression starting at 199 with common difference 210. Why must the common difference of any ten-term prime progression whose first term exceeds 7 be divisible by 210?
 \end{exercise}
 
 
@@ -235,13 +209,13 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 \toprule
 \textbf{Year} & \textbf{Event} \\ \midrule
 1927 & Van der Waerden proves his theorem on APs in partitions \cite{vdW1927} \\ 
-1943 & Selberg proves infinitely many 3-term APs of primes \cite{selberg1943} \\ 
+1939 & Van der Corput proves infinitely many three-term prime progressions \\ 
 1975 & Szemer\'edi proves his density theorem \cite{szemeredi1975} \\ 
 1998 & Gowers gives quantitative bounds for Szemer\'edi's theorem \cite{gowers2001} \\ 
 2004 & Green and Tao announce the theorem \cite{greentao2008} \\ 
 2008 & Green and Tao's paper published in Annals of Mathematics \\ 
-2016 & Tao and Ziegler make constants explicit \cite{tao2016} \\ 
-2025 & Open: explicit bounds remain extremely large \\ \bottomrule
+2008 & Tao and Ziegler publish the polynomial progression theorem \\ 
+ & Quantitative bounds remain a separate research question \\ \bottomrule
 \end{tabularx}
 
 \section{Citations}
@@ -249,11 +223,10 @@ Write a Python/SageMath script to explore a concept from this chapter. See the a
 \begin{enumerate}
 \item Green, B., \& Tao, T. (2008). ``The primes contain arbitrarily long arithmetic progressions.'' Annals of Mathematics, 167(2), 481--547.
 \item Gowers, W. T. (2001). ``A new proof of Szemer\'edi's theorem.'' Geometric \& Functional Analysis, 11(3), 465--588.
-\item Tao, T., \& Ziegler, K. (2016). ``The primes contain arbitrarily long polynomial progressions.'' Acta Mathematica, 218(1), 211--370.
+\item Tao, T., \& Ziegler, K. (2008). ``The primes contain arbitrarily long polynomial progressions.'' Acta Mathematica, 201, 213--305.
 \item Van der Waerden, B. L. (1927). ``Beweis einer Baudetschen Vermutung.'' Nieuw Archief voor Wiskunde, 15, 212--216.
 \item Szemer\'edi, E. (1975). ``On sets of integers containing no $k$ elements in arithmetic progression.'' Acta Arithmetica, 27, 199--245.
-\item Selberg, A. (1943). ``On the normal density of primes in small intervals.'' Duke Mathematical Journal, 10(3), 489--504.
-\item Bombieri, E., \& Vinogradov, A. I. (1965). ``On the distribution of primes in arithmetic progressions.'' Acta Arithmetica, 11, 1--20.
+\item Van der Corput, J. G. (1939). ``Uber Summen von Primzahlen und Primzahlquadraten.'' Math. Ann. 116, 1--50.
 \item Host, B., \& Kra, B. (2005). ``Nonconventional ergodic averages and nilmanifolds.'' Annals of Mathematics, 161(1), 581--617.
 \item Green, B., \& Tao, T. (2012). ``The quantitative behaviour of polynomial orbits on nilmanifolds.'' Annals of Mathematics, 175(2), 465--530.
 \item Furstenberg, H. (1977). ``Ergodic behavior of diagonal measures and a theorem of Szemer\'edi on arithmetic progressions.'' Journal d'Analyse Mathematique, 31, 204--256.
